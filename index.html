@@ -876,43 +876,16 @@ function initGL(){
  const rim=new T.DirectionalLight(0xff7a55,1.1);rim.position.set(-6,2,-6);sc.add(rim);
  const fill=new T.DirectionalLight(0x8aa0ff,.45);fill.position.set(5,-3,3);sc.add(fill);
  sc.add(new T.AmbientLight(0xffffff,.2));
- const tc=document.createElement('canvas');tc.width=tc.height=512;const tg=tc.getContext('2d');
- tg.fillStyle='#3f1c0a';tg.fillRect(0,0,512,512);
- const blob=['#c97a2c','#1a0a03','#e5a64a','#7a3d14','#2c1206'];
- for(let i=0;i<170;i++){const x=Math.random()*512,y=Math.random()*512,rr=8+Math.random()*48,gg=tg.createRadialGradient(x,y,0,x,y,rr),c=blob[i%5];gg.addColorStop(0,c);gg.addColorStop(1,c+'00');tg.globalAlpha=.35+Math.random()*.5;tg.fillStyle=gg;tg.beginPath();tg.ellipse(x,y,rr*1.6,rr,Math.random()*3,0,7);tg.fill()}
- tg.globalAlpha=1;
- const tex=new T.CanvasTexture(tc);tex.encoding=T.sRGBEncoding;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(.45,.45);
- const acet=new T.MeshPhysicalMaterial({map:tex,roughness:.26,metalness:0,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.1});
- const metal=new T.MeshStandardMaterial({color:0xdcdce4,metalness:1,roughness:.2});
- const glass=new T.MeshPhysicalMaterial({color:0xdfe8ff,metalness:0,roughness:.03,clearcoat:1,transparent:true,opacity:.2,side:T.DoubleSide,depthWrite:false,envMapIntensity:2.2});
- const padM=new T.MeshPhysicalMaterial({color:0xeef3ff,roughness:.15,transparent:true,opacity:.55,clearcoat:1});
- const A=1.05,B=.8,N=2.7,GAP=.42,OX=A+.16+GAP/2;
- const outline=(o0,oT)=>{const p=[];for(let i=0;i<96;i++){const t=i/96*Math.PI*2,c=Math.cos(t),s=Math.sin(t),o=o0+oT*Math.max(0,s);const x=(A+o)*Math.sign(c)*Math.abs(c)**(2/N);let y=(B+o)*Math.sign(s)*Math.abs(s)**(2/N);y-=.06*x*x*(s<0?1:0);p.push(new T.Vector2(x,y))}return p};
- const g=new T.Group();sc.add(g);
- const rimShape=new T.Shape(outline(.13,.09));rimShape.holes.push(new T.Path(outline(0,0)));
- const rimGeo=new T.ExtrudeGeometry(rimShape,{depth:.16,bevelEnabled:true,bevelThickness:.045,bevelSize:.04,bevelSegments:4,curveSegments:8});rimGeo.translate(0,0,-.08);
- const lensGeo=new T.ShapeGeometry(new T.Shape(outline(.02,0)));
- const lenses=[];
- [-1,1].forEach(sd=>{g.add(Object.assign(new T.Mesh(rimGeo,acet),{}));g.children[g.children.length-1].position.x=sd*OX;
-  const l=new T.Mesh(lensGeo,glass);l.position.set(sd*OX,0,0);g.add(l);lenses.push(l);
-  const p=new T.Mesh(new T.SphereGeometry(.13,18,12),padM);p.scale.set(.55,1,.3);p.position.set(sd*(GAP/2+.2),-.2,-.26);p.rotation.y=sd*.5;g.add(p);
-  const pa2=new T.Mesh(new T.CylinderGeometry(.014,.014,.34,8),metal);pa2.position.set(sd*(GAP/2+.17),0,-.17);pa2.rotation.x=.9;g.add(pa2)});
- const bc=new T.QuadraticBezierCurve3(new T.Vector3(-GAP/2-.12,.42,0),new T.Vector3(0,.72,0),new T.Vector3(GAP/2+.12,.42,0));
- g.add(new T.Mesh(new T.TubeGeometry(bc,24,.085,12,false),acet));
- const HX=OX+A+.12,pivots=[];
- const tshape=new T.Shape();tshape.absellipse(0,0,.05,.11,0,Math.PI*2,false,0);
- const tcurve=new T.CatmullRomCurve3([new T.Vector3(0,0,0),new T.Vector3(0,0,-1.6),new T.Vector3(0,-.04,-3.1),new T.Vector3(0,-.28,-3.75),new T.Vector3(0,-.75,-4.1)]);
- const tgeo=new T.ExtrudeGeometry(tshape,{steps:80,bevelEnabled:false,extrudePath:tcurve});
- const wgeo=new T.TubeGeometry(tcurve,60,.018,6,false);
- [-1,1].forEach(sd=>{const pv=new T.Group();pv.position.set(sd*HX,.32,-.16);g.add(pv);
-  pv.add(new T.Mesh(tgeo,acet));pv.add(new T.Mesh(wgeo,metal));
-  for(let k=0;k<5;k++){const b=new T.Mesh(new T.CylinderGeometry(.05,.05,.05,14),metal);b.position.set(-sd*.03,(k-2)*.056,.06);pv.add(b)}
-  const plate=new T.Mesh(new T.BoxGeometry(.16,.3,.06),metal);plate.position.set(-sd*.09,0,.12);pv.add(plate);
-  pivots.push({pv,sd})});
+ const tex=new T.CanvasTexture(tortCanvas());tex.encoding=T.sRGBEncoding;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(.32,.32);tex.anisotropy=Math.min(8,(r.capabilities&&r.capabilities.getMaxAnisotropy)?r.capabilities.getMaxAnisotropy():1);
+ const acet=new T.MeshPhysicalMaterial({map:tex,roughness:.2,metalness:0,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:1.25});
+ const metal=new T.MeshStandardMaterial({color:0xe4e4ec,metalness:1,roughness:.16,envMapIntensity:1.2});
+ const glass=new T.MeshPhysicalMaterial({color:0xeef3ff,metalness:0,roughness:0,clearcoat:1,clearcoatRoughness:0,transparent:true,opacity:.14,side:T.DoubleSide,depthWrite:false,envMapIntensity:3});
+ const BG=buildGlasses(T,'panto',{acet,metal,metal2:metal,lens:glass,pad:glass,tip:acet},false);
+ const g=BG.g;sc.add(g);const lenses=BG.lenses,pivots=BG.pivots,OX=BG.OX,HXs=BG.hx,PZ=BG.pz;
  const st=document.createElement('canvas');st.width=st.height=256;const stx=st.getContext('2d');
  if(stx){const sgr=stx.createRadialGradient(128,128,0,128,128,128);sgr.addColorStop(0,'rgba(12,14,43,.55)');sgr.addColorStop(1,'rgba(12,14,43,0)');stx.fillStyle=sgr;stx.fillRect(0,0,256,256)}
  const shadow=new T.Mesh(new T.PlaneGeometry(7,2.4),new T.MeshBasicMaterial({map:new T.CanvasTexture(st),transparent:true,depthWrite:false,opacity:.6}));shadow.rotation.x=-Math.PI/2;shadow.position.y=-1.55;sc.add(shadow);
- const anch=[{o:g,v:new T.Vector3(-OX-.6,B+.12,.1)},{o:pivots[1].pv,v:new T.Vector3(0,.16,.06)},{o:g,v:new T.Vector3(-OX,0,0)},{o:pivots[1].pv,v:new T.Vector3(0,-.04,-2.6)}];
+ const anch=[{o:g,v:new T.Vector3(-(OX+BG.maxX*.55),BG.maxY+.14,.08)},{o:pivots[1].pv,v:new T.Vector3(0,.12,.02)},{o:g,v:new T.Vector3(-OX,0,.04)},{o:pivots[1].pv,v:new T.Vector3(.06,-.02,-2.4)}];
  gl.setCol=i=>{const c=CL[i];if(i===0){acet.map=tex;acet.color.set(0xffffff);acet.transparent=false;acet.opacity=1;acet.roughness=.26}else{acet.map=null;acet.color.set(c.hex);const cr=i===2;acet.transparent=cr;acet.opacity=cr?.55:1;acet.roughness=cr?.06:.26}acet.needsUpdate=true;gl.ver++};
  const size=()=>{const w=can.clientWidth,h=can.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();gl.aspect=w/h;gl.w=w;gl.h=h;gl.ver++};
  gl.r=r;gl.size=size;
@@ -928,9 +901,9 @@ function initGL(){
   const z=keys([12.5,10.4,9.4,9.8,11.6],p)*(gl.aspect<1?1.25/Math.sqrt(Math.max(.45,gl.aspect)):1);
   g.rotation.set(rx,ry,0);cam.position.z=z;
   shadow.scale.x=.65+.35*Math.abs(Math.cos(ry));shadow.material.opacity=.55-.15*Math.abs(Math.sin(rx));
-  pivots.forEach(({pv,sd})=>{pv.rotation.y=sd*(Math.PI/2*.93)*fold;pv.position.x=sd*(HX+ex*.6);pv.position.z=-.16-(sd>0?fold*.2:0)});
+  pivots.forEach(({pv,sd})=>{pv.rotation.y=sd*(Math.PI/2*.93)*fold;pv.position.x=sd*(HXs+ex*.6);pv.position.z=PZ-(sd>0?fold*.2:0)});
   lenses.forEach(l=>{l.position.z=pop*1.2;l.scale.setScalar(1+pop*.06)});
-  anch[2].v.z=pop*1.2;
+  anch[2].v.z=.04+pop*1.2;
   r.render(sc,cam);
   if(gl.w>0){g.updateMatrixWorld(true);anch.forEach((a,i)=>{v3.copy(a.v);a.o.localToWorld(v3);v3.project(cam);const x=(v3.x+1)/2*gl.w,y=(1-v3.y)/2*gl.h;calls[i].style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`})}
  };
@@ -1041,26 +1014,79 @@ function studioInit(){
  const key=new T.DirectionalLight(0xffffff,1.2);key.position.set(4,7,8);sc.add(key);
  const rimL=new T.DirectionalLight(0xff7a55,.9);rimL.position.set(-6,3,-6);sc.add(rimL);
  sc.add(new T.AmbientLight(0xffffff,.22));
- const tc=document.createElement('canvas');tc.width=tc.height=512;const tg=tc.getContext('2d');
- tg.fillStyle='#3f1c0a';tg.fillRect(0,0,512,512);const blob=['#c97a2c','#1a0a03','#e5a64a','#7a3d14','#2c1206'];
- for(let i=0;i<170;i++){const x=Math.random()*512,y=Math.random()*512,rr=8+Math.random()*48,gg=tg.createRadialGradient(x,y,0,x,y,rr),c=blob[i%5];gg.addColorStop(0,c);gg.addColorStop(1,c+'00');tg.globalAlpha=.35+Math.random()*.5;tg.fillStyle=gg;tg.beginPath();tg.ellipse(x,y,rr*1.6,rr,Math.random()*3,0,7);tg.fill()}
- const tex=new T.CanvasTexture(tc);tex.encoding=T.sRGBEncoding;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(.45,.45);
- const ac=o=>new T.MeshPhysicalMaterial(Object.assign({roughness:.26,metalness:0,clearcoat:1,clearcoatRoughness:.06,envMapIntensity:1.1},o));
- const M=[ac({map:tex}),ac({color:0x16171f}),ac({color:0xbcd9e8,transparent:true,opacity:.55,roughness:.06}),ac({color:0xff5a36}),ac({color:0x2440e0}),new T.MeshStandardMaterial({color:0xd4ad55,metalness:1,roughness:.22})];
- const metal=new T.MeshStandardMaterial({color:0xdcdce4,metalness:1,roughness:.2});
- const clear=new T.MeshPhysicalMaterial({color:0xdfe8ff,roughness:.03,clearcoat:1,transparent:true,opacity:.18,side:T.DoubleSide,depthWrite:false,envMapIntensity:2.2});
+ const tex=new T.CanvasTexture(tortCanvas());tex.encoding=T.sRGBEncoding;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.repeat.set(.32,.32);tex.anisotropy=Math.min(8,(r.capabilities&&r.capabilities.getMaxAnisotropy)?r.capabilities.getMaxAnisotropy():1);
+ const ac=o=>new T.MeshPhysicalMaterial(Object.assign({roughness:.2,metalness:0,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:1.25},o));
+ const M=[ac({map:tex}),ac({color:0x141519,roughness:.16}),ac({color:0xc6dcea,transparent:true,opacity:.5,roughness:.04}),ac({color:0xff5a36}),ac({color:0x2440e0}),new T.MeshStandardMaterial({color:0xd8b25c,metalness:1,roughness:.18,envMapIntensity:1.3})];
+ const metal=new T.MeshStandardMaterial({color:0xe4e4ec,metalness:1,roughness:.16,envMapIntensity:1.2});
+ const clear=new T.MeshPhysicalMaterial({color:0xeef3ff,roughness:0,clearcoat:1,transparent:true,opacity:.14,side:T.DoubleSide,depthWrite:false,envMapIntensity:3});
+ const pad=new T.MeshPhysicalMaterial({color:0xf2f5ff,roughness:.1,clearcoat:1,transparent:true,opacity:.5});
  const sunM=new T.MeshPhysicalMaterial({color:0x221c30,roughness:.04,clearcoat:1,transparent:true,opacity:.86,side:T.DoubleSide,depthWrite:false,envMapIntensity:2.4});
  const st=document.createElement('canvas');st.width=st.height=256;const stx=st.getContext('2d');
  if(stx){const sgr=stx.createRadialGradient(128,128,0,128,128,128);sgr.addColorStop(0,'rgba(12,14,43,.5)');sgr.addColorStop(1,'rgba(12,14,43,0)');stx.fillStyle=sgr;stx.fillRect(0,0,256,256)}
  const shadow=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:new T.CanvasTexture(st),transparent:true,depthWrite:false}));shadow.rotation.x=-Math.PI/2;sc.add(shadow);
- return{T,r,sc,cam,M,metal,clear,sunM,shadow,can};
+ return{T,r,sc,cam,M,metal,clear,sunM,shadow,can,pad};
+}
+let TORT=null;
+function tortCanvas(){
+ if(TORT)return TORT;const c=document.createElement('canvas');c.width=c.height=1024;const g=c.getContext('2d');TORT=c;if(!g)return c;
+ const bg=g.createLinearGradient(0,0,1024,1024);bg.addColorStop(0,'#3a1907');bg.addColorStop(.5,'#5a2a0c');bg.addColorStop(1,'#2a1105');g.fillStyle=bg;g.fillRect(0,0,1024,1024);
+ const R=(a,b)=>a+Math.random()*(b-a);
+ const blob=(col,n,r0,r1,al)=>{for(let i=0;i<n;i++){const x=R(0,1024),y=R(0,1024),rr=R(r0,r1),gg=g.createRadialGradient(x,y,0,x,y,rr);gg.addColorStop(0,col);gg.addColorStop(.6,col+'99');gg.addColorStop(1,col+'00');g.globalAlpha=R(al*.6,al);g.fillStyle=gg;g.beginPath();g.ellipse(x,y,rr*R(1.2,2.2),rr,R(0,3.14),0,7);g.fill()}};
+ blob('#c8742a',60,40,120,.7);blob('#e7a64c',70,20,70,.6);blob('#f2c36a',40,8,30,.5);blob('#140602',110,10,60,.85);blob('#2b0f04',60,30,90,.6);
+ for(let i=0;i<900;i++){g.fillStyle=Math.random()<.5?'#0d0401':'#f0b860';g.globalAlpha=R(.15,.45);g.beginPath();g.arc(R(0,1024),R(0,1024),R(.6,2.4),0,7);g.fill()}
+ g.globalAlpha=1;return c}
+function sweepGeo(T,curve,N,M,prof){
+ const pos=[],uv=[],idx=[],P=curve.getSpacedPoints(N),X=new T.Vector3(1,0,0),t=new T.Vector3(),u=new T.Vector3(),sd=new T.Vector3();
+ for(let i=0;i<=N;i++){const s=i/N;curve.getTangentAt(Math.min(.999,Math.max(.001,s)),t);u.crossVectors(X,t).normalize();sd.crossVectors(t,u).normalize();const wh=prof(s),w=wh[0],h=wh[1];
+  for(let j=0;j<M;j++){const a=j/M*Math.PI*2,c=Math.cos(a),si=Math.sin(a),px=w*Math.sign(c)*Math.abs(c)**.55,py=h*Math.sign(si)*Math.abs(si)**.55;
+   pos.push(P[i].x+sd.x*px+u.x*py,P[i].y+sd.y*px+u.y*py,P[i].z+sd.z*px+u.z*py);uv.push(s*3,j/M)}}
+ for(let i=0;i<N;i++)for(let j=0;j<M;j++){const a=i*M+j,b=i*M+(j+1)%M,c=(i+1)*M+j,d=(i+1)*M+(j+1)%M;idx.push(a,c,b,b,c,d)}
+ const c0=pos.length/3;pos.push(P[0].x,P[0].y,P[0].z);uv.push(0,0);const c1=c0+1;pos.push(P[N].x,P[N].y,P[N].z);uv.push(1,1);
+ for(let j=0;j<M;j++){idx.push(c0,j,(j+1)%M);idx.push(c1,N*M+(j+1)%M,N*M+j)}
+ const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();return geo}
+function buildGlasses(T,shape,M,gold){
+ const brow=shape==='browline';
+ const base=baseOutline(T,shape),maxY=Math.max(...base.map(p=>p.y));
+ const o0=gold?.045:brow?.05:.1,oT=gold?.012:brow?.24:.075;
+ const outer=offsetPts(T,base,p=>o0+oT*Math.max(0,p.y/maxY));
+ const dep=gold?.06:.14,bev={depth:dep,bevelEnabled:true,bevelThickness:gold?.02:.05,bevelSize:gold?.016:.042,bevelSegments:gold?3:5,curveSegments:4};
+ const shp=new T.Shape(outer);shp.holes.push(new T.Path(base));
+ const rimG=new T.ExtrudeGeometry(shp,bev);rimG.translate(0,0,-dep/2);
+ const lensG=new T.ShapeGeometry(new T.Shape(offsetPts(T,base,()=>.012)));
+ {const pa=lensG.attributes.position;for(let i=0;i<pa.count;i++){const x=pa.getX(i),y=pa.getY(i);pa.setZ(i,.04-.05*(x*x+y*y))}lensG.computeVertexNormals()}
+ const minX=Math.min(...outer.map(p=>p.x)),maxX=Math.max(...outer.map(p=>p.x)),GAP=gold?.42:.34,OX=GAP/2-minX;
+ const g=new T.Group(),lenses=[],pivots=[],fm=gold?M.metal2:M.acet;
+ [-1,1].forEach(sd=>{const m=new T.Mesh(rimG,fm);m.position.x=sd*OX;if(sd<0)m.scale.x=-1;g.add(m);
+  const l=new T.Mesh(lensG,M.lens);l.position.x=sd*OX;if(sd<0)l.scale.x=-1;l.renderOrder=2;g.add(l);lenses.push(l)});
+ const by=maxY*.3;
+ if(gold){[0,.22].forEach(dy=>{const bc=new T.QuadraticBezierCurve3(new T.Vector3(-GAP/2-.06,by+dy,0),new T.Vector3(0,by+dy+.16,0),new T.Vector3(GAP/2+.06,by+dy,0));g.add(new T.Mesh(new T.TubeGeometry(bc,24,.022,8,false),fm))});
+  [-1,1].forEach(sd=>{const p=new T.Mesh(new T.SphereGeometry(.12,18,12),M.pad);p.scale.set(.5,1,.28);p.position.set(sd*(GAP/2+.12),-.18,-.24);p.rotation.y=sd*.5;g.add(p);const a=new T.Mesh(new T.CylinderGeometry(.012,.012,.3,6),M.metal);a.position.set(sd*(GAP/2+.1),-.02,-.14);a.rotation.x=.9;g.add(a)})}
+ else{const w=GAP/2+.14,bs=new T.Shape();bs.moveTo(-w,by-.04);bs.quadraticCurveTo(0,by+.2,w,by-.04);bs.lineTo(w,by+.2);bs.quadraticCurveTo(0,by+.42,-w,by+.2);bs.closePath();const bgeo=new T.ExtrudeGeometry(bs,bev);bgeo.translate(0,0,-dep/2);g.add(new T.Mesh(bgeo,fm))}
+ const hx=OX+maxX-.08,hy=maxY*.45,lugD=gold?.2:.4,pz=-dep/2-lugD;
+ const lw=gold?.05:.08,lh=gold?.07:.14,lr=gold?.02:.05,lug=new T.Shape();
+ lug.moveTo(-lw+lr,-lh);lug.lineTo(lw-lr,-lh);lug.quadraticCurveTo(lw,-lh,lw,-lh+lr);lug.lineTo(lw,lh-lr);lug.quadraticCurveTo(lw,lh,lw-lr,lh);lug.lineTo(-lw+lr,lh);lug.quadraticCurveTo(-lw,lh,-lw,lh-lr);lug.lineTo(-lw,-lh+lr);lug.quadraticCurveTo(-lw,-lh,-lw+lr,-lh);
+ const lugG=new T.ExtrudeGeometry(lug,{depth:lugD,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:3,curveSegments:4});lugG.translate(0,0,pz);
+ const prof=gold?(s=>[.022,.03+.02*sstep(.75,.85,s)]):(s=>[.036+.008*sstep(.75,.95,s),.1-.04*sstep(0,.35,s)+.03*sstep(.7,.92,s)]);
+ const PTS=[[0,0,0],[.02,0,-1.1],[.05,-.01,-2.4],[.07,-.1,-3.1],[.06,-.42,-3.55],[.04,-.8,-3.8]];
+ [-1,1].forEach(sd=>{
+  const lg=new T.Mesh(lugG,fm);lg.position.set(sd*hx,hy,0);g.add(lg);
+  if(!gold)[0,1].forEach(k=>{const rv=new T.Mesh(new T.CylinderGeometry(.026,.026,.02,16),M.metal);rv.rotation.x=Math.PI/2;rv.position.set(sd*(hx-.02-k*.13),hy+.04,dep/2+.045);g.add(rv)});
+  const pv=new T.Group();pv.position.set(sd*hx,hy,pz);g.add(pv);
+  const c=new T.CatmullRomCurve3(PTS.map(q=>new T.Vector3(sd*q[0],q[1],q[2])));
+  pv.add(new T.Mesh(sweepGeo(T,c,90,16,prof),fm));
+  if(gold){const tc2=new T.CatmullRomCurve3(c.getSpacedPoints(40).slice(26));pv.add(new T.Mesh(sweepGeo(T,tc2,40,14,()=>[.04,.07]),M.tip))}
+  else pv.add(new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(c.getSpacedPoints(30).slice(1,22)),40,.014,6,false),M.metal));
+  for(let k=0;k<5;k++){const b=new T.Mesh(new T.CylinderGeometry(.034,.034,.045,14),M.metal);b.position.set(0,(k-2)*.05,0);pv.add(b)}
+  pivots.push({pv,sd})});
+ return{g,lenses,pivots,OX,maxX,maxY,hx,hy,pz,dep};
 }
 function baseOutline(T,s){
  const P=[],n=128;
  for(let i=0;i<n;i++){const t=i/n*Math.PI*2,c=Math.cos(t),si=Math.sin(t);
   const se=(a,b,e)=>[a*Math.sign(c)*Math.abs(c)**(2/e),b*Math.sign(si)*Math.abs(si)**(2/e)];
   let x,y;
-  if(s==='round')[x,y]=se(.95,.9,2);
+  if(s==='panto'){[x,y]=se(1.05,.82,2.7);if(y<0)y*=1-.16*Math.max(0,-x/1.05)}
+  else if(s==='round')[x,y]=se(.95,.9,2);
   else if(s==='square')[x,y]=se(1.1,.78,4.4);
   else if(s==='cat'){[x,y]=se(1.08,.7,2.6);if(y>0)y+=.3*Math.max(0,x/1.08)**2.4;else y*=1-.25*Math.max(0,x/1.08)}
   else if(s==='aviator'){[x,y]=se(1.06,.9,2.3);if(y>0)y*=.78;else y*=1+.22*Math.max(0,.3-x/1.06)}
@@ -1073,26 +1099,9 @@ function renderFrame(k){
  if(!studio.S){studio.S=studioInit();if(!studio.S)return null}
  const S=studio.S,T=S.T,[shape,ci0,sun0,view]=k.split('|'),ci=+ci0,sun=sun0==='1',front=view==='f';
  const RW=front?960:900,RH=front?380:540;S.r.setSize(RW,RH,false);S.can.width=RW;S.can.height=RH;S.cam.aspect=RW/RH;S.cam.updateProjectionMatrix();
- const g=new T.Group(),gold=ci===5,brow=shape==='browline',mat=S.M[ci],lensM=sun?S.sunM:S.clear;
- const base=baseOutline(T,shape),maxY=Math.max(...base.map(p=>p.y));
- const o0=gold?.05:brow?.05:.12,oT=gold?.02:brow?.26:.08;
- const outer=offsetPts(T,base,p=>o0+oT*Math.max(0,p.y/maxY));
- const shp=new T.Shape(outer);shp.holes.push(new T.Path(base));
- const dep=gold?.07:.15;
- const geo=new T.ExtrudeGeometry(shp,{depth:dep,bevelEnabled:true,bevelThickness:gold?.02:.04,bevelSize:gold?.018:.035,bevelSegments:3,curveSegments:6});geo.translate(0,0,-dep/2);
- const lgeo=new T.ShapeGeometry(new T.Shape(offsetPts(T,base,()=>.015)));
- const minX=Math.min(...outer.map(p=>p.x)),maxX=Math.max(...outer.map(p=>p.x)),GAP=.38,OX=GAP/2-minX;
- const geos=[geo,lgeo];
- [-1,1].forEach(sd=>{const rm1=new T.Mesh(geo,brow&&!gold?mat:mat);rm1.position.x=sd*OX;if(sd<0)rm1.scale.x=-1;g.add(rm1);
-  const l=new T.Mesh(lgeo,lensM);l.position.x=sd*OX;if(sd<0)l.scale.x=-1;g.add(l)});
- const by=maxY*.35,bc=new T.QuadraticBezierCurve3(new T.Vector3(-GAP/2-.07,by,0),new T.Vector3(0,by+.26,0),new T.Vector3(GAP/2+.07,by,0));
- const bgeo=new T.TubeGeometry(bc,24,gold?.035:.075,10,false);geos.push(bgeo);g.add(new T.Mesh(bgeo,mat));
- const tsh=new T.Shape();tsh.absellipse(0,0,gold?.025:.05,gold?.05:.1,0,Math.PI*2,false,0);
- const tcur=new T.CatmullRomCurve3([new T.Vector3(0,0,0),new T.Vector3(0,0,-1.6),new T.Vector3(0,-.05,-3),new T.Vector3(0,-.3,-3.6),new T.Vector3(0,-.7,-3.95)]);
- const tgeo=new T.ExtrudeGeometry(tsh,{steps:70,bevelEnabled:false,extrudePath:tcur});geos.push(tgeo);
- const hx=OX+maxX-.06,hy=maxY*.42;
- [-1,1].forEach(sd=>{const pv=new T.Group();pv.position.set(sd*hx,hy,-.12);pv.rotation.y=-sd*.07;pv.add(new T.Mesh(tgeo,gold?S.M[1]:mat));
-  const h=new T.Mesh(new T.BoxGeometry(.16,.24,.26),S.metal);h.position.set(-sd*.04,0,.04);pv.add(h);g.add(pv)});
+ const gold=ci===5,lensM=sun?S.sunM:S.clear;
+ const BG=buildGlasses(T,shape,{acet:S.M[ci],metal:S.metal,metal2:S.M[5],lens:lensM,pad:S.pad,tip:S.M[1]},gold),g=BG.g;
+ BG.pivots.forEach(({pv,sd})=>{pv.rotation.y=-sd*.06});
  if(front)g.rotation.set(0,0,0);else g.rotation.set(.16,-.55,0);
  S.sc.add(g);g.updateMatrixWorld(true);
  const bb=new T.Box3().setFromObject(g),c=bb.getCenter(new T.Vector3()),sz=bb.getSize(new T.Vector3());
@@ -1103,7 +1112,7 @@ function renderFrame(k){
  S.r.render(S.sc,S.cam);
  let u;try{u=S.can.toDataURL('image/webp',.9)}catch(e){u=S.can.toDataURL()}
  if(!/^data:image\/(webp|png)/.test(u))u=S.can.toDataURL();
- S.sc.remove(g);geos.forEach(x=>x.dispose());
+ S.sc.remove(g);g.traverse(o=>{if(o.geometry)o.geometry.dispose()});
  return u;
 }
 let railDown=null,railMoved=false;
@@ -1270,7 +1279,7 @@ function tick(t){
 function frameAll(t){
  const dt=Math.min(64,t-(lastT||t));lastT=t;
  if(sm.active){sm.y+=(sm.t-sm.y)*.13;if(Math.abs(sm.t-sm.y)<.6){sm.y=sm.t;sm.active=false}sm.own=true;scrollTo({top:sm.y,behavior:'instant'})}
- const pH=vis.get(heroSec)?prog(heroSec):0,pF=gl.ok&&vis.get(fsec)?prog(fsec):0,pM=vis.get(makeSec)?prog(makeSec):0;
+ const pH=vis.get(heroSec)?prog(heroSec):0,pF=vis.get(fsec)?prog(fsec):0,pM=vis.get(makeSec)?prog(makeSec):0;
  const irisK=rm?[]:irises.filter(el=>vis.get(el)).map(el=>[el,clamp((innerHeight-el.getBoundingClientRect().top)/(innerHeight*.8))]);
  const y=scrollY,dy=lastY<0?0:y-lastY;vel+=(dy-vel)*(Math.abs(dy)>Math.abs(vel)?.35:.06);
  if(vis.get(mqSec)&&!rm){mqx+=(.6+Math.abs(vel)*.5)*dt/16;const sk=clamp(vel*-.25,-10,10);if(!mqW[0])mqW=[mq1.scrollWidth/4||1,mq2.scrollWidth/4||1];const w1=mqW[0],w2=mqW[1];mq1.style.transform=`translate3d(${(-(mqx%w1)).toFixed(1)}px,0,0) skewX(${sk.toFixed(2)}deg)`;mq2.style.transform=`translate3d(${((mqx%w2)-w2).toFixed(1)}px,0,0) skewX(${sk.toFixed(2)}deg)`}
@@ -1300,6 +1309,7 @@ function frameAll(t){
   const a=Math.min(3,Math.floor(gl.sp*4));if(a!==gl.act){gl.act=a;parts.forEach((li,i)=>li.classList.toggle('on',i===a));pdesc.textContent=parts[a].querySelector('p').textContent;click(1500,.1)}
   calls.forEach((c,i)=>{const on=i===a&&gl.sp>.04;if(c.classList.contains('on')!==on)c.classList.toggle('on',on)});
  }
+ if(!gl.ok&&vis.get(fsec)){const a=Math.min(3,Math.floor(pF*4));if(a!==gl.act){gl.act=a;parts.forEach((li,i)=>li.classList.toggle('on',i===a));pdesc.textContent=parts[a].querySelector('p').textContent}}
  if(cp.on){cp.x+=(cp.tx-cp.x)*.2;cp.y+=(cp.ty-cp.y)*.2;cur.style.transform=`translate3d(${cp.x.toFixed(1)}px,${cp.y.toFixed(1)}px,0)`}
 }
 readCols();
