@@ -396,6 +396,48 @@ html.lite .mtrack{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;transf
 html.lite .mtrack::-webkit-scrollbar{display:none}
 html.lite .mp{flex:0 0 86vw;scroll-snap-align:center}
 html.lite .mdots{display:none}
+
+/* ordering */
+.rail .buy{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.rail .price{font-weight:800;font-size:18px}.rail .price.tbc{font-weight:600;font-size:14px;color:var(--mute);max-width:12ch;line-height:1.25}
+.rail .bb{display:flex;gap:8px}
+.how{background:var(--bg)}
+.hsteps{list-style:none;padding:0;margin:32px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.hsteps li{background:var(--bg2);border-radius:24px;padding:24px;display:grid;gap:8px;align-content:start}
+.hsteps b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--cor);color:#fff;font-size:18px}
+.hsteps p{color:var(--mute)}
+@media(max-width:820px){.hsteps{grid-template-columns:minmax(0,1fr)}}
+#ord{border:0;padding:0;margin:auto auto 0;width:100%;max-width:560px;max-height:92svh;overflow:auto;border-radius:28px 28px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -20px 60px #0006;overscroll-behavior:contain}
+@media(min-width:821px){#ord{margin:auto;border-radius:28px;max-height:90vh}}
+#ord::backdrop{background:rgba(12,14,43,.6)}
+#oform,.odone{padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:20px}
+.ohd{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-22px;background:var(--bg);padding:8px 0;z-index:1}
+.ohd h2{font-size:24px}
+.ox{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
+#oform fieldset{border:0;padding:0;margin:0;display:grid;gap:10px;min-width:0}
+#oform legend{font-weight:800;font-size:16px;padding:0;margin-bottom:10px}
+#oform select,#oform input,#oform textarea{width:100%;min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);padding:10px 14px;font:inherit;font-size:16px}
+#oform .f{font-size:14px;font-weight:600;margin-bottom:-4px}
+#oform [aria-invalid=true]{border-color:var(--cor)}
+.ocol button{width:40px;height:40px}
+.osel{font-size:14px;color:var(--mute)}
+.och{display:flex;flex-wrap:wrap;gap:8px}
+.och label{position:relative;display:block}
+.och input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.och span{display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 14px;border-radius:14px;background:var(--bg2);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:700;font-size:15px;line-height:1.25}
+.och span small{font-weight:500;color:var(--mute);font-size:13px}
+.och input:checked+span{box-shadow:inset 0 0 0 2px var(--cor);background:color-mix(in srgb,var(--cor) 12%,var(--bg2))}
+.och input:focus-visible+span{outline:2px solid var(--cob);outline-offset:2px}
+.osum{background:var(--bg2);border-radius:16px;padding:14px 16px;display:grid;gap:4px;font-size:15px}
+.osum b{font-size:13px;color:var(--mute);font-weight:600}
+.oerr{color:var(--cor);font-weight:700;min-height:0}.oerr:empty{display:none}
+.owa{width:100%;min-height:54px;font-size:17px}
+.odone h2{font-size:26px}.odone p{color:var(--mute)}
+.obar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 97%,transparent);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--ez)}
+.obar .btn{flex:1}
+.obar.on{transform:none}
+html.lite .obar{display:flex}
+html.lite .foot2{padding-bottom:96px}
 </style>
 </head>
 <body>
@@ -421,12 +463,12 @@ html.lite .mdots{display:none}
  <p class="skip">Tap to skip</p>
 </div>
 
-<a class="skip2" href="#frame">Skip the intro</a>
+<a class="skip2" href="#frames">Skip the intro</a>
 <div id="cur" aria-hidden="true"><i></i><span></span></div>
 
 <header id="nav">
  <a class="brand" href="#top" aria-label="Irisarc, back to top"><svg viewBox="0 0 64 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="14" r="11" fill="none" stroke="var(--cor)" stroke-width="4"/><path d="M25 12q7-6 14 0" fill="none" stroke="currentColor" stroke-width="4"/></svg><span class="bt">Irisarc</span></a>
- <nav class="links" aria-label="Sections"><a href="#frame">Frames</a><a href="#lenses">Lenses</a><a href="#frames">Collection</a><a href="#made">Craft</a><a href="#tryon">Try on</a><a href="#visit">Visit</a></nav>
+ <nav class="links" aria-label="Sections"><a href="#frames">Shop frames</a><a href="#tryon">Try on</a><a href="#lenses">Lenses</a><a href="#how">How to order</a><a href="#eyetest">Eye test</a><a href="#visit">Visit</a></nav>
  <div class="rx" id="rx" title="Your scroll, as a prescription: reach 0.00 at the end of the page"><span>Your focus</span><b id="rxv">−2.75</b></div>
  <button class="snd" id="snd" type="button" aria-pressed="false" aria-label="Sound"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="wv" d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
  <a class="btn sm" href="#eyetest"><span class="lg">Book eye test</span><span class="sh">Book</span></a>
@@ -442,178 +484,26 @@ html.lite .mdots{display:none}
    <p class="eyebrow">Opticians on Sample Street</p>
    <h1 class="split" id="h1">Every detail, back in focus.</h1>
    <p class="lede">Frames chosen by hand, lenses cut to your prescription and unhurried eye tests, all under one roof on Sample Street.</p>
-   <div class="cta"><a class="btn" href="#eyetest">Book an eye test</a><a class="btn ghost" href="#frames">See the frames</a></div>
+   <div class="cta"><a class="btn" href="#frames">Shop frames</a><a class="btn ghost" href="#eyetest">Book an eye test</a></div>
    <p class="hint"><i></i>Hover over the eye chart to look through a lens. Scroll down and it comes into focus.</p>
   </div></div>
  </div>
 </section>
 
-<section class="frame" id="frame" aria-labelledby="fh">
- <div class="pin">
-  <div class="fgrid wrap">
-   <div class="fcopy">
-    <h2 id="fh" data-scr>One frame, taken apart.</h2>
-    <p class="lede">Scroll to take it apart, or drag to spin it. Every pair is checked at these four points before it leaves the shop.</p>
-    <ol class="parts" id="parts">
-     <li><h3>The front</h3><p>Cut from acetate and polished by hand until every edge feels soft.</p></li>
-     <li><h3>The hinges</h3><p>Five-barrel hinges, riveted through, so the arms open the same way for years.</p></li>
-     <li><h3>The lenses</h3><p>Edged to your prescription and centred on your pupils, measured at the fitting.</p></li>
-     <li><h3>The arms</h3><p>A wire core inside lets us warm and bend them to sit right behind your ears.</p></li>
-    </ol>
-    <p id="pdesc"></p>
-    <div class="sw" id="sw" role="radiogroup" aria-label="Frame colour"><span>Colour</span></div>
-   </div>
-   <div class="stage" id="stage" data-cursor="Spin" tabindex="0" aria-label="3D frame. Use the left and right arrow keys to spin it.">
-    <canvas id="gl" aria-label="A pair of glasses that turns and comes apart as you scroll" role="img"></canvas>
-    <div id="glfb" hidden></div>
-    <div class="call" id="c0"><i></i><span>Polished acetate</span></div>
-    <div class="call" id="c1"><i></i><span>Five-barrel hinge</span></div>
-    <div class="call l" id="c2"><i></i><span>Lens, edged to fit</span></div>
-    <div class="call" id="c3"><i></i><span>Wire core</span></div>
-   </div>
-  </div>
-  <div class="ftrack" aria-hidden="true"><i id="fbar"></i></div>
- </div>
-</section>
-
-<section class="lab band iris" id="lenses" aria-labelledby="lh">
- <div class="wrap lgrid">
-  <div class="lcopy" data-rise>
-   <h2 id="lh" data-scr>A lens does more than sharpen.</h2>
-   <p class="lede">Pick a lens, then drag the circle across the view to see what it changes.</p>
-   <div class="tabs" role="tablist" id="ltabs" aria-label="Lens types"></div>
-   <div class="ldesc" aria-live="polite" role="tabpanel" id="lpanel" aria-labelledby="lt-single"><h3 id="ldt"></h3><p id="ldp"></p></div>
-   <label class="sun" id="sunw" hidden><span>Sunlight</span><input type="range" id="sun" min="0" max="100" value="75"></label>
-  </div>
-  <div class="view" data-rise data-cursor="Drag">
-   <div class="vwrap"><svg class="sb" viewBox="0 0 800 520" aria-hidden="true">
-    <defs>
-     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#ffd8bd"/></linearGradient>
-     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3059d6"/><stop offset="1" stop-color="#172a80"/></linearGradient>
-     <radialGradient id="glow"><stop offset="0" stop-color="#5fb4ff" stop-opacity=".75"/><stop offset="1" stop-color="#5fb4ff" stop-opacity="0"/></radialGradient>
-     <radialGradient id="lglass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0c0e2b" stop-opacity=".22"/></radialGradient>
-     <filter id="fz" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4.5"/></filter>
-     <clipPath id="lc"><circle id="lcc" cx="420" cy="260" r="135"/></clipPath>
-     <clipPath id="frameclip"><rect width="800" height="520" rx="28"/></clipPath>
-     <g id="art">
-      <rect width="800" height="320" fill="url(#sky)"/>
-      <circle cx="610" cy="118" r="44" fill="#fff4dc"/>
-      <path d="M0 250 Q120 200 240 236 T470 228 T800 214 V320 H0Z" fill="#7d93d6"/>
-      <g fill="#5a6fbf"><rect x="300" y="200" width="26" height="70"/><rect x="330" y="178" width="20" height="92"/><rect x="354" y="214" width="34" height="56"/><rect x="392" y="190" width="18" height="80"/><rect x="414" y="222" width="40" height="48"/></g>
-      <rect y="300" width="800" height="150" fill="url(#sea)"/>
-      <g fill="#fff"><ellipse cx="610" cy="318" rx="40" ry="4"/><ellipse cx="584" cy="336" rx="56" ry="5"/><ellipse cx="634" cy="352" rx="44" ry="5"/><ellipse cx="600" cy="374" rx="70" ry="6"/><ellipse cx="650" cy="398" rx="50" ry="5"/><ellipse cx="560" cy="414" rx="36" ry="4"/></g>
-      <path d="M190 372 h120 l-18 20 h-86z" fill="#0c0e2b"/><path d="M248 300 v70 h-48z" fill="#fff"/><path d="M252 296 v74 h40z" fill="#ff5a36"/>
-      <rect y="446" width="800" height="74" fill="#e9d5bd"/>
-      <rect x="86" y="236" width="6" height="210" fill="#2b2d47"/>
-      <rect x="40" y="150" width="210" height="92" rx="8" fill="#fff"/>
-      <text x="145" y="194" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="34" fill="#0c0e2b">FRESH CHAI</text>
-      <text x="145" y="222" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="600" font-size="15" fill="#ff5a36">Open 7 till 11 · Sample stall</text>
-      <g transform="translate(70 452) rotate(-6)"><rect width="230" height="140" rx="6" fill="#fffdf7"/><text x="18" y="30" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="#0c0e2b">Chapter one</text><g fill="#7a7d99"><rect x="18" y="44" width="190" height="5" rx="2"/><rect x="18" y="58" width="176" height="5" rx="2"/><rect x="18" y="72" width="194" height="5" rx="2"/><rect x="18" y="86" width="150" height="5" rx="2"/></g></g>
-      <circle cx="660" cy="470" r="110" fill="url(#glow)"/>
-      <g transform="translate(612 410) rotate(8)"><rect width="104" height="170" rx="16" fill="#14162e"/><rect x="7" y="9" width="90" height="150" rx="10" fill="#4aa3ff"/><rect x="18" y="26" width="60" height="8" rx="4" fill="#fff"/><rect x="18" y="44" width="44" height="8" rx="4" fill="#ffffffb0"/></g>
-     </g>
-    </defs>
-    <g clip-path="url(#frameclip)">
-     <use href="#art" id="outside" filter="url(#fz)"/>
-     <rect id="sunout" width="800" height="520" fill="#fff" opacity="0"/>
-    </g>
-   </svg>
-   <svg id="scene" class="so" viewBox="0 0 800 520" role="img" aria-label="A seaside view seen through a movable lens" tabindex="0">
-    <g clip-path="url(#frameclip)">
-     <g clip-path="url(#lc)">
-      <use href="#art"/>
-      <g id="fx"></g>
-      <circle id="lgl" cx="420" cy="260" r="135" fill="url(#lglass)"/>
-     </g>
-     <circle id="lring" cx="420" cy="260" r="135" fill="none" stroke="#fff" stroke-width="6"/>
-     <circle id="lring2" cx="420" cy="260" r="143" fill="none" stroke="#0c0e2b" stroke-opacity=".35" stroke-width="2"/>
-    </g>
-   </svg></div>
-   <p class="vcap"><span>Outside the circle: your eyes without it</span><span>Inside: through the lens</span></p>
-  </div>
- </div>
-</section>
-
-<div class="mq" aria-hidden="true"><div class="mqr" id="mq1"></div><div class="mqr" id="mq2"></div></div>
-
 <section class="band coll" id="frames" aria-labelledby="ch">
  <div class="wrap">
   <div class="chead" data-rise>
    <div><h2 id="ch" data-scr>Six shapes to start with. Many more on the shelves.</h2>
-   <p class="lede">Tap a colour to see each frame in it, switch to sun lenses, or send one straight to the try-on.</p></div>
+   <p class="lede">Pick a colour, then order the frame or try it on your own photo first.</p></div>
    <div class="ctl"><div class="seg" role="group" aria-label="Lens type"><button type="button" id="optB" aria-pressed="true">Optical</button><button type="button" id="sunB" aria-pressed="false">Sun</button></div>
    <div class="arrows"><button class="btn ghost" id="cprev" aria-label="Previous frames">←</button><button class="btn ghost" id="cnext" aria-label="Next frames">→</button></div></div>
   </div>
   <ul class="rail" id="rail" data-native tabindex="0" aria-label="Frame collection" data-cursor="Drag"></ul>
-  <p class="note">Sample collection: frame names, sizes and prices are placeholders.</p>
+  <p class="note">Sample collection: frame names, sizes and prices are placeholders for the store to fill in.</p>
  </div>
 </section>
 
-
-<section class="make" id="made" aria-labelledby="mh">
- <div class="pin">
-  <div class="mhead wrap"><h2 id="mh" data-scr>How a pair comes together.</h2><p class="lede">Keep scrolling to follow one frame from a sheet of acetate to your face.</p></div>
-  <div style="overflow:hidden"><div class="mtrack" id="mtrack">
-   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
-     <ellipse cx="300" cy="330" rx="230" ry="26" fill="#000" opacity=".35"/>
-     <g id="m0"><path d="M110 200 L300 120 L500 190 L310 270Z" fill="url(#tort)"/><path d="M110 200 L310 270 L310 300 L110 230Z" fill="url(#tort)"/><path d="M110 200 L310 270 L310 300 L110 230Z" fill="#000" opacity=".35"/><path d="M310 270 L500 190 L500 220 L310 300Z" fill="url(#tort)"/><path d="M310 270 L500 190 L500 220 L310 300Z" fill="#000" opacity=".55"/><path d="M110 200 L300 120 L500 190 L310 270Z" fill="#fff" opacity=".12"/><path d="M150 196 L300 134" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>
-    </svg><div><span class="k">Step one</span><h3>It starts as a sheet of acetate.</h3><p>Layers of colour are pressed together, so every frame cut from it carries its own pattern.</p></div></article>
-   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
-     <rect x="60" y="60" width="480" height="280" rx="18" fill="url(#tort)"/><rect x="60" y="60" width="480" height="280" rx="18" fill="#fff" opacity=".08"/>
-     <path id="mcut" d="M300 170 Q300 150 280 150 L170 150 Q110 150 110 205 Q110 270 175 270 L240 270 Q290 270 296 215 Q300 200 304 215 Q310 270 360 270 L425 270 Q490 270 490 205 Q490 150 430 150 L320 150 Q300 150 300 170Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-     <g id="mbit"><circle r="14" fill="#dcdce4"/><circle r="6" fill="#0c0e2b"/><path d="M0 -14 V-70" stroke="#dcdce4" stroke-width="10"/></g>
-    </svg><div><span class="k">Step two</span><h3>Cut to shape.</h3><p>The front is milled out of the sheet in one pass, then grooves are cut inside for the lenses.</p></div></article>
-   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
-     <defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="fclip"><path d="M60 170 Q60 130 110 130 L210 130 Q250 130 252 175 Q256 200 262 175 Q266 130 306 130 L406 130 Q456 130 456 170 Q456 260 390 262 L330 262 Q276 262 268 205 L246 205 Q238 262 186 262 L126 262 Q60 260 60 170Z"/></clipPath></defs>
-     <g clip-path="url(#fclip)"><rect x="40" y="110" width="440" height="170" fill="url(#tort)"/><rect id="mshine" x="-160" y="100" width="140" height="190" fill="url(#shine)" transform="skewX(-20)"/></g>
-     <g transform="translate(500 300)"><g id="mwheel"><circle r="88" fill="#f3e9da"/><g stroke="#d9c8ad" stroke-width="3">
-      <path d="M0 -88V88M-88 0H88M-62 -62L62 62M62 -62L-62 62"/></g><circle r="20" fill="#0c0e2b"/></g></g>
-     <g stroke="#ff5a36" stroke-width="3" stroke-linecap="round" id="msp"><path d="M430 250 l-18 -8"/><path d="M436 236 l-20 -16"/><path d="M444 224 l-10 -22"/></g>
-    </svg><div><span class="k">Step three</span><h3>Tumbled and polished.</h3><p>A long tumble, then a polish by hand, gives acetate its soft, glassy edge.</p></div></article>
-   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
-     <defs><radialGradient id="blank" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e9f1ff"/><stop offset="1" stop-color="#9fb8f0"/></radialGradient></defs>
-     <g id="mring" transform="translate(300 200)"><circle r="176" fill="none" stroke="#eef0ff2e" stroke-width="2" stroke-dasharray="4 10"/></g>
-     <path id="mwaste" fill-rule="evenodd" fill="url(#blank)" d="M150 200a150 150 0 1 0 300 0a150 150 0 1 0 -300 0Z M218 140 H382 Q418 140 418 176 V226 Q418 262 382 262 H218 Q182 262 182 226 V176 Q182 140 218 140Z"/>
-     <path d="M218 140 H382 Q418 140 418 176 V226 Q418 262 382 262 H218 Q182 262 182 226 V176 Q182 140 218 140Z" fill="url(#blank)" stroke="#ff5a36" stroke-width="3"/>
-     <path d="M232 164 Q262 150 300 154" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
-     <g stroke="#ff5a36" stroke-width="2"><path d="M300 186v28M286 200h28"/></g>
-    </svg><div><span class="k">Step four</span><h3>Lenses edged to you.</h3><p>Each lens starts as a round blank and is cut down to the exact shape of your frame, centred on your pupils.</p></div></article>
-   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
-     <defs>
-      <linearGradient id="psk" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#efbd98"/><stop offset=".5" stop-color="#d79e78"/><stop offset="1" stop-color="#b67755"/></linearGradient>
-      <linearGradient id="pnk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#99603f"/><stop offset=".5" stop-color="#c38863"/><stop offset="1" stop-color="#cb916c"/></linearGradient>
-      <linearGradient id="phr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33293a"/><stop offset=".5" stop-color="#17121b"/><stop offset="1" stop-color="#0c0a0f"/></linearGradient>
-      <radialGradient id="pgl" cx=".55" cy=".45" r=".55"><stop offset="0" stop-color="#3a46a8" stop-opacity=".55"/><stop offset="1" stop-color="#3a46a8" stop-opacity="0"/></radialGradient>
-      <linearGradient id="pcl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a48"/><stop offset="1" stop-color="#e0482a"/></linearGradient>
-     </defs>
-     <circle cx="330" cy="205" r="190" fill="url(#pgl)"/>
-     <path d="M250 316 C262 344 266 374 262 404 L436 404 C430 360 432 300 444 254 C420 262 396 262 372 258 C350 282 304 314 250 316Z" fill="url(#pnk)"/>
-     <path d="M150 404 C176 360 226 344 262 342 C300 360 352 360 384 334 C430 344 470 370 492 404Z" fill="url(#pcl)"/>
-     <path d="M262 342 C300 362 352 362 384 334 C380 350 352 372 318 372 C292 372 270 360 262 342Z" fill="#c23a20" opacity=".55"/>
-     <path d="M262 90 C240 100 226 124 222 152 C220 164 222 172 218 180 C206 196 186 212 172 224 C166 230 170 238 180 240 C188 241 196 242 200 246 C199 251 192 255 192 260 C192 264 198 266 201 268 C196 272 194 278 198 282 C202 286 208 288 208 294 C206 304 210 316 226 320 C256 326 300 316 330 296 C344 284 360 268 372 258 C400 262 428 262 446 250 C474 210 476 140 466 110 C446 70 400 60 352 62 C312 64 282 74 262 90Z" fill="url(#psk)"/>
-     <ellipse cx="262" cy="240" rx="24" ry="13" fill="#e58a73" opacity=".2"/>
-     <path d="M200 248 C199 252 193 256 193 260 C193 264 198 266 201 268 C197 272 195 278 199 282 C203 285 207 282 206 276 C205 270 206 262 204 254Z" fill="#b8645a" opacity=".75"/>
-     <path d="M194 260 C198 263 202 266 202 268" fill="none" stroke="#8a4a3a" stroke-width="1.6" stroke-linecap="round"/>
-     <path d="M184 232 C188 238 196 239 202 235" fill="none" stroke="#9d6244" stroke-width="2" stroke-linecap="round" opacity=".6"/>
-     <path d="M227 191 C234 185 245 186 250 193 C244 197 234 197 227 191Z" fill="#f3ebe6"/><circle cx="233" cy="191" r="3.6" fill="#3e2614"/><path d="M225 191 C233 183 246 184 252 192" fill="none" stroke="#241510" stroke-width="2.8" stroke-linecap="round"/>
-     <path d="M230 193 C236 196 244 196 248 193" fill="none" stroke="#8e5a3e" stroke-width="1.3" opacity=".5"/>
-     <path d="M220 170 C232 162 248 163 262 170 C252 170 238 170 224 174Z" fill="#241712"/>
-     <path d="M390 178 C408 172 422 188 420 208 C418 230 406 244 392 242 C382 240 382 230 386 224 C392 216 392 200 384 192Z" fill="#c4875f"/>
-     <path d="M394 190 C406 194 410 208 404 222 C400 230 394 230 392 226" fill="none" stroke="#9d6244" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-     <path d="M254 96 C252 70 280 44 330 42 C412 38 474 78 480 142 C486 192 470 234 448 256 C444 230 440 214 426 200 C416 190 406 180 398 166 C384 152 362 140 332 132 C302 124 276 114 254 96Z" fill="url(#phr)"/>
-     <path d="M254 96 C246 72 264 46 306 38 C290 54 284 70 288 88 C276 92 264 94 254 96Z" fill="#3a2f40"/>
-     <path d="M284 62 C320 48 380 50 420 72 M276 82 C320 64 380 66 432 92 M300 104 C340 92 390 100 430 124" fill="none" stroke="#4a3c52" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-     <rect x="200" y="166" width="18" height="50" rx="8" fill="url(#tort)"/>
-     <path d="M205 172 L205 210" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-     <path d="M214 176 L396 174" stroke="url(#tort)" stroke-width="8" stroke-linecap="round"/>
-     <circle cx="224" cy="176" r="2.4" fill="#e9e9ef"/>
-     <g transform="translate(396 174)"><path id="mtip" d="M0 0 Q30 0 34 34" fill="none" stroke="#4a230d" stroke-width="8" stroke-linecap="round"/></g>
-     <path d="M424 150 q20 22 6 44" stroke="#ff5a36" stroke-width="3" fill="none" stroke-dasharray="4 6"/>
-    </svg><div><span class="k">Step five</span><h3>Fitted to your face.</h3><p>When you collect them, we warm the arms and bend them to rest behind your ears, so the pair stays put.</p><p class="note" style="color:#b6badf">Sample story: change it to match how your store works.</p></div></article>
-  </div></div>
-  <div class="mdots" id="mdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
- </div>
-</section>
+<div class="mq" aria-hidden="true"><div class="mqr" id="mq1"></div><div class="mqr" id="mq2"></div></div>
 
 <section class="band try" id="tryon" aria-labelledby="th">
  <div class="wrap tgrid">
@@ -684,8 +574,79 @@ html.lite .mdots{display:none}
    <h3 class="tlab">Shape</h3><div class="chips" id="tshape" role="radiogroup" aria-label="Frame shape"></div>
    <h3 class="tlab">Colour</h3><div class="dots" id="tcol" role="radiogroup" aria-label="Frame colour"></div>
    <div class="sliders"><label>Size <input type="range" id="tsize" min="30" max="95" value="58"></label><label>Tilt <input type="range" id="ttilt" min="-15" max="15" value="0"></label></div>
+   <div class="trow"><button type="button" class="btn" id="torder">Order this frame</button></div>
    <h3 class="tlab">Not sure? Start from your face shape</h3><div class="chips" id="tface2" role="radiogroup" aria-label="Face shape"></div><p id="tadv" class="note"></p>
   </div>
+ </div>
+</section>
+
+<section class="lab band iris" id="lenses" aria-labelledby="lh">
+ <div class="wrap lgrid">
+  <div class="lcopy" data-rise>
+   <h2 id="lh" data-scr>A lens does more than sharpen.</h2>
+   <p class="lede">Pick a lens, then drag the circle across the view to see what it changes.</p>
+   <div class="tabs" role="tablist" id="ltabs" aria-label="Lens types"></div>
+   <div class="ldesc" aria-live="polite" role="tabpanel" id="lpanel" aria-labelledby="lt-single"><h3 id="ldt"></h3><p id="ldp"></p></div>
+   <label class="sun" id="sunw" hidden><span>Sunlight</span><input type="range" id="sun" min="0" max="100" value="75"></label>
+  </div>
+  <div class="view" data-rise data-cursor="Drag">
+   <div class="vwrap"><svg class="sb" viewBox="0 0 800 520" aria-hidden="true">
+    <defs>
+     <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fb0ff"/><stop offset="1" stop-color="#ffd8bd"/></linearGradient>
+     <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3059d6"/><stop offset="1" stop-color="#172a80"/></linearGradient>
+     <radialGradient id="glow"><stop offset="0" stop-color="#5fb4ff" stop-opacity=".75"/><stop offset="1" stop-color="#5fb4ff" stop-opacity="0"/></radialGradient>
+     <radialGradient id="lglass" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0c0e2b" stop-opacity=".22"/></radialGradient>
+     <filter id="fz" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="4.5"/></filter>
+     <clipPath id="lc"><circle id="lcc" cx="420" cy="260" r="135"/></clipPath>
+     <clipPath id="frameclip"><rect width="800" height="520" rx="28"/></clipPath>
+     <g id="art">
+      <rect width="800" height="320" fill="url(#sky)"/>
+      <circle cx="610" cy="118" r="44" fill="#fff4dc"/>
+      <path d="M0 250 Q120 200 240 236 T470 228 T800 214 V320 H0Z" fill="#7d93d6"/>
+      <g fill="#5a6fbf"><rect x="300" y="200" width="26" height="70"/><rect x="330" y="178" width="20" height="92"/><rect x="354" y="214" width="34" height="56"/><rect x="392" y="190" width="18" height="80"/><rect x="414" y="222" width="40" height="48"/></g>
+      <rect y="300" width="800" height="150" fill="url(#sea)"/>
+      <g fill="#fff"><ellipse cx="610" cy="318" rx="40" ry="4"/><ellipse cx="584" cy="336" rx="56" ry="5"/><ellipse cx="634" cy="352" rx="44" ry="5"/><ellipse cx="600" cy="374" rx="70" ry="6"/><ellipse cx="650" cy="398" rx="50" ry="5"/><ellipse cx="560" cy="414" rx="36" ry="4"/></g>
+      <path d="M190 372 h120 l-18 20 h-86z" fill="#0c0e2b"/><path d="M248 300 v70 h-48z" fill="#fff"/><path d="M252 296 v74 h40z" fill="#ff5a36"/>
+      <rect y="446" width="800" height="74" fill="#e9d5bd"/>
+      <rect x="86" y="236" width="6" height="210" fill="#2b2d47"/>
+      <rect x="40" y="150" width="210" height="92" rx="8" fill="#fff"/>
+      <text x="145" y="194" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="34" fill="#0c0e2b">FRESH CHAI</text>
+      <text x="145" y="222" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="600" font-size="15" fill="#ff5a36">Open 7 till 11 · Sample stall</text>
+      <g transform="translate(70 452) rotate(-6)"><rect width="230" height="140" rx="6" fill="#fffdf7"/><text x="18" y="30" font-family="Archivo,sans-serif" font-weight="800" font-size="16" fill="#0c0e2b">Chapter one</text><g fill="#7a7d99"><rect x="18" y="44" width="190" height="5" rx="2"/><rect x="18" y="58" width="176" height="5" rx="2"/><rect x="18" y="72" width="194" height="5" rx="2"/><rect x="18" y="86" width="150" height="5" rx="2"/></g></g>
+      <circle cx="660" cy="470" r="110" fill="url(#glow)"/>
+      <g transform="translate(612 410) rotate(8)"><rect width="104" height="170" rx="16" fill="#14162e"/><rect x="7" y="9" width="90" height="150" rx="10" fill="#4aa3ff"/><rect x="18" y="26" width="60" height="8" rx="4" fill="#fff"/><rect x="18" y="44" width="44" height="8" rx="4" fill="#ffffffb0"/></g>
+     </g>
+    </defs>
+    <g clip-path="url(#frameclip)">
+     <use href="#art" id="outside" filter="url(#fz)"/>
+     <rect id="sunout" width="800" height="520" fill="#fff" opacity="0"/>
+    </g>
+   </svg>
+   <svg id="scene" class="so" viewBox="0 0 800 520" role="img" aria-label="A seaside view seen through a movable lens" tabindex="0">
+    <g clip-path="url(#frameclip)">
+     <g clip-path="url(#lc)">
+      <use href="#art"/>
+      <g id="fx"></g>
+      <circle id="lgl" cx="420" cy="260" r="135" fill="url(#lglass)"/>
+     </g>
+     <circle id="lring" cx="420" cy="260" r="135" fill="none" stroke="#fff" stroke-width="6"/>
+     <circle id="lring2" cx="420" cy="260" r="143" fill="none" stroke="#0c0e2b" stroke-opacity=".35" stroke-width="2"/>
+    </g>
+   </svg></div>
+   <p class="vcap"><span>Outside the circle: your eyes without it</span><span>Inside: through the lens</span></p>
+  </div>
+ </div>
+</section>
+
+<section class="band how" id="how" aria-labelledby="hh">
+ <div class="wrap">
+  <h2 id="hh">Order in three steps.</h2>
+  <ol class="hsteps">
+   <li><b>1</b><h3>Pick a frame</h3><p>Choose a shape and colour, or try it on your own photo first.</p></li>
+   <li><b>2</b><h3>Choose your lenses</h3><p>Single vision, progressive, blue filter, photochromic or sun lenses.</p></li>
+   <li><b>3</b><h3>Send it on WhatsApp</h3><p>Your order opens in WhatsApp, ready to send. We reply to confirm the price and when your glasses are ready.</p></li>
+  </ol>
+  <div class="cta"><button type="button" class="btn" data-order>Start an order</button><a class="btn ghost" href="#eyetest">I need an eye test first</a></div>
  </div>
 </section>
 
@@ -709,10 +670,103 @@ html.lite .mdots{display:none}
    <fieldset><legend>Day</legend><div class="days" id="days" data-native></div></fieldset>
    <fieldset><legend>Time</legend><div class="slots" id="slots"></div></fieldset>
    <p class="err" id="berr" role="alert"></p>
-   <button class="btn" type="submit">Request this time</button>
-   <p class="note">Sample form: requests aren't sent anywhere yet.</p>
+   <button class="btn" type="submit">Request on WhatsApp</button>
+   <p class="note">Your request opens in WhatsApp, ready to send to the store. We reply to confirm the time.</p>
    <div id="bok" class="ok" hidden role="status"></div>
   </form>
+ </div>
+</section>
+
+<section class="frame" id="frame" aria-labelledby="fh">
+ <div class="pin">
+  <div class="fgrid wrap">
+   <div class="fcopy">
+    <h2 id="fh" data-scr>One frame, taken apart.</h2>
+    <p class="lede">Scroll to take it apart, or drag to spin it. Every pair is checked at these four points before it leaves the shop.</p>
+    <ol class="parts" id="parts">
+     <li><h3>The front</h3><p>Cut from acetate and polished by hand until every edge feels soft.</p></li>
+     <li><h3>The hinges</h3><p>Five-barrel hinges, riveted through, so the arms open the same way for years.</p></li>
+     <li><h3>The lenses</h3><p>Edged to your prescription and centred on your pupils, measured at the fitting.</p></li>
+     <li><h3>The arms</h3><p>A wire core inside lets us warm and bend them to sit right behind your ears.</p></li>
+    </ol>
+    <p id="pdesc"></p>
+    <div class="sw" id="sw" role="radiogroup" aria-label="Frame colour"><span>Colour</span></div>
+   </div>
+   <div class="stage" id="stage" data-cursor="Spin" tabindex="0" aria-label="3D frame. Use the left and right arrow keys to spin it.">
+    <canvas id="gl" aria-label="A pair of glasses that turns and comes apart as you scroll" role="img"></canvas>
+    <div id="glfb" hidden></div>
+    <div class="call" id="c0"><i></i><span>Polished acetate</span></div>
+    <div class="call" id="c1"><i></i><span>Five-barrel hinge</span></div>
+    <div class="call l" id="c2"><i></i><span>Lens, edged to fit</span></div>
+    <div class="call" id="c3"><i></i><span>Wire core</span></div>
+   </div>
+  </div>
+  <div class="ftrack" aria-hidden="true"><i id="fbar"></i></div>
+ </div>
+</section>
+
+<section class="make" id="made" aria-labelledby="mh">
+ <div class="pin">
+  <div class="mhead wrap"><h2 id="mh" data-scr>How a pair comes together.</h2><p class="lede">Keep scrolling to follow one frame from a sheet of acetate to your face.</p></div>
+  <div style="overflow:hidden"><div class="mtrack" id="mtrack">
+   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
+     <ellipse cx="300" cy="330" rx="230" ry="26" fill="#000" opacity=".35"/>
+     <g id="m0"><path d="M110 200 L300 120 L500 190 L310 270Z" fill="url(#tort)"/><path d="M110 200 L310 270 L310 300 L110 230Z" fill="url(#tort)"/><path d="M110 200 L310 270 L310 300 L110 230Z" fill="#000" opacity=".35"/><path d="M310 270 L500 190 L500 220 L310 300Z" fill="url(#tort)"/><path d="M310 270 L500 190 L500 220 L310 300Z" fill="#000" opacity=".55"/><path d="M110 200 L300 120 L500 190 L310 270Z" fill="#fff" opacity=".12"/><path d="M150 196 L300 134" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>
+    </svg><div><span class="k">Step one</span><h3>It starts as a sheet of acetate.</h3><p>Layers of colour are pressed together, so every frame cut from it carries its own pattern.</p></div></article>
+   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
+     <rect x="60" y="60" width="480" height="280" rx="18" fill="url(#tort)"/><rect x="60" y="60" width="480" height="280" rx="18" fill="#fff" opacity=".08"/>
+     <path id="mcut" d="M300 170 Q300 150 280 150 L170 150 Q110 150 110 205 Q110 270 175 270 L240 270 Q290 270 296 215 Q300 200 304 215 Q310 270 360 270 L425 270 Q490 270 490 205 Q490 150 430 150 L320 150 Q300 150 300 170Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
+     <g id="mbit"><circle r="14" fill="#dcdce4"/><circle r="6" fill="#0c0e2b"/><path d="M0 -14 V-70" stroke="#dcdce4" stroke-width="10"/></g>
+    </svg><div><span class="k">Step two</span><h3>Cut to shape.</h3><p>The front is milled out of the sheet in one pass, then grooves are cut inside for the lenses.</p></div></article>
+   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
+     <defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="fclip"><path d="M60 170 Q60 130 110 130 L210 130 Q250 130 252 175 Q256 200 262 175 Q266 130 306 130 L406 130 Q456 130 456 170 Q456 260 390 262 L330 262 Q276 262 268 205 L246 205 Q238 262 186 262 L126 262 Q60 260 60 170Z"/></clipPath></defs>
+     <g clip-path="url(#fclip)"><rect x="40" y="110" width="440" height="170" fill="url(#tort)"/><rect id="mshine" x="-160" y="100" width="140" height="190" fill="url(#shine)" transform="skewX(-20)"/></g>
+     <g transform="translate(500 300)"><g id="mwheel"><circle r="88" fill="#f3e9da"/><g stroke="#d9c8ad" stroke-width="3">
+      <path d="M0 -88V88M-88 0H88M-62 -62L62 62M62 -62L-62 62"/></g><circle r="20" fill="#0c0e2b"/></g></g>
+     <g stroke="#ff5a36" stroke-width="3" stroke-linecap="round" id="msp"><path d="M430 250 l-18 -8"/><path d="M436 236 l-20 -16"/><path d="M444 224 l-10 -22"/></g>
+    </svg><div><span class="k">Step three</span><h3>Tumbled and polished.</h3><p>A long tumble, then a polish by hand, gives acetate its soft, glassy edge.</p></div></article>
+   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
+     <defs><radialGradient id="blank" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e9f1ff"/><stop offset="1" stop-color="#9fb8f0"/></radialGradient></defs>
+     <g id="mring" transform="translate(300 200)"><circle r="176" fill="none" stroke="#eef0ff2e" stroke-width="2" stroke-dasharray="4 10"/></g>
+     <path id="mwaste" fill-rule="evenodd" fill="url(#blank)" d="M150 200a150 150 0 1 0 300 0a150 150 0 1 0 -300 0Z M218 140 H382 Q418 140 418 176 V226 Q418 262 382 262 H218 Q182 262 182 226 V176 Q182 140 218 140Z"/>
+     <path d="M218 140 H382 Q418 140 418 176 V226 Q418 262 382 262 H218 Q182 262 182 226 V176 Q182 140 218 140Z" fill="url(#blank)" stroke="#ff5a36" stroke-width="3"/>
+     <path d="M232 164 Q262 150 300 154" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
+     <g stroke="#ff5a36" stroke-width="2"><path d="M300 186v28M286 200h28"/></g>
+    </svg><div><span class="k">Step four</span><h3>Lenses edged to you.</h3><p>Each lens starts as a round blank and is cut down to the exact shape of your frame, centred on your pupils.</p></div></article>
+   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
+     <defs>
+      <linearGradient id="psk" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#efbd98"/><stop offset=".5" stop-color="#d79e78"/><stop offset="1" stop-color="#b67755"/></linearGradient>
+      <linearGradient id="pnk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#99603f"/><stop offset=".5" stop-color="#c38863"/><stop offset="1" stop-color="#cb916c"/></linearGradient>
+      <linearGradient id="phr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33293a"/><stop offset=".5" stop-color="#17121b"/><stop offset="1" stop-color="#0c0a0f"/></linearGradient>
+      <radialGradient id="pgl" cx=".55" cy=".45" r=".55"><stop offset="0" stop-color="#3a46a8" stop-opacity=".55"/><stop offset="1" stop-color="#3a46a8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="pcl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a48"/><stop offset="1" stop-color="#e0482a"/></linearGradient>
+     </defs>
+     <circle cx="330" cy="205" r="190" fill="url(#pgl)"/>
+     <path d="M250 316 C262 344 266 374 262 404 L436 404 C430 360 432 300 444 254 C420 262 396 262 372 258 C350 282 304 314 250 316Z" fill="url(#pnk)"/>
+     <path d="M150 404 C176 360 226 344 262 342 C300 360 352 360 384 334 C430 344 470 370 492 404Z" fill="url(#pcl)"/>
+     <path d="M262 342 C300 362 352 362 384 334 C380 350 352 372 318 372 C292 372 270 360 262 342Z" fill="#c23a20" opacity=".55"/>
+     <path d="M262 90 C240 100 226 124 222 152 C220 164 222 172 218 180 C206 196 186 212 172 224 C166 230 170 238 180 240 C188 241 196 242 200 246 C199 251 192 255 192 260 C192 264 198 266 201 268 C196 272 194 278 198 282 C202 286 208 288 208 294 C206 304 210 316 226 320 C256 326 300 316 330 296 C344 284 360 268 372 258 C400 262 428 262 446 250 C474 210 476 140 466 110 C446 70 400 60 352 62 C312 64 282 74 262 90Z" fill="url(#psk)"/>
+     <ellipse cx="262" cy="240" rx="24" ry="13" fill="#e58a73" opacity=".2"/>
+     <path d="M200 248 C199 252 193 256 193 260 C193 264 198 266 201 268 C197 272 195 278 199 282 C203 285 207 282 206 276 C205 270 206 262 204 254Z" fill="#b8645a" opacity=".75"/>
+     <path d="M194 260 C198 263 202 266 202 268" fill="none" stroke="#8a4a3a" stroke-width="1.6" stroke-linecap="round"/>
+     <path d="M184 232 C188 238 196 239 202 235" fill="none" stroke="#9d6244" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+     <path d="M227 191 C234 185 245 186 250 193 C244 197 234 197 227 191Z" fill="#f3ebe6"/><circle cx="233" cy="191" r="3.6" fill="#3e2614"/><path d="M225 191 C233 183 246 184 252 192" fill="none" stroke="#241510" stroke-width="2.8" stroke-linecap="round"/>
+     <path d="M230 193 C236 196 244 196 248 193" fill="none" stroke="#8e5a3e" stroke-width="1.3" opacity=".5"/>
+     <path d="M220 170 C232 162 248 163 262 170 C252 170 238 170 224 174Z" fill="#241712"/>
+     <path d="M390 178 C408 172 422 188 420 208 C418 230 406 244 392 242 C382 240 382 230 386 224 C392 216 392 200 384 192Z" fill="#c4875f"/>
+     <path d="M394 190 C406 194 410 208 404 222 C400 230 394 230 392 226" fill="none" stroke="#9d6244" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
+     <path d="M254 96 C252 70 280 44 330 42 C412 38 474 78 480 142 C486 192 470 234 448 256 C444 230 440 214 426 200 C416 190 406 180 398 166 C384 152 362 140 332 132 C302 124 276 114 254 96Z" fill="url(#phr)"/>
+     <path d="M254 96 C246 72 264 46 306 38 C290 54 284 70 288 88 C276 92 264 94 254 96Z" fill="#3a2f40"/>
+     <path d="M284 62 C320 48 380 50 420 72 M276 82 C320 64 380 66 432 92 M300 104 C340 92 390 100 430 124" fill="none" stroke="#4a3c52" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+     <rect x="200" y="166" width="18" height="50" rx="8" fill="url(#tort)"/>
+     <path d="M205 172 L205 210" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+     <path d="M214 176 L396 174" stroke="url(#tort)" stroke-width="8" stroke-linecap="round"/>
+     <circle cx="224" cy="176" r="2.4" fill="#e9e9ef"/>
+     <g transform="translate(396 174)"><path id="mtip" d="M0 0 Q30 0 34 34" fill="none" stroke="#4a230d" stroke-width="8" stroke-linecap="round"/></g>
+     <path d="M424 150 q20 22 6 44" stroke="#ff5a36" stroke-width="3" fill="none" stroke-dasharray="4 6"/>
+    </svg><div><span class="k">Step five</span><h3>Fitted to your face.</h3><p>When you collect them, we warm the arms and bend them to rest behind your ears, so the pair stays put.</p><p class="note" style="color:#b6badf">Sample story: change it to match how your store works.</p></div></article>
+  </div></div>
+  <div class="mdots" id="mdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
  </div>
 </section>
 
@@ -772,13 +826,41 @@ html.lite .mdots{display:none}
   </div>
  </div>
 </section>
+<dialog id="ord" aria-labelledby="oh" data-native>
+ <form id="oform" novalidate>
+  <div class="ohd"><h2 id="oh">Order your glasses</h2><button type="button" class="ox" id="ox" aria-label="Close">&times;</button></div>
+  <fieldset><legend>Frame</legend>
+   <select id="ofr" aria-label="Frame"></select>
+   <div class="dots ocol" id="ocol" role="radiogroup" aria-label="Frame colour"></div>
+   <p class="osel" id="osel"></p>
+  </fieldset>
+  <fieldset><legend>Lenses</legend><div class="och" id="olen"></div></fieldset>
+  <fieldset><legend>Prescription</legend><div class="och" id="orx"></div></fieldset>
+  <fieldset><legend>Your details</legend>
+   <label class="f" for="oname">Name</label><input id="oname" autocomplete="name">
+   <label class="f" for="ophone">Phone</label><input id="ophone" type="tel" inputmode="tel" autocomplete="tel">
+   <div class="och" id="odel"></div>
+   <div id="oaddrw" hidden><label class="f" for="oaddr">Delivery address</label><textarea id="oaddr" rows="3" autocomplete="street-address"></textarea></div>
+  </fieldset>
+  <div class="osum" id="osum" aria-live="polite"></div>
+  <p class="oerr" id="oerr" role="alert"></p>
+  <button type="submit" class="btn owa">Send order on WhatsApp</button>
+  <p class="note">This opens WhatsApp with your order filled in. Press send there to place it, and we'll reply to confirm the price and when your glasses are ready. Nothing is paid now.</p>
+ </form>
+ <div class="odone" id="odone" hidden>
+  <h2>Your order is ready in WhatsApp.</h2>
+  <p>Press send in WhatsApp to place it. We'll reply to confirm the price and when your glasses are ready.</p>
+  <div class="cta"><a class="btn" id="oagain" target="_blank" rel="noopener">Open WhatsApp again</a><button type="button" class="btn ghost" id="oclose">Done</button></div>
+ </div>
+</dialog>
+<div class="obar" id="obar"><button type="button" class="btn" data-order>Order glasses</button><a class="btn ghost" href="#eyetest">Eye test</a></div>
 </main>
 <footer class="foot2">
  <div class="wrap fcols">
   <div><a class="brand" href="#top" aria-label="Irisarc, back to top"><svg viewBox="0 0 64 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="14" r="11" fill="none" stroke="#ff5a36" stroke-width="4"/><path d="M25 12q7-6 14 0" fill="none" stroke="currentColor" stroke-width="4"/></svg>Irisarc</a><p>Frames, sunglasses, lenses and eye tests on Sample Street.</p></div>
   <div><h3>Explore</h3><ul><li><a href="#frame">Frames</a></li><li><a href="#lenses">Lenses</a></li><li><a href="#frames">Collection</a></li><li><a href="#tryon">Try on</a></li><li><a href="#services">Services</a></li><li><a href="#faq">Questions</a></li></ul></div>
   <div><h3>Visit</h3><ul><li>Shop 4, Sample Street, Your City</li><li>Mon to Sat, 10 am to 8 pm</li><li>Sun, 11 am to 6 pm</li><li><a href="#eyetest">Book an eye test</a></li></ul></div>
-  <div><h3>Contact</h3><ul><li>+91 555 010 2030</li><li>hello@example.com</li><li>Instagram: @your-handle</li><li>WhatsApp: add your number</li></ul></div>
+  <div><h3>Contact</h3><ul><li>+91 555 010 2030</li><li>hello@example.com</li><li>Instagram: @your-handle</li><li><a href="#" data-wa>Order on WhatsApp</a></li></ul></div>
  </div>
  <div class="foot" style="margin-top:48px;padding-inline:0;max-width:1240px;margin-inline:auto"><span>© 2026 Irisarc Optical</span><span>Sample content: the store name, address, phone, email, hours, social handles, frame names and prices are placeholders.</span><a href="#top">Back to top</a></div>
 </footer>
@@ -793,6 +875,13 @@ let rm=RMQ.matches;
 if(!rm)root.classList.add('mo');
 const coarse=matchMedia('(pointer: coarse)').matches;
 const LITE=coarse||innerWidth<820;if(LITE)root.classList.add('lite');
+/* SHOP SETTINGS: the store's WhatsApp number (country code, no +) and frame prices in rupees.
+   Leave a price as null to show "Price confirmed on WhatsApp". */
+const SHOP={whatsapp:'919666832948',name:'Irisarc Optical'};
+const PRICE={Orbit:null,Ledger:null,Kite:null,Pilot:null,Arc:null,Facet:null};
+const priceTxt=f=>PRICE[f.n]?'\u20b9'+PRICE[f.n].toLocaleString('en-IN'):'Price confirmed on WhatsApp';
+const waURL=t=>'https://wa.me/'+SHOP.whatsapp+'?text='+encodeURIComponent(t);
+
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const sstep=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
@@ -1089,7 +1178,7 @@ const fsvg=(s,c)=>{const thin=s==='browline',w=thin?3.5:10,fill=sunOn?'url(#sunl
  return `<svg viewBox="0 0 300 124" aria-hidden="true"><g transform="translate(92 62) scale(-1 1)">${L}</g><g transform="translate(208 62)">${L}</g><path d="M136,52 Q150,38 164,52" fill="none" stroke="${c.v}" stroke-width="${thin?6:8}" stroke-linecap="round"/><path d="M44,44 L12,40 M256,44 L288,40" stroke="${c.v}" stroke-width="7" stroke-linecap="round"/><circle cx="46" cy="44" r="2.5" fill="#dcdce4"/><circle cx="254" cy="44" r="2.5" fill="#dcdce4"/></svg>`};
 const FR=[{n:'Orbit',s:'round',m:'Round, 48 mm',c:0},{n:'Ledger',s:'square',m:'Square, 52 mm',c:1},{n:'Kite',s:'cat',m:'Cat-eye, 51 mm',c:3},{n:'Pilot',s:'aviator',m:'Aviator, 56 mm',c:5},{n:'Arc',s:'browline',m:'Browline, 50 mm',c:1},{n:'Facet',s:'hex',m:'Hexagon, 49 mm',c:4}];
 const rail=$('rail');
-const drawRail=()=>{rail.innerHTML=FR.map((f,i)=>`<li data-i="${i}"><div class="pic">${picHTML(f)}</div><div class="meta"><h3>${f.n}</h3><span>${f.m}</span></div><div class="row"><div class="dots" role="group" aria-label="${f.n} colours">${FC.map((c,j)=>`<button type="button" aria-label="${c.n}" title="${c.n}" aria-pressed="${j===f.c}" data-j="${j}" style="background:${c.css||c.v}"></button>`).join('')}</div><button class="tl" type="button" data-try="${i}">Try it on →</button></div><span class="note">Price on request</span></li>`).join('')};
+const drawRail=()=>{rail.innerHTML=FR.map((f,i)=>`<li data-i="${i}"><div class="pic">${picHTML(f)}</div><div class="meta"><h3>${f.n}</h3><span>${f.m}</span></div><div class="row"><div class="dots" role="group" aria-label="${f.n} colours">${FC.map((c,j)=>`<button type="button" aria-label="${c.n}" title="${c.n}" aria-pressed="${j===f.c}" data-j="${j}" style="background:${c.css||c.v}"></button>`).join('')}</div></div><div class="buy"><span class="price${PRICE[f.n]?'':' tbc'}">${priceTxt(f)}</span><div class="bb"><button class="btn sm" type="button" data-order="${i}">Order</button><button class="btn sm ghost" type="button" data-try="${i}">Try on</button></div></div></li>`).join('')};
 drawRail();
 
 /* studio renders: each collection frame is built and lit in 3D, then shown as a photo */
@@ -1308,12 +1397,12 @@ drawSlots(false);
 days.addEventListener('change',e=>{const i=+e.target.id.slice(1);if(DL[i])drawSlots(DL[i].getDay()===0)});
 bk.addEventListener('submit',e=>{e.preventDefault();const err=$('berr'),ok=$('bok');err.textContent='';
  const n=$('bname').value.trim(),ph=$('bphone').value.trim(),dy=bk.querySelector('input[name=day]:checked'),sl=bk.querySelector('input[name=slot]:checked');
- const miss=[!n&&'your name',!ph&&'a phone number',!dy&&'a day',!sl&&'a time'].filter(Boolean);
+ const miss=[!n&&'your name',ph.replace(/\D/g,'').length<10&&'a phone number with 10 digits',!dy&&'a day',!sl&&'a time'].filter(Boolean);
  if(miss.length){err.textContent='Please add '+miss.join(', ')+'.';return}
  const dt=DL[+dy.id.slice(1)],nice=dt.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
  ok.innerHTML='<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#ff5a36"/><path d="M13 23l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const b=document.createElement('b');b.textContent=`${n}, ${$('bwhy').value.toLowerCase()} on ${nice} at ${sl.value}.`;
- const p=document.createElement('p');p.className='note';p.textContent='This sample page keeps the request here only. Once it is linked to the store\'s booking system, requests like this will reach the team, who can confirm by phone.';
+ const p=document.createElement('p');p.className='note';p.textContent='Your request is ready in WhatsApp. Press send there and we will reply to confirm the time.';const bu=waURL([`Hello ${SHOP.name}, I'd like to book an eye test.`,'',`For: ${$('bwhy').value}`,`Day: ${nice}`,`Time: ${sl.value}`,'',`Name: ${n}`,`Phone: ${ph}`].join('\n'));const wb=window.open(bu,'_blank','noopener');if(!wb)location.href=bu;
  ok.append(b,p);ok.classList.remove('in');ok.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ok.classList.add('in')));chime();bk.reset();drawSlots(false)});
 
 /* visit word lens */
@@ -1330,7 +1419,7 @@ document.querySelectorAll('[data-scr]').forEach(el=>scr.observe(el));
 /* nav current */
 const navA=[...document.querySelectorAll('.links a')];
 const nio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const id=e.target.id;navA.forEach(a=>a.setAttribute('aria-current',String(a.getAttribute('href')==='#'+id)))}}),{rootMargin:'-45% 0px -50% 0px'});
-['top','frame','lenses','frames','made','tryon','eyetest','services','faq','visit','end'].forEach(id=>{const el=$(id);el&&nio.observe(el)});
+['top','frames','tryon','lenses','how','eyetest','frame','made','services','faq','visit','end'].forEach(id=>{const el=$(id);el&&nio.observe(el)});
 
 /* cursor and magnetic buttons */
 const cur=$('cur'),curT=cur.querySelector('span');const cp={x:-100,y:-100,tx:-100,ty:-100,on:false};
@@ -1425,8 +1514,48 @@ function frameAll(t){
   calls.forEach((c,i)=>{const on=i===a&&gl.sp>.04;if(c.classList.contains('on')!==on)c.classList.toggle('on',on)});
  }
  if(!gl.ok&&vis.get(fsec)){const a=Math.min(3,Math.floor(pF*4));if(a!==gl.act){gl.act=a;parts.forEach((li,i)=>li.classList.toggle('on',i===a));pdesc.textContent=parts[a].querySelector('p').textContent}}
+ {const on=LITE&&scrollY>innerHeight*.6&&!ord.open;if(on!==obarOn){obarOn=on;obar.classList.toggle('on',on)}}
  if(cp.on){cp.x+=(cp.tx-cp.x)*.2;cp.y+=(cp.ty-cp.y)*.2;cur.style.transform=`translate3d(${cp.x.toFixed(1)}px,${cp.y.toFixed(1)}px,0)`}
 }
+
+/* ordering */
+const ord=$('ord'),of=$('oform'),ofr=$('ofr'),ocol=$('ocol'),olen=$('olen'),orx=$('orx'),odel=$('odel'),osum=$('osum'),oerr=$('oerr'),obar=$('obar');
+const OL=[['Single vision','For distance or for reading'],['Progressive','Near and far in one lens'],['Blue filter','For long screen days'],['Photochromic','Darkens in sunlight'],['Sun lenses','Tinted, with or without a prescription'],['Frame only','I will add lenses later']];
+const ORX=[['I have a prescription','I can share it on WhatsApp'],['I need an eye test','Book one with us'],['Not sure','We will help you choose']];
+const ODL=[['Collect from the store',''],['Deliver to me','Add your address']];
+const chipsHTML=(name,arr)=>arr.map((o,i)=>`<label><input type="radio" name="${name}" value="${o[0]}"${i===0?' checked':''}><span>${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</span></label>`).join('');
+ofr.innerHTML=FR.map((f,i)=>`<option value="${i}">${f.n}, ${f.m}</option>`).join('');
+olen.innerHTML=chipsHTML('olens',OL);orx.innerHTML=chipsHTML('orx',ORX);odel.innerHTML=chipsHTML('odel',ODL);
+const oc={i:0,c:0};
+const drawOcol=()=>{ocol.innerHTML=FC.map((c,j)=>`<button type="button" role="radio" aria-label="${c.n}" title="${c.n}" aria-checked="${j===oc.c}" data-j="${j}" style="background:${c.css||c.v}"></button>`).join('')};
+const oval=n=>{const x=of.querySelector(`input[name=${n}]:checked`);return x?x.value:''};
+function osumUpdate(){const f=FR[oc.i];$('osel').textContent=`${FC[oc.c].n} \u00b7 ${priceTxt(f)}`;
+ const rows=[['Frame',`${f.n} (${f.m}), ${FC[oc.c].n}`],['Lenses',oval('olens')],['Prescription',oval('orx')],['Price',priceTxt(f)]];
+ osum.replaceChildren(...rows.flatMap(([k,v])=>{const b=document.createElement('b');b.textContent=k;const sp=document.createElement('span');sp.textContent=v;return[b,sp]}))}
+function openOrder(i,c){oc.i=i==null?oc.i:i;oc.c=c==null?FR[oc.i].c:c;ofr.value=String(oc.i);drawOcol();osumUpdate();of.hidden=false;$('odone').hidden=true;oerr.textContent='';
+ if(typeof ord.showModal==='function'){if(!ord.open)ord.showModal()}else ord.setAttribute('open','');ord.scrollTop=0}
+const closeOrder=()=>{if(ord.open&&ord.close)ord.close();else ord.removeAttribute('open')};
+$('ox').addEventListener('click',closeOrder);$('oclose').addEventListener('click',closeOrder);
+ord.addEventListener('click',e=>{if(e.target===ord)closeOrder()});
+ofr.addEventListener('change',()=>{oc.i=+ofr.value;oc.c=FR[oc.i].c;drawOcol();osumUpdate()});
+ocol.addEventListener('click',e=>{const b=e.target.closest('button');if(b){oc.c=+b.dataset.j;drawOcol();osumUpdate()}});
+of.addEventListener('change',e=>{if(e.target.name==='odel')$('oaddrw').hidden=oval('odel')!=='Deliver to me';osumUpdate()});
+document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('[data-order]');if(o){e.preventDefault();const v=o.dataset.order;if(v!==''&&v!=null){const f=FR[+v];openOrder(+v,f.c)}else openOrder(null,null)}
+ const w=e.target.closest&&e.target.closest('[data-wa]');if(w){e.preventDefault();window.open(waURL(`Hello ${SHOP.name}, I have a question about glasses.`),'_blank','noopener')}});
+$('torder').addEventListener('click',()=>{let i=FR.findIndex(f=>f.s===to.s);if(i<0)i=0;openOrder(i,to.c)});
+function orderText(){const f=FR[oc.i],n=$('oname').value.trim(),ph=$('ophone').value.trim(),dl=oval('odel');
+ const L=[`Hello ${SHOP.name}, I'd like to order glasses.`,'',`Frame: ${f.n} (${f.m})`,`Colour: ${FC[oc.c].n}`,`Lenses: ${oval('olens')}`,`Prescription: ${oval('orx')}`,`Price shown: ${priceTxt(f)}`,'',`Name: ${n}`,`Phone: ${ph}`,`Delivery: ${dl}`];
+ if(dl==='Deliver to me')L.push(`Address: ${$('oaddr').value.trim()}`);return L.join('\n')}
+of.addEventListener('submit',e=>{e.preventDefault();oerr.textContent='';
+ const nm=$('oname'),ph=$('ophone'),ad=$('oaddr'),dig=ph.value.replace(/\D/g,''),del=oval('odel')==='Deliver to me';
+ const bad=[];[nm,ph,ad].forEach(x=>x.removeAttribute('aria-invalid'));
+ if(!nm.value.trim()){bad.push('your name');nm.setAttribute('aria-invalid','true')}
+ if(dig.length<10||dig.length>13){bad.push('a phone number with 10 digits');ph.setAttribute('aria-invalid','true')}
+ if(del&&ad.value.trim().length<6){bad.push('your delivery address');ad.setAttribute('aria-invalid','true')}
+ if(bad.length){oerr.textContent='Please add '+bad.join(', ')+'.';const first=of.querySelector('[aria-invalid=true]');if(first)first.focus();return}
+ const u=waURL(orderText());$('oagain').href=u;const w=window.open(u,'_blank','noopener');if(!w)location.href=u;
+ of.hidden=true;$('odone').hidden=false;ord.scrollTop=0});
+let obarOn=false;
 readCols();
 if(!LITE)try{initShader()}catch(e){console.warn(e)}
 try{initGL()}catch(e){console.error(e);failGL()}
