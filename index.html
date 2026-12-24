@@ -399,7 +399,7 @@ html.lite .mdots{display:none}
 
 /* ordering */
 .rail .buy{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
-.rail .price{font-weight:800;font-size:18px}.rail .price.tbc{font-weight:600;font-size:14px;color:var(--mute);max-width:12ch;line-height:1.25}
+.rail .price{font-weight:800;font-size:20px;display:grid;line-height:1.15}.rail .price small{font-size:12px;font-weight:500;color:var(--mute)}.rail .price.tbc{font-weight:600;font-size:14px;color:var(--mute);max-width:12ch;line-height:1.25}
 .rail .bb{display:flex;gap:8px}
 .how{background:var(--bg)}
 .hsteps{list-style:none;padding:0;margin:32px 0 28px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -430,6 +430,7 @@ html.lite .mdots{display:none}
 .och input:focus-visible+span{outline:2px solid var(--cob);outline-offset:2px}
 .osum{background:var(--bg2);border-radius:16px;padding:14px 16px;display:grid;gap:4px;font-size:15px}
 .osum b{font-size:13px;color:var(--mute);font-weight:600}
+.osum b:nth-last-of-type(1){color:var(--ink);font-size:14px;margin-top:6px}.osum span:last-child{font-weight:800;font-size:20px}
 .oerr{color:var(--cor);font-weight:700;min-height:0}.oerr:empty{display:none}
 .owa{width:100%;min-height:54px;font-size:17px}
 .odone h2{font-size:26px}.odone p{color:var(--mute)}
@@ -438,6 +439,18 @@ html.lite .mdots{display:none}
 .obar.on{transform:none}
 html.lite .obar{display:flex}
 html.lite .foot2{padding-bottom:96px}
+
+.cfil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:28px 0 -16px;padding:2px}
+.cfil::-webkit-scrollbar{display:none}
+.cfil button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:var(--bg2);color:var(--ink);font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:inset 0 0 0 1.5px var(--line)}
+.cfil button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.rail li[hidden]{display:none}
+.sizeg{margin:6px 0 10px;background:var(--bg2);border-radius:18px;padding:0 18px;max-width:640px}
+.sizeg summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.sizeg p,.sizeg ul{color:var(--mute);margin:0 0 12px}.sizeg ul{padding-left:18px}.sizeg b{color:var(--ink)}
+.perks{list-style:none;padding:0;margin:0 0 6px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.perks li{border-top:2px solid var(--cor);padding-top:12px;display:grid;gap:2px}.perks span{color:var(--mute);font-size:14px}
+@media(max-width:820px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -498,8 +511,10 @@ html.lite .foot2{padding-bottom:96px}
    <div class="ctl"><div class="seg" role="group" aria-label="Lens type"><button type="button" id="optB" aria-pressed="true">Optical</button><button type="button" id="sunB" aria-pressed="false">Sun</button></div>
    <div class="arrows"><button class="btn ghost" id="cprev" aria-label="Previous frames">←</button><button class="btn ghost" id="cnext" aria-label="Next frames">→</button></div></div>
   </div>
+  <div class="cfil" id="cfil" role="group" aria-label="Filter by shape"></div>
   <ul class="rail" id="rail" data-native tabindex="0" aria-label="Frame collection" data-cursor="Drag"></ul>
-  <p class="note">Sample collection: frame names, sizes and prices are placeholders for the store to fill in.</p>
+  <details class="sizeg"><summary>Which size fits me?</summary><p>Look inside the arm of glasses you already own for three numbers, like 50-18-140. The first is the lens width in mm.</p><ul><li><b>Narrow fit:</b> about 46 to 49 mm, for smaller faces.</li><li><b>Medium fit:</b> about 50 to 53 mm, the most common size.</li><li><b>Wide fit:</b> 54 mm and up, for broader faces.</li></ul><p>Not sure? Choose "Not sure" in the order form and we'll help you pick.</p></details>
+  <p class="note">Sample prices: frame names, sizes and prices are examples for the store to replace.</p>
  </div>
 </section>
 
@@ -646,6 +661,8 @@ html.lite .foot2{padding-bottom:96px}
    <li><b>2</b><h3>Choose your lenses</h3><p>Single vision, progressive, blue filter, photochromic or sun lenses.</p></li>
    <li><b>3</b><h3>Send it on WhatsApp</h3><p>Your order opens in WhatsApp, ready to send. We reply to confirm the price and when your glasses are ready.</p></li>
   </ol>
+  <ul class="perks"><li><b>Collect in store</b><span>Usually ready in 3 to 5 days</span></li><li><b>Home delivery</b><span>Usually 5 to 7 days</span></li><li><b>Free adjustments</b><span>Bring them back any time for a refit</span></li><li><b>Exchange within 14 days</b><span>If the frame doesn't suit you</span></li></ul>
+  <p class="note">Sample delivery and exchange terms for this demo site.</p>
   <div class="cta"><button type="button" class="btn" data-order>Start an order</button><a class="btn ghost" href="#eyetest">I need an eye test first</a></div>
  </div>
 </section>
@@ -793,7 +810,7 @@ html.lite .foot2{padding-bottom:96px}
    <h2 id="vh" data-scr>Come in and try them all on.</h2>
    <dl class="info">
     <div><dt>Address</dt><dd>Shop 4, Sample Street, Your City</dd></div>
-    <div><dt>Phone</dt><dd>+91 555 010 2030</dd></div>
+    <div><dt>WhatsApp</dt><dd><a href="#" data-wa>+91 96668 32948</a></dd></div>
     <div><dt>Monday to Saturday</dt><dd>10 am to 8 pm</dd></div>
     <div><dt>Sunday</dt><dd>11 am to 6 pm</dd></div>
    </dl>
@@ -843,9 +860,10 @@ html.lite .foot2{padding-bottom:96px}
    <div id="oaddrw" hidden><label class="f" for="oaddr">Delivery address</label><textarea id="oaddr" rows="3" autocomplete="street-address"></textarea></div>
   </fieldset>
   <div class="osum" id="osum" aria-live="polite"></div>
+  <p class="note">Sample prices for this demo site. The store confirms the final price on WhatsApp.</p>
   <p class="oerr" id="oerr" role="alert"></p>
   <button type="submit" class="btn owa">Send order on WhatsApp</button>
-  <p class="note">This opens WhatsApp with your order filled in. Press send there to place it, and we'll reply to confirm the price and when your glasses are ready. Nothing is paid now.</p>
+  <p class="note">This opens WhatsApp with your order filled in. Press send there to place it, and we'll reply to confirm the final price and when your glasses are ready. Nothing is paid now.</p>
  </form>
  <div class="odone" id="odone" hidden>
   <h2>Your order is ready in WhatsApp.</h2>
@@ -860,7 +878,7 @@ html.lite .foot2{padding-bottom:96px}
   <div><a class="brand" href="#top" aria-label="Irisarc, back to top"><svg viewBox="0 0 64 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="14" r="11" fill="none" stroke="#ff5a36" stroke-width="4"/><path d="M25 12q7-6 14 0" fill="none" stroke="currentColor" stroke-width="4"/></svg>Irisarc</a><p>Frames, sunglasses, lenses and eye tests on Sample Street.</p></div>
   <div><h3>Explore</h3><ul><li><a href="#frames">Shop frames</a></li><li><a href="#tryon">Try on</a></li><li><a href="#lenses">Lenses</a></li><li><a href="#how">How to order</a></li><li><a href="#eyetest">Eye test</a></li><li><a href="#faq">Questions</a></li></ul></div>
   <div><h3>Visit</h3><ul><li>Shop 4, Sample Street, Your City</li><li>Mon to Sat, 10 am to 8 pm</li><li>Sun, 11 am to 6 pm</li><li><a href="#eyetest">Book an eye test</a></li></ul></div>
-  <div><h3>Contact</h3><ul><li>+91 555 010 2030</li><li>hello@example.com</li><li>Instagram: @your-handle</li><li><a href="#" data-wa>Order on WhatsApp</a></li></ul></div>
+  <div><h3>Contact</h3><ul><li><a href="#" data-wa>WhatsApp: +91 96668 32948</a></li><li>hello@example.com</li></ul></div>
  </div>
  <div class="foot" style="margin-top:48px;padding-inline:0;max-width:1240px;margin-inline:auto"><span>© 2026 Irisarc Optical</span><span>Sample content: the store name, address, phone, email, hours, social handles, frame names and prices are placeholders.</span><a href="#top">Back to top</a></div>
 </footer>
@@ -878,8 +896,12 @@ const LITE=coarse||innerWidth<820;if(LITE)root.classList.add('lite');
 /* SHOP SETTINGS: the store's WhatsApp number (country code, no +) and frame prices in rupees.
    Leave a price as null to show "Price confirmed on WhatsApp". */
 const SHOP={whatsapp:'919666832948',name:'Irisarc Optical'};
-const PRICE={Orbit:null,Ledger:null,Kite:null,Pilot:null,Arc:null,Facet:null};
-const priceTxt=f=>PRICE[f.n]?'\u20b9'+PRICE[f.n].toLocaleString('en-IN'):'Price confirmed on WhatsApp';
+const PRICE={Orbit:2490,Ledger:2290,Kite:2690,Pilot:3190,Arc:2890,Facet:2590};
+/* Lens prices added to the frame price, in rupees. These are sample figures for the store to replace. */
+const LPRICE={'Single vision':1200,'Progressive':4500,'Blue filter':1800,'Photochromic':2800,'Sun lenses':1500,'Frame only':0};
+const inr=n=>'\u20b9'+n.toLocaleString('en-IN');
+const priceTxt=f=>PRICE[f.n]?inr(PRICE[f.n]):'Price confirmed on WhatsApp';
+const totalOf=(f,l)=>PRICE[f.n]&&LPRICE[l]!=null?PRICE[f.n]+LPRICE[l]:null;
 const waURL=t=>'https://wa.me/'+SHOP.whatsapp+'?text='+encodeURIComponent(t);
 
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -1176,9 +1198,10 @@ const fsvg=(s,c)=>{const thin=s==='browline',w=thin?3.5:10,fill=sunOn?'url(#sunl
   (thin?`<path d="${BROW}" fill="${c.v}"/>`:`<path d="${SH[s]}" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="1.5" transform="scale(.89)"/>`)+
   `<path d="M-28,-20 Q-10,-30 12,-27" fill="none" stroke="#fff" stroke-opacity="${sunOn?.5:.75}" stroke-width="3" stroke-linecap="round"/>`;
  return `<svg viewBox="0 0 300 124" aria-hidden="true"><g transform="translate(92 62) scale(-1 1)">${L}</g><g transform="translate(208 62)">${L}</g><path d="M136,52 Q150,38 164,52" fill="none" stroke="${c.v}" stroke-width="${thin?6:8}" stroke-linecap="round"/><path d="M44,44 L12,40 M256,44 L288,40" stroke="${c.v}" stroke-width="7" stroke-linecap="round"/><circle cx="46" cy="44" r="2.5" fill="#dcdce4"/><circle cx="254" cy="44" r="2.5" fill="#dcdce4"/></svg>`};
-const FR=[{n:'Orbit',s:'round',m:'Round, 48 mm',c:0},{n:'Ledger',s:'square',m:'Square, 52 mm',c:1},{n:'Kite',s:'cat',m:'Cat-eye, 51 mm',c:3},{n:'Pilot',s:'aviator',m:'Aviator, 56 mm',c:5},{n:'Arc',s:'browline',m:'Browline, 50 mm',c:1},{n:'Facet',s:'hex',m:'Hexagon, 49 mm',c:4}];
+const FR=[{n:'Orbit',s:'round',m:'Round, 48 mm',fit:'Narrow fit',c:0},{n:'Ledger',s:'square',m:'Square, 52 mm',fit:'Medium fit',c:1},{n:'Kite',s:'cat',m:'Cat-eye, 51 mm',fit:'Medium fit',c:3},{n:'Pilot',s:'aviator',m:'Aviator, 56 mm',fit:'Wide fit',c:5},{n:'Arc',s:'browline',m:'Browline, 50 mm',fit:'Medium fit',c:1},{n:'Facet',s:'hex',m:'Hexagon, 49 mm',fit:'Narrow fit',c:4}];
 const rail=$('rail');
-const drawRail=()=>{rail.innerHTML=FR.map((f,i)=>`<li data-i="${i}"><div class="pic">${picHTML(f)}</div><div class="meta"><h3>${f.n}</h3><span>${f.m}</span></div><div class="row"><div class="dots" role="group" aria-label="${f.n} colours">${FC.map((c,j)=>`<button type="button" aria-label="${c.n}" title="${c.n}" aria-pressed="${j===f.c}" data-j="${j}" style="background:${c.css||c.v}"></button>`).join('')}</div></div><div class="buy"><span class="price${PRICE[f.n]?'':' tbc'}">${priceTxt(f)}</span><div class="bb"><button class="btn sm" type="button" data-order="${i}">Order</button><button class="btn sm ghost" type="button" data-try="${i}">Try on</button></div></div></li>`).join('')};
+let curF='all';
+const drawRail=()=>{rail.innerHTML=FR.map((f,i)=>`<li data-i="${i}"${curF!=='all'&&f.s!==curF?' hidden':''}><div class="pic">${picHTML(f)}</div><div class="meta"><h3>${f.n}</h3><span>${f.m} \u00b7 ${f.fit}</span></div><div class="row"><div class="dots" role="group" aria-label="${f.n} colours">${FC.map((c,j)=>`<button type="button" aria-label="${c.n}" title="${c.n}" aria-pressed="${j===f.c}" data-j="${j}" style="background:${c.css||c.v}"></button>`).join('')}</div></div><div class="buy"><span class="price${PRICE[f.n]?'':' tbc'}">${priceTxt(f)}${PRICE[f.n]?'<small>frame, lenses from '+inr(LPRICE['Single vision'])+'</small>':''}</span><div class="bb"><button class="btn sm" type="button" data-order="${i}">Order</button><button class="btn sm ghost" type="button" data-try="${i}">Try on</button></div></div></li>`).join('')};
 drawRail();
 
 /* studio renders: each collection frame is built and lit in 3D, then shown as a photo */
@@ -1518,9 +1541,14 @@ function frameAll(t){
  if(cp.on){cp.x+=(cp.tx-cp.x)*.2;cp.y+=(cp.ty-cp.y)*.2;cur.style.transform=`translate3d(${cp.x.toFixed(1)}px,${cp.y.toFixed(1)}px,0)`}
 }
 
+
+/* shape filter */
+const cfil=$('cfil');const CF=[['all','All'],...[...new Set(FR.map(f=>f.s))].map(k=>[k,FR.find(f=>f.s===k).m.split(',')[0]])];
+cfil.innerHTML=CF.map((c,i)=>`<button type="button" data-f="${c[0]}" aria-pressed="${i===0}">${c[1]}</button>`).join('');
+cfil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cfil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const k=b.dataset.f;curF=k;rail.querySelectorAll('li').forEach(li=>{li.hidden=k!=='all'&&FR[+li.dataset.i].s!==k});rail.scrollLeft=0;rail.dispatchEvent(new Event('scroll'))});
 /* ordering */
 const ord=$('ord'),of=$('oform'),ofr=$('ofr'),ocol=$('ocol'),olen=$('olen'),orx=$('orx'),odel=$('odel'),osum=$('osum'),oerr=$('oerr'),obar=$('obar');
-const OL=[['Single vision','For distance or for reading'],['Progressive','Near and far in one lens'],['Blue filter','For long screen days'],['Photochromic','Darkens in sunlight'],['Sun lenses','Tinted, with or without a prescription'],['Frame only','I will add lenses later']];
+const OL=[['Single vision','For distance or reading'],['Progressive','Near and far in one lens'],['Blue filter','For long screen days'],['Photochromic','Darkens in sunlight'],['Sun lenses','Tinted, with or without a prescription'],['Frame only','I will add lenses later']].map(o=>[o[0],o[1]+(LPRICE[o[0]]?' \u00b7 +'+inr(LPRICE[o[0]]):'')]);
 const ORX=[['I have a prescription','I can share it on WhatsApp'],['I need an eye test','Book one with us'],['Not sure','We will help you choose']];
 const ODL=[['Collect from the store',''],['Deliver to me','Add your address']];
 const chipsHTML=(name,arr)=>arr.map((o,i)=>`<label><input type="radio" name="${name}" value="${o[0]}"${i===0?' checked':''}><span>${o[0]}${o[1]?`<small>${o[1]}</small>`:''}</span></label>`).join('');
@@ -1530,7 +1558,7 @@ const oc={i:0,c:0};
 const drawOcol=()=>{ocol.innerHTML=FC.map((c,j)=>`<button type="button" role="radio" aria-label="${c.n}" title="${c.n}" aria-checked="${j===oc.c}" data-j="${j}" style="background:${c.css||c.v}"></button>`).join('')};
 const oval=n=>{const x=of.querySelector(`input[name=${n}]:checked`);return x?x.value:''};
 function osumUpdate(){const f=FR[oc.i];$('osel').textContent=`${FC[oc.c].n} \u00b7 ${priceTxt(f)}`;
- const rows=[['Frame',`${f.n} (${f.m}), ${FC[oc.c].n}`],['Lenses',oval('olens')],['Prescription',oval('orx')],['Price',priceTxt(f)]];
+ const l=oval('olens'),tot=totalOf(f,l);const rows=[['Frame',`${f.n} (${f.m}), ${FC[oc.c].n} \u00b7 ${priceTxt(f)}`],['Lenses',`${l}${LPRICE[l]?' \u00b7 +'+inr(LPRICE[l]):''}`],['Prescription',oval('orx')],['Estimated total',tot?inr(tot):'Confirmed on WhatsApp']];
  osum.replaceChildren(...rows.flatMap(([k,v])=>{const b=document.createElement('b');b.textContent=k;const sp=document.createElement('span');sp.textContent=v;return[b,sp]}))}
 function openOrder(i,c){oc.i=i==null?oc.i:i;oc.c=c==null?FR[oc.i].c:c;ofr.value=String(oc.i);drawOcol();osumUpdate();of.hidden=false;$('odone').hidden=true;oerr.textContent='';
  if(typeof ord.showModal==='function'){if(!ord.open)ord.showModal()}else ord.setAttribute('open','');ord.scrollTop=0}
@@ -1545,7 +1573,7 @@ document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waURL(`Hello ${SHOP.name}, I have a question about glasses.`);a.target='_blank';a.rel='noopener'});
 $('torder').addEventListener('click',()=>{let i=FR.findIndex(f=>f.s===to.s);if(i<0)i=0;openOrder(i,to.c)});
 function orderText(){const f=FR[oc.i],n=$('oname').value.trim(),ph=$('ophone').value.trim(),dl=oval('odel');
- const L=[`Hello ${SHOP.name}, I'd like to order glasses.`,'',`Frame: ${f.n} (${f.m})`,`Colour: ${FC[oc.c].n}`,`Lenses: ${oval('olens')}`,`Prescription: ${oval('orx')}`,`Price shown: ${priceTxt(f)}`,'',`Name: ${n}`,`Phone: ${ph}`,`Delivery: ${dl}`];
+ const L=[`Hello ${SHOP.name}, I'd like to order glasses.`,'',`Frame: ${f.n} (${f.m})`,`Colour: ${FC[oc.c].n}`,`Lenses: ${oval('olens')}`,`Prescription: ${oval('orx')}`,`Frame price: ${priceTxt(f)}`,`Lens price: ${LPRICE[oval('olens')]?inr(LPRICE[oval('olens')]):'none'}`,`Estimated total: ${totalOf(f,oval('olens'))?inr(totalOf(f,oval('olens'))):'to be confirmed'}`,'',`Name: ${n}`,`Phone: ${ph}`,`Delivery: ${dl}`];
  if(dl==='Deliver to me')L.push(`Address: ${$('oaddr').value.trim()}`);return L.join('\n')}
 of.addEventListener('submit',e=>{e.preventDefault();oerr.textContent='';
  const nm=$('oname'),ph=$('ophone'),ad=$('oaddr'),dig=ph.value.replace(/\D/g,''),del=oval('odel')==='Deliver to me';
@@ -1559,7 +1587,7 @@ of.addEventListener('submit',e=>{e.preventDefault();oerr.textContent='';
 let obarOn=false;
 readCols();
 if(!LITE)try{initShader()}catch(e){console.warn(e)}
-try{initGL()}catch(e){console.error(e);failGL()}
+if(LITE&&window.IntersectionObserver){const lo=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){lo.disconnect();try{initGL()}catch(e){console.error(e);failGL()}}},{rootMargin:'900px 0px'});lo.observe(fsec)}else{try{initGL()}catch(e){console.error(e);failGL()}}
 new ResizeObserver(()=>sizeHero()).observe(hpin);
 sizeHero();
 new MutationObserver(readCols).observe(root,{attributes:true,attributeFilter:['data-theme']});
