@@ -385,7 +385,12 @@ html.mo [data-rise].in{transform:none}
 html.lite #pre{display:none}
 html.lite .hero{height:auto}
 html.lite .hero>.pin{position:relative;height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible;padding-top:64px}
-html.lite #chart{position:relative;inset:auto;height:40svh;min-height:260px;order:2}
+html.lite #chart{position:relative;inset:auto;height:38svh;min-height:250px;order:2}
+.thint{display:none}
+html.lite .thint{display:flex;order:3;align-items:center;justify-content:center;gap:8px;margin:2px 0 0;font-size:13px;color:var(--mute)}
+html.lite .thint i{width:14px;height:14px;border-radius:50%;border:2px solid var(--cor);flex:none}
+html.lite #nav{background:var(--bg)}
+html.lite #frames{padding-top:36px}
 html.lite .hcopy{position:relative;inset:auto;order:1;background:none;padding:28px 16px 4px;display:block}
 html.lite .hcopy>div{max-width:none;padding-top:0}
 html.lite .ruler,html.lite .hint,html.lite .rx{display:none}
@@ -492,6 +497,7 @@ html.lite .foot2{padding-bottom:96px}
  <div class="pin" id="hpin">
   <canvas id="chart" aria-hidden="true"></canvas>
   <canvas id="chart2" aria-hidden="true" hidden></canvas>
+  <p class="thint" aria-hidden="true"><i></i>Slide your finger over the letters</p>
   <div class="ruler" id="ruler" aria-hidden="true"></div>
   <div class="hcopy"><div>
    <p class="eyebrow">Opticians on Sample Street</p>
@@ -957,17 +963,17 @@ const cv=$('chart'),hpin=$('hpin'),heroSec=$('top');
 const ROWS=[['E'],['F','P'],['T','O','Z'],['L','P','E','D'],['P','E','C','F','D'],['E','D','F','C','Z','P'],['F','E','L','O','P','Z','D'],['D','E','F','P','O','T','E','C']];
 const SZ=[.2,.13,.1,.08,.064,.052,.042,.034];
 const TAIL='BOOK YOUR EYE TEST BELOW';
-const lay=()=>{const W=hero.W,H=hero.H,wide=W>900;const ch=H*(wide?.8:LITE?.86:.56),top=H*(wide?.11:LITE?.07:.09);const cw=Math.min(wide?W*.42:W*.92,ch*.66);return{top,ch,cw,c:wide?W*.69:W*.5}};
+const lay=()=>{const W=hero.W,H=hero.H,wide=W>900;const ch=H*(wide?.8:LITE?.84:.56),top=H*(wide?.11:LITE?.03:.09);const cw=Math.min(wide?W*.42:W*.92,ch*.66);return{top,ch,cw,c:wide?W*.69:W*.5}};
 function drawChart(g,s,ink,acc){
  const L=lay();g.fillStyle=ink;g.textAlign='center';g.textBaseline='alphabetic';
  let y=L.top;
  ROWS.forEach((r,i)=>{const fs=L.ch*SZ[i];y+=fs*1.12;g.font=`800 ${fs*s}px Archivo, sans-serif`;
   const sp=Math.min(fs*1.18,L.cw/Math.max(1,r.length-1+.6));const tot=(r.length-1)*sp;
   r.forEach((c,j)=>g.fillText(c,(L.c-tot/2+j*sp)*s,y*s));
-  if(i===5){g.fillStyle=acc;g.fillRect((L.c-L.cw*.5)*s,(y+fs*.32)*s,L.cw*s,Math.max(1,2*s));g.fillStyle=ink}});
+  if(i===5){g.fillStyle=acc;g.fillRect((L.c-L.cw*.5)*s,(y+fs*.55)*s,L.cw*s,Math.max(1,2*s));g.fillStyle=ink;y+=fs*.5}});
  const fs=L.ch*.022;y+=fs*2.4;g.font=`700 ${fs*s}px Archivo, sans-serif`;g.fillText(TAIL.split('').join(' '),L.c*s,y*s);
 }
-const lensR=()=>Math.min(140,Math.max(80,hero.W*.11));
+const lensR=()=>LITE?Math.min(60,Math.max(46,hero.W*.13)):Math.min(140,Math.max(80,hero.W*.11));
 /* lens shader: bokeh defocus outside, refraction and colour fringing inside */
 const sh={ok:false};
 function initShader(){
@@ -1023,9 +1029,11 @@ void main(){
 function setShaderCols(){if(!sh.ok)return;const b=rgbOf(colBg),k=rgbOf(colInk);sh.U.uBg.value.set(b[0]/255,b[1]/255,b[2]/255);sh.U.uInk.value.set(k[0]/255,k[1]/255,k[2]/255)}
 function bakeTex(){const d=hero.dpr;sh.tc.width=Math.max(2,Math.round(hero.W*d));sh.tc.height=Math.max(2,Math.round(hero.H*d));const g=sh.tg;g.setTransform(1,0,0,1,0,0);g.fillStyle='#000';g.fillRect(0,0,sh.tc.width,sh.tc.height);g.setTransform(d,0,0,d,0,0);drawChart(g,1,'#f00','#0f0');sh.tex.needsUpdate=true;sh.lbt=-1}
 /* 2D fallback */
+const MAG=1.3,shp=document.createElement('canvas'),sx=shp.getContext('2d');
 const cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d'),mid=document.createElement('canvas'),mx=mid.getContext('2d'),cache=document.createElement('canvas'),kx=cache.getContext('2d');
 function bake2d(b){
  const W=hero.W,H=hero.H,d=hero.dpr;kx.setTransform(1,0,0,1,0,0);kx.clearRect(0,0,cache.width,cache.height);
+ if(LITE){shp.width=Math.round(W*d*MAG);shp.height=Math.round(H*d*MAG);sx.setTransform(d*MAG,0,0,d*MAG,0,0);drawChart(sx,1,colInk,'#ff5a36')}
  if(b<.015){kx.setTransform(d,0,0,d,0,0);drawChart(kx,1,colInk,'#ff5a36');return}
  const s=Math.max(.03,1/(1+b*26));off.width=Math.max(2,Math.ceil(W*s));off.height=Math.max(2,Math.ceil(H*s));
  ox.clearRect(0,0,off.width,off.height);drawChart(ox,s,colInk,'#ff5a36');
@@ -1039,7 +1047,7 @@ function render2d(){
  if(!hero.on||hero.blur<.015||hero.lv<.02)return;
  const R=lensR()*(.72+.28*hero.lv),x=hero.x,y=hero.y;cx.globalAlpha=hero.lv;
  cx.save();cx.setTransform(d,0,0,d,0,0);cx.beginPath();cx.arc(x,y,R,0,Math.PI*2);cx.clip();cx.fillStyle=colBg;cx.fillRect(x-R,y-R,R*2,R*2);
- cx.translate(x,y);cx.scale(1.3,1.3);cx.translate(-x,-y);drawChart(cx,1,colInk,'#ff5a36');cx.restore();
+ if(LITE){cx.setTransform(1,0,0,1,0,0);cx.drawImage(shp,d*x*(1-MAG),d*y*(1-MAG))}else{cx.translate(x,y);cx.scale(MAG,MAG);cx.translate(-x,-y);drawChart(cx,1,colInk,'#ff5a36')}cx.restore();
  cx.save();cx.setTransform(d,0,0,d,0,0);const eg=cx.createRadialGradient(x,y,R*.78,x,y,R);eg.addColorStop(0,'rgba(12,14,43,0)');eg.addColorStop(1,'rgba(12,14,43,.16)');cx.fillStyle=eg;cx.beginPath();cx.arc(x,y,R,0,Math.PI*2);cx.fill();cx.lineWidth=2.5;cx.strokeStyle=colInk;cx.beginPath();cx.arc(x,y,R+1.5,0,Math.PI*2);cx.stroke();cx.lineWidth=3;cx.lineCap='round';cx.strokeStyle='rgba(255,255,255,.85)';cx.beginPath();cx.arc(x,y,R-9,Math.PI*1.08,Math.PI*1.42);cx.stroke();cx.strokeStyle='#ff5a36';cx.lineWidth=2;cx.beginPath();cx.arc(x,y,R+9,Math.PI*.18,Math.PI*.32);cx.stroke();cx.restore();
 }
 function renderHero(){
@@ -1054,11 +1062,25 @@ function sizeHero(){
  else{hero.dpr=Math.min(devicePixelRatio||1,LITE?1.5:2);cv.width=Math.round(hero.W*hero.dpr);cv.height=Math.round(hero.H*hero.dpr);cache.width=cv.width;cache.height=cv.height;hero.lb=-1}
  hero.dirty=true;
 }
+/* phones: letters stay softly blurred, a round lens sharpens and enlarges what is under the finger.
+   One gentle sweep when the chart first shows, then it only redraws while a finger moves. */
+const SOFT=.12;
+function liteRest(){const L=lay();return[L.c,L.top+L.ch*.5]}
+function liteHero(t){
+ if(hero.blur!==SOFT){hero.blur=SOFT;hero.lb=-1;hero.dirty=true}
+ if(!hero.W||!root.classList.contains('ready'))return;
+ if(!hero.t0){hero.t0=t;hero.on=true;const[a,b]=liteRest();if(rm){hero.x=hero.tx=a;hero.y=hero.ty=b;hero.lv=1;hero.dirty=true;return}const L=lay();hero.x=hero.tx=L.c-L.cw*.45;hero.y=hero.ty=L.top+L.ch*.2}
+ const L=lay(),e=t-hero.t0,D=2600;
+ if(!hero.touch&&!rm&&e<D+200){const p=Math.min(1,e/D),q=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;const[a,b]=liteRest();
+  hero.tx=L.c+Math.sin(q*Math.PI*1.5)*L.cw*.42*(1-q)+(a-L.c)*q;hero.ty=L.top+L.ch*(.2+.3*q);hero.x=hero.tx;hero.y=hero.ty;hero.lv=Math.min(1,e/350);hero.dirty=true;return}
+ if(hero.lv<1){hero.lv=1;hero.dirty=true}
+ const nx=hero.x+(hero.tx-hero.x)*.4,ny=hero.y+(hero.ty-hero.y)*.4;if(Math.abs(nx-hero.x)+Math.abs(ny-hero.y)>.15){hero.x=nx;hero.y=ny;hero.dirty=true}
+}
 const ruler=$('ruler');ruler.innerHTML=Array.from({length:13},(_,i)=>`<i style="top:${(i/12*100).toFixed(2)}%"></i>`).join('')+'<s id="rs"></s><b id="rb"></b>';
 const rs=$('rs'),rb=$('rb');
-const pointHero=(e,o)=>{const r=(LITE?cv:hpin).getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top-o,L=lay();hero.over=Math.abs(px-L.c)<L.cw*.62&&py>L.top-30&&py<L.top+L.ch+30;if(hero.over){hero.tx=px;hero.ty=py}return hero.over};
-hpin.addEventListener('pointermove',e=>{const was=performance.now()-hero.last>2600;if(pointHero(e,e.pointerType==='touch'?90:0)&&was&&hero.lv<.05){hero.x=hero.tx;hero.y=hero.ty}hero.last=performance.now();hero.on=true;hero.dirty=true});
-hpin.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&pointHero(e,90)){hero.x=hero.tx;hero.y=hero.ty;hero.last=performance.now();hero.on=true;hero.dirty=true}});
+const pointHero=(e,o)=>{if(LITE){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;if(px<0||py<0||px>r.width||py>r.height)return false;const L=lay();hero.tx=clamp(px,L.c-L.cw*.6,L.c+L.cw*.6);hero.ty=clamp(py-(e.pointerType==='mouse'?0:46),L.top+8,L.top+L.ch*.9);hero.touch=true;hero.dirty=true;return true}const r=(LITE?cv:hpin).getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top-o,L=lay();hero.over=Math.abs(px-L.c)<L.cw*.62&&py>L.top-30&&py<L.top+L.ch+30;if(hero.over){hero.tx=px;hero.ty=py}return hero.over};
+hpin.addEventListener('pointermove',e=>{if(LITE){if(pointHero(e))hero.last=performance.now();return}const was=performance.now()-hero.last>2600;if(pointHero(e,e.pointerType==='touch'?90:0)&&was&&hero.lv<.05){hero.x=hero.tx;hero.y=hero.ty}hero.last=performance.now();hero.on=true;hero.dirty=true});
+hpin.addEventListener('pointerdown',e=>{if(LITE){if(pointHero(e)){hero.last=performance.now();hero.x=hero.tx;hero.y=hero.ty}return}if(e.pointerType!=='mouse'&&pointHero(e,90)){hero.x=hero.tx;hero.y=hero.ty;hero.last=performance.now();hero.on=true;hero.dirty=true}});
 hpin.addEventListener('pointerleave',e=>{hero.over=false;if(e.pointerType==='mouse')hero.last=performance.now()-2000});
 io.observe(heroSec);
 
@@ -1518,7 +1540,7 @@ function frameAll(t){
   if(vis.get(endSec)){const d=P>.995;if(d!==endDone){endDone=d;endSec.classList.toggle('done',d);if(d)chime()}}}
  if(vis.get(heroSec)){
   const p=pH;let target=rm?0:Math.pow(1-sstep(0,.8,p),1.4);
-  if(LITE){if(!hero.rt&&root.classList.contains('ready'))hero.rt=t;target=hero.rt&&t-hero.rt>700?0:1}
+  if(LITE){liteHero(t)}else{
   if(Math.abs(target-hero.blur)>.002){hero.blur+=(target-hero.blur)*(LITE?.05:.16);if(Math.abs(target-hero.blur)<=.002)hero.blur=target;hero.dirty=true}
   const pos=((1-hero.blur)*100).toFixed(1)+'%';if(rs.style.top!==pos){rs.style.top=pos;rb.style.top=pos;rb.textContent=fmt(-Math.round(hero.blur*12)/4)}
   const idle=t-hero.last>2600;
@@ -1526,6 +1548,7 @@ function frameAll(t){
   else if(idle&&rm)hero.on=false;
   {const lt=idle?(rm?0:1):(hero.over?1:0);if(Math.abs(lt-hero.lv)>.004){hero.lv+=(lt-hero.lv)*.16;hero.dirty=true}else if(hero.lv!==lt&&Math.abs(lt-hero.lv)<=.004){hero.lv=lt;hero.dirty=true}}
   if(hero.on){const k=idle?.05:.3;const nx=hero.x+(hero.tx-hero.x)*k,ny=hero.y+(hero.ty-hero.y)*k;if(Math.abs(nx-hero.x)+Math.abs(ny-hero.y)>.1){hero.x=nx;hero.y=ny;hero.dirty=true}}
+  }
   if(hero.dirty&&hero.W){renderHero();hero.dirty=false}
  }
  if(gl.ok&&vis.get(fsec)){
