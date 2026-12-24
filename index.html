@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>if(matchMedia('(pointer: coarse)').matches||innerWidth<820)document.documentElement.classList.add('lite')</script>
 <title>Irisarc optical store</title>
 <meta name="claude:search" content="A concept website for an optical store selling frames, sunglasses, lenses and eye tests. Visitors scroll a blurred eye chart into focus under a refracting lens, take apart a 3D pair of glasses, test lens types on a seaside scene, try frames on their own photo and request an eye test, ending at perfect 0.00 focus. Cobalt, white and coral with wide grotesk type; an immersive award-style scroll-story retail site.">
 <meta name="description" content="Irisarc Optical: frames, sunglasses, lenses and eye tests. Try frames on your own photo and request an eye test online.">
@@ -95,8 +96,7 @@ html.mo.ready .split .w>i{transform:none;transition:transform 1.1s var(--ez);tra
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hint{display:flex;align-items:center;gap:10px;margin-top:26px;font-size:14px;color:var(--mute)}
 .hint i{width:22px;height:22px;border-radius:50%;border:2px solid var(--cor);flex:none}
-#bl{margin-top:6px;font-size:14px;font-weight:600;transition:color .4s}
-#bl.ok{color:var(--cor)}
+.eyebrow{font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--cor);margin-bottom:14px}
 .ruler{position:absolute;right:max(3vw,14px);top:22%;bottom:22%;width:60px;pointer-events:none}
 .ruler i{position:absolute;right:0;width:12px;height:1.5px;background:var(--line)}
 .ruler i:nth-child(4n+1){width:22px;background:var(--mute)}
@@ -321,7 +321,7 @@ fieldset{border:0;padding:0;margin:0}
 /* ending */
 .end{height:170vh;height:170svh;position:relative;background:#0c0e2b;color:#eef0ff}
 .end .pin{display:grid;place-items:center;text-align:center;padding:80px 16px}
-.big{font-weight:900;font-stretch:125%;font-size:clamp(96px,24vw,300px);line-height:.85;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:#eef0ff;transition:color .6s}
+.big{font-weight:900;font-stretch:125%;font-size:clamp(54px,13vw,210px);line-height:.9;letter-spacing:-.03em;color:#eef0ff;transition:color .6s}
 .end.done .big{color:var(--cor)}
 .end .lede{color:#b6badf;margin-inline:auto;text-align:center}
 .end h2{margin-top:18px}
@@ -380,6 +380,22 @@ fieldset{border:0;padding:0;margin:0}
 html.mo [data-rise]{transform:translateY(34px);transition:transform 1.1s var(--ez)}
 html.mo [data-rise].in{transform:none}
 @media(prefers-reduced-motion:reduce){#pre,#cur{display:none}.btn{transition:none}}
+
+/* phones and touch: lighter, unpinned */
+html.lite #pre{display:none}
+html.lite .hero{height:auto}
+html.lite .hero>.pin{position:relative;height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible;padding-top:64px}
+html.lite #chart{position:relative;inset:auto;height:40svh;min-height:260px;order:2}
+html.lite .hcopy{position:relative;inset:auto;order:1;background:none;padding:28px 16px 4px;display:block}
+html.lite .hcopy>div{max-width:none;padding-top:0}
+html.lite .ruler,html.lite .hint,html.lite .rx{display:none}
+html.lite #nav .snd{margin-left:auto}
+html.lite .make{height:auto}
+html.lite .make .pin{position:relative;height:auto;overflow:visible;display:block;padding-bottom:40px}
+html.lite .mtrack{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+html.lite .mtrack::-webkit-scrollbar{display:none}
+html.lite .mp{flex:0 0 86vw;scroll-snap-align:center}
+html.lite .mdots{display:none}
 </style>
 </head>
 <body>
@@ -423,11 +439,11 @@ html.mo [data-rise].in{transform:none}
   <canvas id="chart2" aria-hidden="true" hidden></canvas>
   <div class="ruler" id="ruler" aria-hidden="true"></div>
   <div class="hcopy"><div>
+   <p class="eyebrow">Opticians on Sample Street</p>
    <h1 class="split" id="h1">Every detail, back in focus.</h1>
    <p class="lede">Frames chosen by hand, lenses cut to your prescription and unhurried eye tests, all under one roof on Sample Street.</p>
    <div class="cta"><a class="btn" href="#eyetest">Book an eye test</a><a class="btn ghost" href="#frames">See the frames</a></div>
-   <p class="hint"><i></i>Move across the chart: your pointer is the lens. Scroll to sharpen it.</p>
-   <p id="bl">The bottom line of the chart is still a blur.</p>
+   <p class="hint"><i></i>Hover over the eye chart to look through a lens. Scroll down and it comes into focus.</p>
   </div></div>
  </div>
 </section>
@@ -749,10 +765,10 @@ html.mo [data-rise].in{transform:none}
  <div class="pin">
   <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
   <div>
-   <div class="big" id="big" aria-hidden="true">−0.25</div>
-   <h2 id="endh">You've reached perfect focus.</h2>
-   <p class="lede">Now let's keep it that way with a regular eye test.</p>
-   <div class="cta"><a class="btn" href="#eyetest">Book an eye test</a><a class="btn ghost" href="#top">Start again</a></div>
+   <div class="big" id="big" aria-hidden="true">See clearly.</div>
+   <h2 id="endh">Book your next eye test.</h2>
+   <p class="lede">An unhurried test, frames chosen by hand and lenses cut to your prescription.</p>
+   <div class="cta"><a class="btn" href="#eyetest">Book an eye test</a><a class="btn ghost" href="#frames">See the frames</a></div>
   </div>
  </div>
 </section>
@@ -776,6 +792,7 @@ const RMQ=matchMedia('(prefers-reduced-motion: reduce)');
 let rm=RMQ.matches;
 if(!rm)root.classList.add('mo');
 const coarse=matchMedia('(pointer: coarse)').matches;
+const LITE=coarse||innerWidth<820;if(LITE)root.classList.add('lite');
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const sstep=(a,b,v)=>{const t=clamp((v-a)/(b-a));return t*t*(3-2*t)};
@@ -801,9 +818,9 @@ const rgbOf=c=>{const m=String(c).match(/[\d.]+/g);return m?m.slice(0,3).map(Num
 
 /* preloader */
 const pre=$('pre');let gone=false;
-function finish(){if(gone)return;gone=true;root.classList.add('ready');if(rm||!pre){if(pre)pre.remove();return}const t0=performance.now(),R=Math.hypot(innerWidth,innerHeight)/2+40;
+function finish(){if(gone)return;gone=true;root.classList.add('ready');if(rm||LITE||!pre){if(pre)pre.remove();return}const t0=performance.now(),R=Math.hypot(innerWidth,innerHeight)/2+40;
  const st=()=>{const k=clamp((performance.now()-t0)/900);pre.style.setProperty('--r',(eout(k)*R).toFixed(1)+'px');if(k<1)requestAnimationFrame(st);else pre.remove()};st()}
-if(rm||!pre){finish()}else{
+if(rm||LITE||!pre){finish()}else{
  const tk=$('tk');tk.innerHTML=Array.from({length:36},(_,i)=>`<path d="M100 ${i%3?14:10}v${i%3?6:10}" stroke="#fff" stroke-opacity="${i%3?.4:.9}" stroke-width="2" transform="rotate(${i*10} 100 100)"/>`).join('');
  const pE=$('pE'),pg=pE.getContext('2d'),po=document.createElement('canvas'),pox=po.getContext('2d'),prev=$('prev'),pq=$('pq');
  const drawE=b=>{if(!pg||!pox)return;pg.clearRect(0,0,300,300);const s=Math.max(.04,1/(1+b*9));po.width=Math.ceil(300*s);po.height=po.width;pox.clearRect(0,0,po.width,po.height);pox.fillStyle='#fff';pox.font=`900 ${150*s}px Archivo, sans-serif`;pox.textAlign='center';pox.textBaseline='middle';pox.fillText('E',150*s,156*s);pg.imageSmoothingEnabled=true;pg.imageSmoothingQuality='high';pg.drawImage(po,0,0,300,300)};
@@ -829,7 +846,7 @@ const cv=$('chart'),hpin=$('hpin'),heroSec=$('top');
 const ROWS=[['E'],['F','P'],['T','O','Z'],['L','P','E','D'],['P','E','C','F','D'],['E','D','F','C','Z','P'],['F','E','L','O','P','Z','D'],['D','E','F','P','O','T','E','C']];
 const SZ=[.2,.13,.1,.08,.064,.052,.042,.034];
 const TAIL='BOOK YOUR EYE TEST BELOW';
-const lay=()=>{const W=hero.W,H=hero.H,wide=W>900;const ch=H*(wide?.8:.56),top=H*(wide?.11:.09);const cw=Math.min(wide?W*.42:W*.92,ch*.66);return{top,ch,cw,c:wide?W*.69:W*.5}};
+const lay=()=>{const W=hero.W,H=hero.H,wide=W>900;const ch=H*(wide?.8:LITE?.86:.56),top=H*(wide?.11:LITE?.07:.09);const cw=Math.min(wide?W*.42:W*.92,ch*.66);return{top,ch,cw,c:wide?W*.69:W*.5}};
 function drawChart(g,s,ink,acc){
  const L=lay();g.fillStyle=ink;g.textAlign='center';g.textBaseline='alphabetic';
  let y=L.top;
@@ -906,7 +923,7 @@ function bake2d(b){
  kx.imageSmoothingEnabled=true;kx.imageSmoothingQuality='high';kx.globalAlpha=1-b*.45;kx.drawImage(mid,0,0,cache.width,cache.height);kx.globalAlpha=1;
 }
 function render2d(){
- const d=hero.dpr;if(Math.abs(hero.blur-hero.lb)>.004){bake2d(hero.blur);hero.lb=hero.blur}
+ const d=hero.dpr;if(Math.abs(hero.blur-hero.lb)>(LITE?.1:.004)||(hero.blur<.02&&hero.lb>.02)){const b=hero.blur<.02?0:hero.blur;bake2d(b);hero.lb=b}
  cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=1;cx.clearRect(0,0,cv.width,cv.height);cx.drawImage(cache,0,0);
  if(!hero.on||hero.blur<.015||hero.lv<.02)return;
  const R=lensR()*(.72+.28*hero.lv),x=hero.x,y=hero.y;cx.globalAlpha=hero.lv;
@@ -921,14 +938,14 @@ function renderHero(){
  else render2d();
 }
 function sizeHero(){
- hero.W=hpin.clientWidth||innerWidth;hero.H=hpin.clientHeight||innerHeight;
+ hero.W=(LITE?cv.clientWidth:hpin.clientWidth)||innerWidth;hero.H=(LITE?cv.clientHeight:hpin.clientHeight)||innerHeight;
  if(hero.mode==='gl'){hero.dpr=Math.min(devicePixelRatio||1,perf.low||coarse?1:1.25);sh.r.setPixelRatio(hero.dpr);sh.r.setSize(hero.W,hero.H,false);sh.U.uRes.value.set(Math.round(hero.W*hero.dpr),Math.round(hero.H*hero.dpr));sh.rt.setSize(Math.max(2,Math.round(hero.W*hero.dpr/3)),Math.max(2,Math.round(hero.H*hero.dpr/3)));sh.lbt=-1;setShaderCols();bakeTex()}
- else{hero.dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(hero.W*hero.dpr);cv.height=Math.round(hero.H*hero.dpr);cache.width=cv.width;cache.height=cv.height;hero.lb=-1}
+ else{hero.dpr=Math.min(devicePixelRatio||1,LITE?1.5:2);cv.width=Math.round(hero.W*hero.dpr);cv.height=Math.round(hero.H*hero.dpr);cache.width=cv.width;cache.height=cv.height;hero.lb=-1}
  hero.dirty=true;
 }
 const ruler=$('ruler');ruler.innerHTML=Array.from({length:13},(_,i)=>`<i style="top:${(i/12*100).toFixed(2)}%"></i>`).join('')+'<s id="rs"></s><b id="rb"></b>';
 const rs=$('rs'),rb=$('rb');
-const pointHero=(e,o)=>{const r=hpin.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top-o,L=lay();hero.over=Math.abs(px-L.c)<L.cw*.62&&py>L.top-30&&py<L.top+L.ch+30;if(hero.over){hero.tx=px;hero.ty=py}return hero.over};
+const pointHero=(e,o)=>{const r=(LITE?cv:hpin).getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top-o,L=lay();hero.over=Math.abs(px-L.c)<L.cw*.62&&py>L.top-30&&py<L.top+L.ch+30;if(hero.over){hero.tx=px;hero.ty=py}return hero.over};
 hpin.addEventListener('pointermove',e=>{const was=performance.now()-hero.last>2600;if(pointHero(e,e.pointerType==='touch'?90:0)&&was&&hero.lv<.05){hero.x=hero.tx;hero.y=hero.ty}hero.last=performance.now();hero.on=true;hero.dirty=true});
 hpin.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'&&pointHero(e,90)){hero.x=hero.tx;hero.y=hero.ty;hero.last=performance.now();hero.on=true;hero.dirty=true}});
 hpin.addEventListener('pointerleave',e=>{hero.over=false;if(e.pointerType==='mouse')hero.last=performance.now()-2000});
@@ -985,7 +1002,7 @@ function initGL(){
   const rx=rm?.12:keys([.28,.08,.18,.02,.32],p)+gl.spy*.15;
   const ex=sstep(.3,.42,p)*(1-sstep(.5,.6,p));
   const pop=sstep(.52,.62,p)*(1-sstep(.72,.82,p));
-  const z=keys([12.5,10.4,9.4,9.8,11.6],p)*(gl.aspect<1?1.25/Math.sqrt(Math.max(.45,gl.aspect)):1);
+  const z=gl.aspect<1?Math.max(keys([12.5,10.4,9.4,9.8,11.6],p),5.2/(.4986*Math.max(.4,gl.aspect))):keys([12.5,10.4,9.4,9.8,11.6],p);
   g.rotation.set(rx,ry,0);cam.position.z=z;
   shadow.scale.x=.65+.35*Math.abs(Math.cos(ry));shadow.material.opacity=.55-.15*Math.abs(Math.sin(rx));
   pivots.forEach(({pv,sd})=>{pv.rotation.set(sd>0?-fold*.075:fold*.02,sd*(Math.PI/2*.93)*fold+sd*ex*.35,0);pv.position.set(sd*HXs,HYs+ex*.26,PZ)});
@@ -1153,10 +1170,10 @@ function buildGlasses(T,shape,M,gold){
  if(gold){[0,.22].forEach(dy=>{const bc=new T.QuadraticBezierCurve3(new T.Vector3(-GAP/2-.06,by+dy,0),new T.Vector3(0,by+dy+.16,0),new T.Vector3(GAP/2+.06,by+dy,0));g.add(new T.Mesh(new T.TubeGeometry(bc,24,.022,8,false),fm))});
   [-1,1].forEach(sd=>{const p=new T.Mesh(new T.SphereGeometry(.12,18,12),M.pad);p.scale.set(.5,1,.28);p.position.set(sd*(GAP/2+.12),-.18,-.24);p.rotation.y=sd*.5;g.add(p);const a=new T.Mesh(new T.CylinderGeometry(.012,.012,.3,6),M.metal);a.position.set(sd*(GAP/2+.1),-.02,-.14);a.rotation.x=.9;g.add(a)})}
  else{const w=GAP/2+.14,bs=new T.Shape();bs.moveTo(-w,by-.04);bs.quadraticCurveTo(0,by+.2,w,by-.04);bs.lineTo(w,by+.2);bs.quadraticCurveTo(0,by+.42,-w,by+.2);bs.closePath();const bgeo=new T.ExtrudeGeometry(bs,bev);bgeo.translate(0,0,-dep/2);g.add(new T.Mesh(bgeo,fm))}
- const hx=OX+maxX-.08,hy=maxY*.45,lugD=gold?.2:.4,pz=-dep/2-lugD;
- const lw=gold?.05:.08,lh=gold?.07:.14,lr=gold?.02:.05,lug=new T.Shape();
+ const hx=OX+maxX-.08,hy=maxY*.45,lugD=gold?.2:.3,pz=-dep/2-lugD;
+ const lw=gold?.05:.055,lh=gold?.07:.11,lr=gold?.02:.045,lug=new T.Shape();
  lug.moveTo(-lw+lr,-lh);lug.lineTo(lw-lr,-lh);lug.quadraticCurveTo(lw,-lh,lw,-lh+lr);lug.lineTo(lw,lh-lr);lug.quadraticCurveTo(lw,lh,lw-lr,lh);lug.lineTo(-lw+lr,lh);lug.quadraticCurveTo(-lw,lh,-lw,lh-lr);lug.lineTo(-lw,-lh+lr);lug.quadraticCurveTo(-lw,-lh,-lw+lr,-lh);
- const lugG=new T.ExtrudeGeometry(lug,{depth:lugD,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:3,curveSegments:4});lugG.translate(0,0,pz);
+ const lugG=new T.ExtrudeGeometry(lug,{depth:lugD,bevelEnabled:true,bevelThickness:.025,bevelSize:.025,bevelSegments:4,curveSegments:6});lugG.translate(0,0,pz+.03);
  const prof=gold?(s=>[.022,.03+.02*sstep(.75,.85,s)]):(s=>[.036+.008*sstep(.75,.95,s),.1-.04*sstep(0,.35,s)+.03*sstep(.7,.92,s)]);
  const PTS=[[0,0,0],[.02,0,-1.1],[.05,-.01,-2.4],[.07,-.1,-3.1],[.06,-.42,-3.55],[.04,-.8,-3.8]];
  [-1,1].forEach(sd=>{
@@ -1329,9 +1346,9 @@ let cutLen=0;try{cutLen=mcut.getTotalLength()}catch(e){cutLen=1400}
 mcut.style.strokeDasharray=cutLen+' '+cutLen;
 const mk={sp:0,last:-1};
 function makeFrame(pm){
- const p=rm?1:pm;mk.sp+=(p-mk.sp)*(rm?1:.14);const q=mk.sp;
+ const p=(rm||LITE)?1:pm;mk.sp+=(p-mk.sp)*((rm||LITE)?1:.14);const q=mk.sp;
  if(Math.abs(q-mk.last)<.0004)return;mk.last=q;
- if(!rm){if(mk.span==null)mk.span=Math.max(0,mtrack.scrollWidth-mtrack.parentNode.clientWidth);const span=mk.span;mtrack.style.transform=`translate3d(${(-q*span).toFixed(1)}px,0,0)`}
+ if(!rm&&!LITE){if(mk.span==null)mk.span=Math.max(0,mtrack.scrollWidth-mtrack.parentNode.clientWidth);const span=mk.span;mtrack.style.transform=`translate3d(${(-q*span).toFixed(1)}px,0,0)`}
  const N=5,lp=i=>clamp(q*(N-1)-i+.6);
  mdots.forEach((d,i)=>d.classList.toggle('on',Math.round(q*(N-1))===i));
  m0.setAttribute('transform',`translate(0 ${(-14*eout(lp(0))).toFixed(1)})`);
@@ -1363,7 +1380,7 @@ if(sm.on){
  addEventListener('keydown',()=>{sm.active=false},true);addEventListener('pointerdown',()=>{sm.active=false},true);
 }
 /* one loop for everything */
-const rxEl=$('rx'),rxv=$('rxv'),bl=$('bl');let lastY=-1,lastRx='',lastT=0;
+const rxEl=$('rx'),rxv=$('rxv');let lastY=-1,lastRx='',lastT=0;
 let endY=0;const mEnd=()=>{endY=endSec.getBoundingClientRect().top+scrollY;lastY=-1};addEventListener('load',mEnd);addEventListener('resize',mEnd);setTimeout(mEnd,800);if(window.ResizeObserver)new ResizeObserver(mEnd).observe(document.body);
 const perf={n:0,sum:0,low:false};
 function lowerQuality(){if(perf.low)return;perf.low=true;if(hero.mode==='gl')sizeHero();if(gl.r){gl.r.setPixelRatio(1);gl.size&&gl.size()}}
@@ -1386,14 +1403,14 @@ function frameAll(t){
  if(!rm)irisK.forEach(([el,k])=>{const v=(.9+.1*eout(k)).toFixed(4);if(el._ir!==v){el._ir=v;el.style.setProperty('--is',v)}});
  if(y!==lastY){lastY=y;const P=clamp(y/Math.max(1,endY>0?endY-64:document.documentElement.scrollHeight-innerHeight));const v=-Math.round(2.75*(1-P)*4)/4;const s=fmt(v);
   if(s!==lastRx){lastRx=s;rxv.textContent=s;rxEl.classList.toggle('ok',s==='0.00');if(t-snd.last>70){snd.last=t;click(2600,.08)}}
-  if(vis.get(endSec)){const bv=-2.75*(1-P);big.textContent=fmt(bv);const d=P>.995;if(d!==endDone){endDone=d;endSec.classList.toggle('done',d);if(d)chime()}}}
+  if(vis.get(endSec)){const d=P>.995;if(d!==endDone){endDone=d;endSec.classList.toggle('done',d);if(d)chime()}}}
  if(vis.get(heroSec)){
-  const p=pH;const target=rm?0:Math.pow(1-sstep(0,.8,p),1.4);
-  if(Math.abs(target-hero.blur)>.002){hero.blur+=(target-hero.blur)*.16;hero.dirty=true}
-  const read=hero.blur<.04;if(read!==hero.read){hero.read=read;bl.textContent=read?'You can read the bottom line now. Nice.':'The bottom line of the chart is still a blur.';bl.classList.toggle('ok',read)}
+  const p=pH;let target=rm?0:Math.pow(1-sstep(0,.8,p),1.4);
+  if(LITE){if(!hero.rt&&root.classList.contains('ready'))hero.rt=t;target=hero.rt&&t-hero.rt>700?0:1}
+  if(Math.abs(target-hero.blur)>.002){hero.blur+=(target-hero.blur)*(LITE?.05:.16);if(Math.abs(target-hero.blur)<=.002)hero.blur=target;hero.dirty=true}
   const pos=((1-hero.blur)*100).toFixed(1)+'%';if(rs.style.top!==pos){rs.style.top=pos;rb.style.top=pos;rb.textContent=fmt(-Math.round(hero.blur*12)/4)}
   const idle=t-hero.last>2600;
-  if(idle&&!rm&&hero.W){const L=lay();hero.on=true;const v=.62+.2*Math.sin(t*.00043);hero.tx=L.c+Math.cos(t*.00031)*L.cw*(.16+.3*v);hero.ty=L.top+L.ch*v}
+  if(idle&&!rm&&!LITE&&hero.W){const L=lay();hero.on=true;const v=.62+.2*Math.sin(t*.00043);hero.tx=L.c+Math.cos(t*.00031)*L.cw*(.16+.3*v);hero.ty=L.top+L.ch*v}
   else if(idle&&rm)hero.on=false;
   {const lt=idle?(rm?0:1):(hero.over?1:0);if(Math.abs(lt-hero.lv)>.004){hero.lv+=(lt-hero.lv)*.16;hero.dirty=true}else if(hero.lv!==lt&&Math.abs(lt-hero.lv)<=.004){hero.lv=lt;hero.dirty=true}}
   if(hero.on){const k=idle?.05:.3;const nx=hero.x+(hero.tx-hero.x)*k,ny=hero.y+(hero.ty-hero.y)*k;if(Math.abs(nx-hero.x)+Math.abs(ny-hero.y)>.1){hero.x=nx;hero.y=ny;hero.dirty=true}}
@@ -1411,7 +1428,7 @@ function frameAll(t){
  if(cp.on){cp.x+=(cp.tx-cp.x)*.2;cp.y+=(cp.ty-cp.y)*.2;cur.style.transform=`translate3d(${cp.x.toFixed(1)}px,${cp.y.toFixed(1)}px,0)`}
 }
 readCols();
-try{initShader()}catch(e){console.warn(e)}
+if(!LITE)try{initShader()}catch(e){console.warn(e)}
 try{initGL()}catch(e){console.error(e);failGL()}
 new ResizeObserver(()=>sizeHero()).observe(hpin);
 sizeHero();
