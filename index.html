@@ -385,7 +385,7 @@ html.mo [data-rise].in{transform:none}
 html.lite #pre{display:none}
 html.lite .hero{height:auto}
 html.lite .hero>.pin{position:relative;height:auto;min-height:0;display:flex;flex-direction:column;overflow:visible;padding-top:64px}
-html.lite #chart{position:relative;inset:auto;height:38svh;min-height:250px;order:2}
+html.lite #chart{position:relative;inset:auto;height:34svh;min-height:230px;order:2}
 .thint{display:none}
 html.lite .thint{display:flex;order:3;align-items:center;justify-content:center;gap:8px;margin:2px 0 0;font-size:13px;color:var(--mute)}
 html.lite .thint i{width:14px;height:14px;border-radius:50%;border:2px solid var(--cor);flex:none}
@@ -963,14 +963,14 @@ const cv=$('chart'),hpin=$('hpin'),heroSec=$('top');
 const ROWS=[['E'],['F','P'],['T','O','Z'],['L','P','E','D'],['P','E','C','F','D'],['E','D','F','C','Z','P'],['F','E','L','O','P','Z','D'],['D','E','F','P','O','T','E','C']];
 const SZ=[.2,.13,.1,.08,.064,.052,.042,.034];
 const TAIL='BOOK YOUR EYE TEST BELOW';
-const lay=()=>{const W=hero.W,H=hero.H,wide=W>900;const ch=H*(wide?.8:LITE?.84:.56),top=H*(wide?.11:LITE?.03:.09);const cw=Math.min(wide?W*.42:W*.92,ch*.66);return{top,ch,cw,c:wide?W*.69:W*.5}};
+const lay=()=>{const W=hero.W,H=hero.H,wide=W>900;const ch=H*(wide?.8:LITE?.9:.56),top=H*(wide?.11:LITE?.03:.09);const cw=Math.min(wide?W*.42:W*.92,ch*.66);return{top,ch,cw,c:wide?W*.69:W*.5}};
 function drawChart(g,s,ink,acc){
  const L=lay();g.fillStyle=ink;g.textAlign='center';g.textBaseline='alphabetic';
  let y=L.top;
  ROWS.forEach((r,i)=>{const fs=L.ch*SZ[i];y+=fs*1.12;g.font=`800 ${fs*s}px Archivo, sans-serif`;
   const sp=Math.min(fs*1.18,L.cw/Math.max(1,r.length-1+.6));const tot=(r.length-1)*sp;
   r.forEach((c,j)=>g.fillText(c,(L.c-tot/2+j*sp)*s,y*s));
-  if(i===5){g.fillStyle=acc;g.fillRect((L.c-L.cw*.5)*s,(y+fs*.55)*s,L.cw*s,Math.max(1,2*s));g.fillStyle=ink;y+=fs*.5}});
+  if(i===5){g.fillStyle=acc;g.fillRect((L.c-L.cw*.5)*s,(y+fs*.78)*s,L.cw*s,Math.max(1,2*s));g.fillStyle=ink;y+=fs*1.05}});
  const fs=L.ch*.022;y+=fs*2.4;g.font=`700 ${fs*s}px Archivo, sans-serif`;g.fillText(TAIL.split('').join(' '),L.c*s,y*s);
 }
 const lensR=()=>LITE?Math.min(60,Math.max(46,hero.W*.13)):Math.min(140,Math.max(80,hero.W*.11));
@@ -1064,7 +1064,7 @@ function sizeHero(){
 }
 /* phones: letters stay softly blurred, a round lens sharpens and enlarges what is under the finger.
    One gentle sweep when the chart first shows, then it only redraws while a finger moves. */
-const SOFT=.12;
+const SOFT=.08;
 function liteRest(){const L=lay();return[L.c,L.top+L.ch*.5]}
 function liteHero(t){
  if(hero.blur!==SOFT){hero.blur=SOFT;hero.lb=-1;hero.dirty=true}
@@ -1078,7 +1078,7 @@ function liteHero(t){
 }
 const ruler=$('ruler');ruler.innerHTML=Array.from({length:13},(_,i)=>`<i style="top:${(i/12*100).toFixed(2)}%"></i>`).join('')+'<s id="rs"></s><b id="rb"></b>';
 const rs=$('rs'),rb=$('rb');
-const pointHero=(e,o)=>{if(LITE){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;if(px<0||py<0||px>r.width||py>r.height)return false;const L=lay();hero.tx=clamp(px,L.c-L.cw*.6,L.c+L.cw*.6);hero.ty=clamp(py-(e.pointerType==='mouse'?0:46),L.top+8,L.top+L.ch*.9);hero.touch=true;hero.dirty=true;return true}const r=(LITE?cv:hpin).getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top-o,L=lay();hero.over=Math.abs(px-L.c)<L.cw*.62&&py>L.top-30&&py<L.top+L.ch+30;if(hero.over){hero.tx=px;hero.ty=py}return hero.over};
+const pointHero=(e,o)=>{if(LITE){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;if(px<0||py<0||px>r.width||py>r.height)return false;const L=lay();hero.tx=clamp(px,L.c-L.cw*.6,L.c+L.cw*.6);hero.ty=clamp(py-(e.pointerType==='mouse'?0:44),L.top+8,L.top+L.ch*.86);hero.touch=true;hero.dirty=true;return true}const r=(LITE?cv:hpin).getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top-o,L=lay();hero.over=Math.abs(px-L.c)<L.cw*.62&&py>L.top-30&&py<L.top+L.ch+30;if(hero.over){hero.tx=px;hero.ty=py}return hero.over};
 hpin.addEventListener('pointermove',e=>{if(LITE){if(pointHero(e))hero.last=performance.now();return}const was=performance.now()-hero.last>2600;if(pointHero(e,e.pointerType==='touch'?90:0)&&was&&hero.lv<.05){hero.x=hero.tx;hero.y=hero.ty}hero.last=performance.now();hero.on=true;hero.dirty=true});
 hpin.addEventListener('pointerdown',e=>{if(LITE){if(pointHero(e)){hero.last=performance.now();hero.x=hero.tx;hero.y=hero.ty}return}if(e.pointerType!=='mouse'&&pointHero(e,90)){hero.x=hero.tx;hero.y=hero.ty;hero.last=performance.now();hero.on=true;hero.dirty=true}});
 hpin.addEventListener('pointerleave',e=>{hero.over=false;if(e.pointerType==='mouse')hero.last=performance.now()-2000});
