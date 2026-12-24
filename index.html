@@ -201,6 +201,8 @@ html.mo .iris::before{content:"";position:absolute;inset:0;border-radius:44px;ba
 .rail .pic>svg,.rail .pic>img{grid-area:1/1;width:86%;transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .5s var(--ez),opacity .6s}
 .rail .pic>img{width:100%;height:100%;object-fit:contain;opacity:0}
 .rail .pic>img.on{opacity:1}
+.rail .pic>img.ph{width:100%;height:100%;object-fit:cover;opacity:1;transform:none}
+.rail .pic:has(img.ph){background:#f1ede6}
 .rail .pic.has>svg{opacity:0}
 .rail .meta{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
 .rail .meta span{font-size:14px;color:var(--mute)}
@@ -218,7 +220,8 @@ html.mo .iris::before{content:"";position:absolute;inset:0;border-radius:44px;ba
 .make .mhead .lede{color:#b6badf}
 .mtrack{display:grid;gap:24px;padding:40px max(5vw,16px) 80px}
 .mp{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,4vw,56px);align-items:center;background:#15183d;border-radius:32px;padding:clamp(20px,3vw,40px)}
-.mp svg{width:100%;height:auto;display:block}
+.mp svg,.mp .mimg{width:100%;height:auto;display:block}
+.mp .mimg{aspect-ratio:3/2;object-fit:cover;border-radius:20px;background:#2a2e63}
 .mp h3{font-size:clamp(26px,3vw,36px);line-height:1.05}
 .mp p{color:#b6badf;margin-top:12px;max-width:40ch}
 .mp .k{display:inline-block;margin-bottom:14px;font-size:14px;color:var(--cor);font-weight:700}
@@ -231,7 +234,7 @@ html.mo .mp{width:min(1040px,86vw);height:min(560px,62svh)}
 html.mo .mdots{display:flex;gap:10px;justify-content:center;padding-bottom:28px}
 .mdots i{width:34px;height:3px;border-radius:2px;background:#eef0ff2e;transition:background .3s}
 .mdots i.on{background:var(--cor)}
-@media(max-width:820px){.mp{grid-template-columns:minmax(0,1fr)}html.mo .mp{height:auto;width:88vw}html.mo .make .mhead{padding-top:84px}.make .mhead h2{font-size:28px}html.mo .make .mhead .lede{display:none}.mp svg{max-height:34svh}}
+@media(max-width:820px){.mp{grid-template-columns:minmax(0,1fr)}html.mo .mp{height:auto;width:88vw}html.mo .make .mhead{padding-top:84px}.make .mhead h2{font-size:28px}html.mo .make .mhead .lede{display:none}.mp svg,.mp .mimg{max-height:34svh}}
 
 /* try-on */
 .try{background:var(--bg2)}
@@ -450,6 +453,44 @@ html.lite .mdots{display:none}
 .obar .btn{flex:1}
 .obar.on{transform:none}
 html.lite .obar{display:flex}
+/* frame viewer: full-width photos driven by the normal page scroll */
+html{scroll-snap-type:y proximity}
+.vwsec{background:#07081a;color:#f5f4f0;padding:clamp(64px,9vw,120px) 0 clamp(40px,6vw,80px)}
+.vwsec .lede{color:#b6badf}.vwsec .note{color:#8f93bd}
+.vhead h2{font-size:clamp(32px,5vw,60px);line-height:1.02;max-width:16ch}
+.vhead .lede{margin-top:14px;max-width:46ch}
+.vwsec .cfil{margin:26px 0 0}
+.vwsec .cfil button{background:#15183d;color:#f5f4f0;box-shadow:inset 0 0 0 1.5px #2a2e63}
+.vwsec .cfil button:active,.vwsec .cfil button:hover{background:#f5f4f0;color:#07081a}
+.vwrap2{position:relative;margin-top:28px}
+.vstick{position:sticky;top:50svh;height:0;z-index:3}
+.vstrip{position:absolute;right:max(10px,calc(50vw - 600px));top:0;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:16px;background:#ffffff14;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:padding .35s var(--ez),gap .35s var(--ez),opacity .4s}
+.vstrip button{display:block;width:56px;height:32px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#f1ede6;opacity:.42;cursor:pointer;transition:width .35s var(--ez),height .35s var(--ez),opacity .3s,border-radius .35s}
+.vstrip button img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.vstrip button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px #f5f4f0}
+.vstrip.idle{padding:10px 7px;gap:6px}
+.vstrip.idle button{width:16px;height:3px;border-radius:2px;background:#f5f4f0;box-shadow:none}
+.vstrip.idle button img{opacity:0}
+.vstrip.off{opacity:0;pointer-events:none}
+.vw{list-style:none;margin:0;padding:0}
+.vp{min-height:76svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:center;padding:4svh 0}
+.vp[hidden]{display:none}
+.vph{margin:0;background:#f1ede6;aspect-ratio:2/1;overflow:hidden;will-change:opacity}
+.vph img{width:100%;height:100%;object-fit:cover;display:block}
+.vinfo{width:min(1100px,100% - 2*max(5vw,16px));margin:20px auto 0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;will-change:opacity}
+.vinfo h3{font-size:clamp(28px,4vw,44px);line-height:1}
+.vinfo .vm{color:#b6badf;font-size:15px;margin-top:6px}
+.vinfo .vc{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:#8f93bd}
+.vinfo .vc button{width:22px;height:22px;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:inset 0 0 0 1.5px #ffffff33}
+.vinfo .buy{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vinfo .price{font-weight:800;font-size:22px;display:grid;line-height:1.15}.vinfo .price small{font-size:12px;font-weight:500;color:#8f93bd}
+.vinfo .bb{display:flex;gap:8px}
+.vwsec .btn.ghost{color:#f5f4f0;box-shadow:inset 0 0 0 1.5px #f5f4f0}
+.vfoot{margin-top:24px}.vwsec .sizeg{background:#15183d;color:#f5f4f0}.vwsec .sizeg li,.vwsec .sizeg p{color:#b6badf}
+@media(min-width:821px){.vph{width:min(1100px,100% - 2*max(5vw,16px));margin:0 auto;border-radius:24px}.vstrip button{width:72px;height:40px}}
+@media(max-width:820px){.vinfo .buy{width:100%;justify-content:space-between}.vstrip{right:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
+
 html.lite .foot2{padding-bottom:96px}
 
 .cfil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:28px 0 -16px;padding:2px}
@@ -516,18 +557,19 @@ html.lite .foot2{padding-bottom:96px}
  </div>
 </section>
 
-<section class="band coll" id="frames" aria-labelledby="ch">
- <div class="wrap">
-  <div class="chead" data-rise>
-   <div><h2 id="ch" data-scr>Six shapes to start with. Many more on the shelves.</h2>
-   <p class="lede">Pick a colour, then order the frame or try it on your own photo first.</p></div>
-   <div class="ctl"><div class="seg" role="group" aria-label="Lens type"><button type="button" id="optB" aria-pressed="true">Optical</button><button type="button" id="sunB" aria-pressed="false">Sun</button></div>
-   <div class="arrows"><button class="btn ghost" id="cprev" aria-label="Previous frames">←</button><button class="btn ghost" id="cnext" aria-label="Next frames">→</button></div></div>
-  </div>
-  <div class="cfil" id="cfil" role="group" aria-label="Filter by shape"></div>
-  <ul class="rail" id="rail" data-native tabindex="0" aria-label="Frame collection" data-cursor="Drag"></ul>
+<section class="coll vwsec" id="frames" aria-labelledby="ch">
+ <div class="wrap vhead">
+  <h2 id="ch">Six frames, photographed in our shop.</h2>
+  <p class="lede">Scroll through them, or tap a shape to jump to it. Every frame comes with lenses cut to your prescription.</p>
+  <div class="cfil" id="cfil" role="group" aria-label="Jump to a shape"></div>
+ </div>
+ <div class="vwrap2">
+  <div class="vstick"><nav class="vstrip" id="vstrip" aria-label="Frames"></nav></div>
+  <ol class="vw" id="rail" aria-label="Frame collection"></ol>
+ </div>
+ <div class="wrap vfoot">
   <details class="sizeg"><summary>Which size fits me?</summary><p>Look inside the arm of glasses you already own for three numbers, like 50-18-140. The first is the lens width in mm.</p><ul><li><b>Narrow fit:</b> about 46 to 49 mm, for smaller faces.</li><li><b>Medium fit:</b> about 50 to 53 mm, the most common size.</li><li><b>Wide fit:</b> 54 mm and up, for broader faces.</li></ul><p>Not sure? Choose "Not sure" in the order form and we'll help you pick.</p></details>
-  <p class="note">Sample prices: frame names, sizes and prices are examples for the store to replace.</p>
+  <p class="note">Sample prices and photos: these frames, names and prices are examples for the store to replace with its real stock.</p>
  </div>
 </section>
 
@@ -536,57 +578,7 @@ html.lite .foot2{padding-bottom:96px}
 <section class="band try" id="tryon" aria-labelledby="th">
  <div class="wrap tgrid">
   <div class="tstage" id="tstage" data-rise>
-   <svg id="tface" viewBox="0 0 400 500" aria-hidden="true">
-    <defs>
-     <radialGradient id="fsk" cx=".48" cy=".4" r=".62"><stop offset="0" stop-color="#e3a985"/><stop offset=".6" stop-color="#c88a64"/><stop offset="1" stop-color="#a26846"/></radialGradient>
-     <linearGradient id="fnk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8d5639"/><stop offset=".4" stop-color="#bb7f5b"/><stop offset="1" stop-color="#c78b66"/></linearGradient>
-     <linearGradient id="fhr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2e2630"/><stop offset=".6" stop-color="#151116"/><stop offset="1" stop-color="#0b090c"/></linearGradient>
-     <radialGradient id="fir" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#6e4a2e"/><stop offset=".7" stop-color="#382212"/><stop offset="1" stop-color="#1c1008"/></radialGradient>
-     <radialGradient id="fbg" cx=".5" cy=".38" r=".6"><stop offset="0" stop-color="#ffffff" stop-opacity=".14"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
-     <linearGradient id="fcl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e2552"/><stop offset="1" stop-color="#0f1433"/></linearGradient>
-     <linearGradient id="fns" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5e341f" stop-opacity=".55"/><stop offset="1" stop-color="#5e341f" stop-opacity="0"/></linearGradient>
-     <linearGradient id="fst" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a2a22" stop-opacity="0"/><stop offset="1" stop-color="#3a2a22" stop-opacity=".22"/></linearGradient>
-    </defs>
-    <circle cx="200" cy="250" r="230" fill="var(--bg)"/>
-    <circle cx="200" cy="230" r="210" fill="url(#fbg)"/>
-    <path d="M-10 520 C0 468 60 440 124 424 C150 418 162 404 168 392 L232 392 C238 404 250 418 276 424 C340 440 400 468 410 520Z" fill="url(#fcl)"/>
-    <path d="M20 500 C30 470 60 452 100 444 C80 462 70 480 66 500Z M380 500 C370 470 340 452 300 444 C320 462 330 480 334 500Z" fill="#2a336f" opacity=".7"/><path d="M36 488 C60 456 100 444 130 444 M364 488 C340 456 300 444 270 444" fill="none" stroke="#3a4590" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-    <path d="M150 470 C170 486 230 486 250 470" fill="none" stroke="#2c3570" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
-    <path d="M142 350 C144 388 136 410 104 426 C150 446 250 446 296 426 C264 410 256 388 258 350Z" fill="url(#fnk)"/>
-    <path d="M142 356 C170 388 230 388 258 356 C260 380 258 396 256 408 C220 420 180 420 144 408 C142 396 140 380 142 356Z" fill="url(#fns)"/>
-    <path d="M168 428 C182 444 218 444 232 428 C226 440 214 448 200 448 C186 448 174 440 168 428Z" fill="#9a603f" opacity=".5"/>
-    <path d="M176 404 C186 412 194 418 198 432 M224 404 C214 412 206 418 202 432" fill="none" stroke="#9a603f" stroke-width="3" stroke-linecap="round" opacity=".35"/>
-    <path d="M134 428 C150 418 160 410 164 396 M266 428 C250 418 240 410 236 396" fill="none" stroke="#8d5639" stroke-width="3" stroke-linecap="round" opacity=".35"/>
-    <path d="M176 430 C186 448 214 448 224 430 L232 432 C222 456 178 456 168 432Z" fill="#283070"/>
-    <path d="M92 210 C82 216 80 238 86 258 C90 274 102 282 112 278 L114 226Z" fill="#bd8059"/><path d="M98 234 C96 248 100 262 106 268" fill="none" stroke="#8d5639" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-    <path d="M308 210 C318 216 320 238 314 258 C310 274 298 282 288 278 L286 226Z" fill="#bd8059"/><path d="M302 234 C[REDACTED-PAN]" fill="none" stroke="#8d5639" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-    <path d="M200 96 C262 96 300 130 304 186 C306 214 304 240 300 262 C296 292 290 318 282 336 C272 358 248 378 226 387 C214 391 186 391 174 387 C152 378 128 358 118 336 C110 318 104 292 100 262 C96 240 94 214 96 186 C100 130 138 96 200 96Z" fill="url(#fsk)"/>
-    
-    <path d="M118 290 C124 330 150 370 186 382 L214 382 C250 370 276 330 282 290 C284 320 276 346 262 362 C246 378 226 388 200 388 C174 388 154 378 138 362 C124 346 116 320 118 290Z" fill="url(#fst)"/>
-    
-    <path d="M104 262 C110 296 118 322 130 342 L118 336 C110 318 104 292 100 262Z M296 262 C290 296 282 322 270 342 L282 336 C290 318 296 292 300 262Z" fill="#6d3f28" opacity=".35"/>
-    <path d="M120 200 C134 186 162 183 186 192 C186 198 164 196 144 200 C134 202 126 204 120 200Z" fill="#1f140f"/><path d="M280 200 C266 186 238 183 214 192 C214 198 236 196 256 200 C266 202 274 204 280 200Z" fill="#1f140f"/>
-    <path d="M134 214 C148 207 166 207 178 215" fill="none" stroke="#8d5639" stroke-width="1.8" opacity=".55"/><path d="M266 214 C252 207 234 207 222 215" fill="none" stroke="#8d5639" stroke-width="1.8" opacity=".55"/>
-    <path d="M132 226 C141 216 169 216 178 226 C169 233 141 233 132 226Z" fill="#f3ece7"/><path d="M268 226 C259 216 231 216 222 226 C[REDACTED-PAN]Z" fill="#f3ece7"/>
-    <circle cx="155" cy="225" r="9" fill="url(#fir)"/><circle cx="245" cy="225" r="9" fill="url(#fir)"/>
-    <circle cx="155" cy="225" r="4" fill="#120a06"/><circle cx="245" cy="225" r="4" fill="#120a06"/>
-    <circle cx="158" cy="221.8" r="2.4" fill="#fff"/><circle cx="248" cy="221.8" r="2.4" fill="#fff"/>
-    <path d="M130 226 C141 214 169 214 180 225" fill="none" stroke="#24150f" stroke-width="3" stroke-linecap="round"/><path d="M270 226 C259 214 231 214 220 225" fill="none" stroke="#24150f" stroke-width="3" stroke-linecap="round"/>
-    <path d="M136 231 C146 236 164 236 174 230" fill="none" stroke="#7d4a30" stroke-width="1.4" opacity=".45"/><path d="M264 231 C[REDACTED-PAN]" fill="none" stroke="#7d4a30" stroke-width="1.4" opacity=".45"/>
-    <path d="M190 228 C188 250 186 266 182 278 M210 228 C212 250 214 266 218 278" fill="none" stroke="#8d5639" stroke-width="3" stroke-linecap="round" opacity=".18"/>
-    <path d="M178 282 C182 292 192 294 200 292 C208 294 218 292 222 282" fill="none" stroke="#8d5639" stroke-width="2.6" stroke-linecap="round"/>
-    <path d="M183 286 C186 290 190 291 193 290 M217 286 C214 290 210 291 207 290" fill="none" stroke="#6a3c26" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-    <ellipse cx="200" cy="276" rx="8" ry="6" fill="#fff" opacity=".12"/>
-    <path d="M194 300 C196 307 204 307 206 300" fill="none" stroke="#8d5639" stroke-width="2" opacity=".35"/>
-    <path d="M174 322 C184 317 194 316 200 318 C206 316 216 317 226 322 C214 324 186 324 174 322Z" fill="#a7654e"/>
-    <path d="M178 323 C188 334 212 334 222 323 C210 326 190 326 178 323Z" fill="#b5735b" opacity=".8"/>
-    <path d="M172 322 Q200 326 228 322" fill="none" stroke="#5e3020" stroke-width="2" stroke-linecap="round"/>
-    <path d="M188 362 C194 366 206 366 212 362" fill="none" stroke="#7d4a30" stroke-width="2" stroke-linecap="round" opacity=".3"/>
-    <path d="M94 210 C88 170 96 132 122 108 C150 82 196 74 236 80 C276 86 302 110 310 150 C314 172 312 192 306 212 C304 196 300 182 294 172 C292 150 280 138 264 134 C240 142 200 142 168 132 C150 136 132 140 116 150 C106 166 98 186 94 210Z" fill="url(#fhr)"/>
-    <path d="M96 204 C94 180 100 160 110 150 C104 172 102 190 104 210Z M304 204 C306 180 300 160 290 150 C296 172 298 190 296 210Z" fill="#3b2e33" opacity=".7"/>
-    <path d="M132 112 C160 92 214 86 254 98 C226 100 194 104 168 118Z M178 96 C210 82 262 84 290 112 C262 102 230 100 204 106Z" fill="#3a2f3e"/>
-    <path d="M150 104 C176 92 210 88 236 92 M190 86 C222 82 256 90 280 108" fill="none" stroke="#5a4a60" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
-   </svg>
+   <img id="tface" src="img/face-480.webp" srcset="img/face-480.webp 480w, img/face-800.webp 800w" sizes="(min-width: 861px) 460px, 92vw" width="800" height="1000" loading="lazy" decoding="async" alt="A sample model, front-facing, for trying frames on">
    <img id="tphoto" alt="Your photo" hidden>
    <div class="tlay" id="tlA"><div class="tframe" id="tframe" tabindex="0" role="slider" aria-label="Frame position: drag, or use arrow keys" aria-valuetext="centred" data-cursor="Move"></div></div>
    <div class="tlay" id="tlB" hidden><div class="tframe" id="tframe2" data-cursor="Move" aria-hidden="true"></div></div>
@@ -601,7 +593,7 @@ html.lite .foot2{padding-bottom:96px}
    <div class="seg" id="tslot" role="group" aria-label="Frame to change" hidden style="margin-top:14px;width:max-content"><button type="button" data-v="0" aria-pressed="false">Left frame</button><button type="button" data-v="1" aria-pressed="true">Right frame</button></div>
    <h3 class="tlab">Shape</h3><div class="chips" id="tshape" role="radiogroup" aria-label="Frame shape"></div>
    <h3 class="tlab">Colour</h3><div class="dots" id="tcol" role="radiogroup" aria-label="Frame colour"></div>
-   <div class="sliders"><label>Size <input type="range" id="tsize" min="30" max="95" value="58"></label><label>Tilt <input type="range" id="ttilt" min="-15" max="15" value="0"></label></div>
+   <div class="sliders"><label>Size <input type="range" id="tsize" min="30" max="95" value="54"></label><label>Tilt <input type="range" id="ttilt" min="-15" max="15" value="0"></label></div>
    <div class="tmove" id="tmove" role="group" aria-label="Move the frame"><span>Move</span><button type="button" data-m="0,-1" aria-label="Move up">↑</button><button type="button" data-m="0,1" aria-label="Move down">↓</button><button type="button" data-m="-1,0" aria-label="Move left">←</button><button type="button" data-m="1,0" aria-label="Move right">→</button></div>
    <div class="trow"><button type="button" class="btn" id="torder">Order this frame</button></div>
    <h3 class="tlab">Not sure? Start from your face shape</h3><div class="chips" id="tface2" role="radiogroup" aria-label="Face shape"></div><p id="tadv" class="note"></p>
@@ -740,62 +732,11 @@ html.lite .foot2{padding-bottom:96px}
  <div class="pin">
   <div class="mhead wrap"><h2 id="mh" data-scr>How a pair comes together.</h2><p class="lede">Keep scrolling to follow one frame from a sheet of acetate to your face.</p></div>
   <div style="overflow:hidden"><div class="mtrack" id="mtrack">
-   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
-     <ellipse cx="300" cy="330" rx="230" ry="26" fill="#000" opacity=".35"/>
-     <g id="m0"><path d="M110 200 L300 120 L500 190 L310 270Z" fill="url(#tort)"/><path d="M110 200 L310 270 L310 300 L110 230Z" fill="url(#tort)"/><path d="M110 200 L310 270 L310 300 L110 230Z" fill="#000" opacity=".35"/><path d="M310 270 L500 190 L500 220 L310 300Z" fill="url(#tort)"/><path d="M310 270 L500 190 L500 220 L310 300Z" fill="#000" opacity=".55"/><path d="M110 200 L300 120 L500 190 L310 270Z" fill="#fff" opacity=".12"/><path d="M150 196 L300 134" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/></g>
-    </svg><div><span class="k">Step one</span><h3>It starts as a sheet of acetate.</h3><p>Layers of colour are pressed together, so every frame cut from it carries its own pattern.</p></div></article>
-   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
-     <rect x="60" y="60" width="480" height="280" rx="18" fill="url(#tort)"/><rect x="60" y="60" width="480" height="280" rx="18" fill="#fff" opacity=".08"/>
-     <path id="mcut" d="M300 170 Q300 150 280 150 L170 150 Q110 150 110 205 Q110 270 175 270 L240 270 Q290 270 296 215 Q300 200 304 215 Q310 270 360 270 L425 270 Q490 270 490 205 Q490 150 430 150 L320 150 Q300 150 300 170Z" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>
-     <g id="mbit"><circle r="14" fill="#dcdce4"/><circle r="6" fill="#0c0e2b"/><path d="M0 -14 V-70" stroke="#dcdce4" stroke-width="10"/></g>
-    </svg><div><span class="k">Step two</span><h3>Cut to shape.</h3><p>The front is milled out of the sheet in one pass, then grooves are cut inside for the lenses.</p></div></article>
-   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
-     <defs><linearGradient id="shine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="fclip"><path d="M60 170 Q60 130 110 130 L210 130 Q250 130 252 175 Q256 200 262 175 Q266 130 306 130 L406 130 Q456 130 456 170 Q456 260 390 262 L330 262 Q276 262 268 205 L246 205 Q238 262 186 262 L126 262 Q60 260 60 170Z"/></clipPath></defs>
-     <g clip-path="url(#fclip)"><rect x="40" y="110" width="440" height="170" fill="url(#tort)"/><rect id="mshine" x="-160" y="100" width="140" height="190" fill="url(#shine)" transform="skewX(-20)"/></g>
-     <g transform="translate(500 300)"><g id="mwheel"><circle r="88" fill="#f3e9da"/><g stroke="#d9c8ad" stroke-width="3">
-      <path d="M0 -88V88M-88 0H88M-62 -62L62 62M62 -62L-62 62"/></g><circle r="20" fill="#0c0e2b"/></g></g>
-     <g stroke="#ff5a36" stroke-width="3" stroke-linecap="round" id="msp"><path d="M430 250 l-18 -8"/><path d="M436 236 l-20 -16"/><path d="M444 224 l-10 -22"/></g>
-    </svg><div><span class="k">Step three</span><h3>Tumbled and polished.</h3><p>A long tumble, then a polish by hand, gives acetate its soft, glassy edge.</p></div></article>
-   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
-     <defs><radialGradient id="blank" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#e9f1ff"/><stop offset="1" stop-color="#9fb8f0"/></radialGradient></defs>
-     <g id="mring" transform="translate(300 200)"><circle r="176" fill="none" stroke="#eef0ff2e" stroke-width="2" stroke-dasharray="4 10"/></g>
-     <path id="mwaste" fill-rule="evenodd" fill="url(#blank)" d="M150 200a150 150 0 1 0 300 0a150 150 0 1 0 -300 0Z M218 140 H382 Q418 140 418 176 V226 Q418 262 382 262 H218 Q182 262 182 226 V176 Q182 140 218 140Z"/>
-     <path d="M218 140 H382 Q418 140 418 176 V226 Q418 262 382 262 H218 Q182 262 182 226 V176 Q182 140 218 140Z" fill="url(#blank)" stroke="#ff5a36" stroke-width="3"/>
-     <path d="M232 164 Q262 150 300 154" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".8"/>
-     <g stroke="#ff5a36" stroke-width="2"><path d="M300 186v28M286 200h28"/></g>
-    </svg><div><span class="k">Step four</span><h3>Lenses edged to you.</h3><p>Each lens starts as a round blank and is cut down to the exact shape of your frame, centred on your pupils.</p></div></article>
-   <article class="mp"><svg viewBox="0 0 600 400" aria-hidden="true">
-     <defs>
-      <linearGradient id="psk" x1="0" y1="0" x2="1" y2=".2"><stop offset="0" stop-color="#efbd98"/><stop offset=".5" stop-color="#d79e78"/><stop offset="1" stop-color="#b67755"/></linearGradient>
-      <linearGradient id="pnk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#99603f"/><stop offset=".5" stop-color="#c38863"/><stop offset="1" stop-color="#cb916c"/></linearGradient>
-      <linearGradient id="phr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#33293a"/><stop offset=".5" stop-color="#17121b"/><stop offset="1" stop-color="#0c0a0f"/></linearGradient>
-      <radialGradient id="pgl" cx=".55" cy=".45" r=".55"><stop offset="0" stop-color="#3a46a8" stop-opacity=".55"/><stop offset="1" stop-color="#3a46a8" stop-opacity="0"/></radialGradient>
-      <linearGradient id="pcl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a48"/><stop offset="1" stop-color="#e0482a"/></linearGradient>
-     </defs>
-     <circle cx="330" cy="205" r="190" fill="url(#pgl)"/>
-     <path d="M250 316 C262 344 266 374 262 404 L436 404 C430 360 432 300 444 254 C420 262 396 262 372 258 C350 282 304 314 250 316Z" fill="url(#pnk)"/>
-     <path d="M150 404 C176 360 226 344 262 342 C300 360 352 360 384 334 C430 344 470 370 492 404Z" fill="url(#pcl)"/>
-     <path d="M262 342 C300 362 352 362 384 334 C380 350 352 372 318 372 C292 372 270 360 262 342Z" fill="#c23a20" opacity=".55"/>
-     <path d="M262 90 C240 100 226 124 222 152 C220 164 222 172 218 180 C206 196 186 212 172 224 C166 230 170 238 180 240 C188 241 196 242 200 246 C199 251 192 255 192 260 C192 264 198 266 201 268 C196 272 194 278 198 282 C202 286 208 288 208 294 C206 304 210 316 226 320 C256 326 300 316 330 296 C344 284 360 268 372 258 C400 262 428 262 446 250 C474 210 476 140 466 110 C446 70 400 60 352 62 C312 64 282 74 262 90Z" fill="url(#psk)"/>
-     <ellipse cx="262" cy="240" rx="24" ry="13" fill="#e58a73" opacity=".2"/>
-     <path d="M200 248 C199 252 193 256 193 260 C193 264 198 266 201 268 C197 272 195 278 199 282 C203 285 207 282 206 276 C205 270 206 262 204 254Z" fill="#b8645a" opacity=".75"/>
-     <path d="M194 260 C198 263 202 266 202 268" fill="none" stroke="#8a4a3a" stroke-width="1.6" stroke-linecap="round"/>
-     <path d="M184 232 C188 238 196 239 202 235" fill="none" stroke="#9d6244" stroke-width="2" stroke-linecap="round" opacity=".6"/>
-     <path d="M227 191 C234 185 245 186 250 193 C244 197 234 197 227 191Z" fill="#f3ebe6"/><circle cx="233" cy="191" r="3.6" fill="#3e2614"/><path d="M225 191 C233 183 246 184 252 192" fill="none" stroke="#241510" stroke-width="2.8" stroke-linecap="round"/>
-     <path d="M230 193 C236 196 244 196 248 193" fill="none" stroke="#8e5a3e" stroke-width="1.3" opacity=".5"/>
-     <path d="M220 170 C232 162 248 163 262 170 C252 170 238 170 224 174Z" fill="#241712"/>
-     <path d="M390 178 C408 172 422 188 420 208 C418 230 406 244 392 242 C382 240 382 230 386 224 C392 216 392 200 384 192Z" fill="#c4875f"/>
-     <path d="M394 190 C406 194 410 208 404 222 C400 230 394 230 392 226" fill="none" stroke="#9d6244" stroke-width="2.5" stroke-linecap="round" opacity=".7"/>
-     <path d="M254 96 C252 70 280 44 330 42 C412 38 474 78 480 142 C486 192 470 234 448 256 C444 230 440 214 426 200 C416 190 406 180 398 166 C384 152 362 140 332 132 C302 124 276 114 254 96Z" fill="url(#phr)"/>
-     <path d="M254 96 C246 72 264 46 306 38 C290 54 284 70 288 88 C276 92 264 94 254 96Z" fill="#3a2f40"/>
-     <path d="M284 62 C320 48 380 50 420 72 M276 82 C320 64 380 66 432 92 M300 104 C340 92 390 100 430 124" fill="none" stroke="#4a3c52" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-     <rect x="200" y="166" width="18" height="50" rx="8" fill="url(#tort)"/>
-     <path d="M205 172 L205 210" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".55"/>
-     <path d="M214 176 L396 174" stroke="url(#tort)" stroke-width="8" stroke-linecap="round"/>
-     <circle cx="224" cy="176" r="2.4" fill="#e9e9ef"/>
-     <g transform="translate(396 174)"><path id="mtip" d="M0 0 Q30 0 34 34" fill="none" stroke="#4a230d" stroke-width="8" stroke-linecap="round"/></g>
-     <path d="M424 150 q20 22 6 44" stroke="#ff5a36" stroke-width="3" fill="none" stroke-dasharray="4 6"/>
-    </svg><div><span class="k">Step five</span><h3>Fitted to your face.</h3><p>When you collect them, we warm the arms and bend them to rest behind your ears, so the pair stays put.</p><p class="note" style="color:#b6badf">Sample story: change it to match how your store works.</p></div></article>
+   <article class="mp"><img class="mimg" src="img/craft1-600.webp" srcset="img/craft1-600.webp 600w, img/craft1-1000.webp 1000w" sizes="(min-width: 821px) 600px, 86vw" width="1000" height="667" loading="lazy" decoding="async" alt="A sheet of tortoiseshell acetate being filed on a wooden workbench"><div><span class="k">Step one</span><h3>It starts as a sheet of acetate.</h3><p>Layers of colour are pressed together, so every frame cut from it carries its own pattern.</p></div></article>
+   <article class="mp"><img class="mimg" src="img/craft2-600.webp" srcset="img/craft2-600.webp 600w, img/craft2-1000.webp 1000w" sizes="(min-width: 821px) 600px, 86vw" width="1000" height="667" loading="lazy" decoding="async" alt="A frame front being milled out of a tortoiseshell acetate sheet"><div><span class="k">Step two</span><h3>Cut to shape.</h3><p>The front is milled out of the sheet in one pass, then grooves are cut inside for the lenses.</p></div></article>
+   <article class="mp"><img class="mimg" src="img/craft3-600.webp" srcset="img/craft3-600.webp 600w, img/craft3-1000.webp 1000w" sizes="(min-width: 821px) 600px, 86vw" width="1000" height="667" loading="lazy" decoding="async" alt="Polished tortoiseshell frames laid out on a cloth beside a polishing wheel"><div><span class="k">Step three</span><h3>Tumbled and polished.</h3><p>A long tumble, then a polish by hand, gives acetate its soft, glassy edge.</p></div></article>
+   <article class="mp"><img class="mimg" src="img/craft4-600.webp" srcset="img/craft4-600.webp 600w, img/craft4-1000.webp 1000w" sizes="(min-width: 821px) 600px, 86vw" width="1000" height="667" loading="lazy" decoding="async" alt="A clear lens blank held next to a lens edging machine"><div><span class="k">Step four</span><h3>Lenses edged to you.</h3><p>Each lens starts as a round blank and is cut down to the exact shape of your frame, centred on your pupils.</p></div></article>
+   <article class="mp"><img class="mimg" src="img/craft5-600.webp" srcset="img/craft5-600.webp 600w, img/craft5-1000.webp 1000w" sizes="(min-width: 821px) 600px, 86vw" width="1000" height="667" loading="lazy" decoding="async" alt="A tortoiseshell frame arm being warmed and shaped over a frame heater"><div><span class="k">Step five</span><h3>Fitted to your face.</h3><p>When you collect them, we warm the arms and bend them to rest behind your ears, so the pair stays put.</p><p class="note" style="color:#b6badf">Sample story and photos: change them to match how your store works.</p></div></article>
   </div></div>
   <div class="mdots" id="mdots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
  </div>
@@ -895,7 +836,7 @@ html.lite .foot2{padding-bottom:96px}
   <div><h3>Visit</h3><ul><li>Shop 4, Sample Street, Your City</li><li>Mon to Sat, 10 am to 8 pm</li><li>Sun, 11 am to 6 pm</li><li><a href="#eyetest">Book an eye test</a></li></ul></div>
   <div><h3>Contact</h3><ul><li><a href="#" data-wa>WhatsApp: +91 96668 32948</a></li><li>hello@example.com</li></ul></div>
  </div>
- <div class="foot" style="margin-top:48px;padding-inline:0;max-width:1240px;margin-inline:auto"><span>© 2026 Irisarc Optical</span><span>Sample content: the store name, address, phone, email, hours, social handles, frame names and prices are placeholders.</span><a href="#top">Back to top</a></div>
+ <div class="foot" style="margin-top:48px;padding-inline:0;max-width:1240px;margin-inline:auto"><span>© 2026 Irisarc Optical</span><span>Sample content: the store name, address, phone, email, hours, social handles, frame names, prices and photos are placeholders.</span><a href="#top">Back to top</a></div>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -1252,15 +1193,21 @@ const fsvg=(s,c)=>{const thin=s==='browline',w=thin?3.5:10,fill=sunOn?'url(#sunl
   `<path d="M-28,-20 Q-10,-30 12,-27" fill="none" stroke="#fff" stroke-opacity="${sunOn?.5:.75}" stroke-width="3" stroke-linecap="round"/>`;
  return `<svg viewBox="0 0 300 124" aria-hidden="true"><g transform="translate(92 62) scale(-1 1)">${L}</g><g transform="translate(208 62)">${L}</g><path d="M136,52 Q150,38 164,52" fill="none" stroke="${c.v}" stroke-width="${thin?6:8}" stroke-linecap="round"/><path d="M44,44 L12,40 M256,44 L288,40" stroke="${c.v}" stroke-width="7" stroke-linecap="round"/><circle cx="46" cy="44" r="2.5" fill="#dcdce4"/><circle cx="254" cy="44" r="2.5" fill="#dcdce4"/></svg>`};
 const FR=[{n:'Orbit',s:'round',m:'Round, 48 mm',fit:'Narrow fit',c:0},{n:'Ledger',s:'square',m:'Square, 52 mm',fit:'Medium fit',c:1},{n:'Kite',s:'cat',m:'Cat-eye, 51 mm',fit:'Medium fit',c:3},{n:'Pilot',s:'aviator',m:'Aviator, 56 mm',fit:'Wide fit',c:5},{n:'Arc',s:'browline',m:'Browline, 50 mm',fit:'Medium fit',c:1},{n:'Facet',s:'hex',m:'Hexagon, 49 mm',fit:'Narrow fit',c:4}];
-const rail=$('rail');
+const rail=$('rail'),vstrip=$('vstrip');const vw={panels:[],cur:-1,last:-1,idleT:0,op:[]};FR.forEach(f=>f.d0=f.c);
 let curF='all';
-const drawRail=()=>{rail.innerHTML=FR.map((f,i)=>`<li data-i="${i}"${curF!=='all'&&f.s!==curF?' hidden':''}><div class="pic">${picHTML(f)}</div><div class="meta"><h3>${f.n}</h3><span>${f.m} \u00b7 ${f.fit}</span></div><div class="row"><div class="dots" role="group" aria-label="${f.n} colours">${FC.map((c,j)=>`<button type="button" aria-label="${c.n}" title="${c.n}" aria-pressed="${j===f.c}" data-j="${j}" style="background:${c.css||c.v}"></button>`).join('')}</div></div><div class="buy"><span class="price${PRICE[f.n]?'':' tbc'}">${priceTxt(f)}${PRICE[f.n]?'<small>frame, lenses from '+inr(LPRICE['Single vision'])+'</small>':''}</span><div class="bb"><button class="btn sm" type="button" data-order="${i}">Order</button><button class="btn sm ghost" type="button" data-try="${i}">Try on</button></div></div></li>`).join('')};
+const VK=['orbit','ledger','kite','pilot','arc','facet'];
+const drawRail=()=>{rail.innerHTML=FR.map((f,i)=>{const k=VK[i],D=FR[i].d0;return `<li class="vp" data-i="${i}"><figure class="vph"><img src="img/${k}-640.webp" srcset="img/${k}-640.webp 640w, img/${k}-1200.webp 1200w" sizes="(min-width: 821px) 1100px, 100vw" width="1200" height="603" loading="lazy" decoding="async" alt="${f.n}, a ${f.m.split(',')[0].toLowerCase()} frame in ${FC[D].n.toLowerCase()}, front view"></figure><div class="vinfo"><div><h3>${f.n}</h3><p class="vm">${f.m} \u00b7 ${f.fit} \u00b7 ${FC[D].n}</p><div class="vc" role="group" aria-label="Order ${f.n} in another colour"><span>Other colours:</span>${FC.map((c,j)=>j===D?'':`<button type="button" data-oc="${j}" aria-label="Order in ${c.n}" title="${c.n}" style="background:${c.css||c.v}"></button>`).join('')}</div></div><div class="buy"><span class="price">${priceTxt(f)}<small>frame, lenses from ${inr(LPRICE['Single vision'])}</small></span><div class="bb"><button class="btn sm" type="button" data-order="${i}">Order</button><button class="btn sm ghost" type="button" data-try="${i}">Try on</button></div></div></div></li>`}).join('');
+ vstrip.innerHTML=FR.map((f,i)=>`<button type="button" data-go="${i}" aria-label="${f.n}, ${f.m.split(',')[0]}"><img src="img/${VK[i]}-t.webp" width="160" height="90" alt="" loading="lazy" decoding="async"></button>`).join('');vw.panels=[...rail.children];vw.cur=-1;vw.last=-1};
 drawRail();
 
 /* studio renders: each collection frame is built and lit in 3D, then shown as a photo */
 const collSec=$('frames');io.observe(collSec);
 const studio={S:null,failed:false,cache:new Map(),queue:[],busy:false};
-function picHTML(f){return `${fsvg(f.s,FC[f.c])}<img class="r" alt="" data-k="${f.s}|${f.c}|${sunOn?1:0}">`}
+/* real product photos, one per frame in its default colour; other colours keep the drawn preview so the colour shown is always right */
+const PHOTO={'round|0':'orbit','square|1':'ledger','cat|3':'kite','aviator|5':'pilot','browline|1':'arc','hex|4':'facet'};
+const PHOTO_ON=false;
+function photoHTML(f){const k=PHOTO_ON&&!sunOn&&PHOTO[f.s+'|'+f.c];if(!k)return '';return `<img class="ph" src="img/${k}-800.webp" srcset="img/${k}-480.webp 480w, img/${k}-800.webp 800w" sizes="(max-width: 820px) 86vw, 400px" width="800" height="600" loading="lazy" decoding="async" alt="${f.n}, ${f.m.split(',')[0].toLowerCase()} frame in ${FC[f.c].n.toLowerCase()}, front view">`}
+function picHTML(f){return photoHTML(f)||`${fsvg(f.s,FC[f.c])}<img class="r" alt="" data-k="${f.s}|${f.c}|${sunOn?1:0}">`}
 function fillRenders(scope){if(studio.failed||!window.THREE)return;(scope||rail).querySelectorAll('img.r').forEach(img=>{const u=studio.cache.get(img.dataset.k);if(u)showRender(img,u);else studio.queue.push(img)});pumpStudio()}
 function showRender(img,u){img.onload=()=>{img.classList.add('on');img.parentNode&&img.parentNode.classList.add('has')};img.src=u}
 function pumpStudio(){if(studio.busy||studio.failed||!studio.queue.length||!(vis.get(collSec)||vis.get(ts)||vis.get(labSec)||vis.get(mqSec)))return;studio.busy=true;
@@ -1394,21 +1341,20 @@ function renderFrame(k){
  return u;
 }
 let railDown=null,railMoved=false;
-rail.addEventListener('click',e=>{if(railMoved){e.preventDefault();return}const d=e.target.closest('.dots button');if(d){const li=d.closest('li'),f=FR[+li.dataset.i];f.c=+d.dataset.j;const pc=li.querySelector('.pic');pc.classList.remove('has');pc.innerHTML=picHTML(f);fillRenders(pc);li.querySelectorAll('.dots button').forEach(b=>b.setAttribute('aria-pressed',String(b===d)));return}
- const t=e.target.closest('[data-try]');if(t){const f=FR[+t.dataset.try];tryOn(f.s,f.c);$('tryon').scrollIntoView({behavior:rm?'auto':'smooth'})}});
-rail.addEventListener('pointermove',e=>{const li=e.target.closest&&e.target.closest('li');if(!li||e.pointerType!=='mouse'||rm||railMoved)return;const pic=li.querySelector('.pic'),r=pic.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;pic.style.setProperty('--ry',((x-.5)*-22).toFixed(1)+'deg');pic.style.setProperty('--rx',((y-.5)*14).toFixed(1)+'deg');pic.style.setProperty('--mx',(x*100).toFixed(0)+'%');pic.style.setProperty('--my',(y*100).toFixed(0)+'%')});
-rail.addEventListener('pointerout',e=>{const li=e.target.closest&&e.target.closest('li');if(li&&!li.contains(e.relatedTarget)){const pic=li.querySelector('.pic');pic.style.setProperty('--ry','0deg');pic.style.setProperty('--rx','0deg')}});
-rail.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;railDown={x:e.clientX,s:rail.scrollLeft};railMoved=false});
-addEventListener('pointermove',e=>{if(!railDown)return;const dx=e.clientX-railDown.x;if(Math.abs(dx)>6&&!railMoved){railMoved=true;rail.classList.add('drag')}if(railMoved)rail.scrollLeft=railDown.s-dx});
-addEventListener('pointerup',()=>{if(!railDown)return;railDown=null;rail.classList.remove('drag');setTimeout(()=>{railMoved=false},30)});
-const step=d=>{const li=rail.querySelector('li');if(li)rail.scrollBy({left:d*(li.offsetWidth+18),behavior:rm?'auto':'smooth'})};
-$('cprev').addEventListener('click',()=>step(-1));$('cnext').addEventListener('click',()=>step(1));
-rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+function goFrame(i){const p=vw.panels[i];if(!p)return;const r=p.getBoundingClientRect();scrollTo({top:scrollY+r.top+r.height/2-innerHeight/2,behavior:rm?'auto':'smooth'})}
+rail.addEventListener('click',e=>{const d=e.target.closest('[data-oc]');if(d){const i=+d.closest('li').dataset.i;openOrder(i,+d.dataset.oc);return}
+ const t=e.target.closest('[data-try]');if(t){const f=FR[+t.dataset.try];tryOn(f.s,f.d0);$('tryon').scrollIntoView({behavior:rm?'auto':'smooth'})}});
+vstrip.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goFrame(+b.dataset.go)});
+function viewerFrame(t){if(!vw.panels.length)return;const y=scrollY;if(y===vw.last)return;vw.last=y;const H=innerHeight,mid=H/2;let best=0,bd=1e9;
+ vw.panels.forEach((p,i)=>{const r=p.getBoundingClientRect(),c=r.top+r.height/2,dd=Math.abs(c-mid);if(dd<bd){bd=dd;best=i}const o=rm?1:Math.max(.35,1-dd/H*1.1);if(Math.abs((vw.op[i]||0)-o)>.02){vw.op[i]=o;const s=o.toFixed(2);p.firstChild.style.opacity=s;p.lastChild.style.opacity=s}});
+ if(best!==vw.cur){vw.cur=best;vstrip.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===best)))}
+ const r0=rail.getBoundingClientRect();vstrip.classList.toggle('off',r0.top>H*.45||r0.bottom<H*.55);
+ vstrip.classList.remove('idle');clearTimeout(vw.idleT);vw.idleT=setTimeout(()=>vstrip.classList.add('idle'),1400)}
 
 /* try-on */
 const ts=$('tstage'),tph=$('tphoto'),tfa=$('tface'),tsz=$('tsize'),ttl=$('ttilt'),tlA=$('tlA'),tlB=$('tlB'),tdv=$('tdiv'),ttA=$('ttA'),ttB=$('ttB'),tslot=$('tslot');
 const FRM=[$('tframe'),$('tframe2')];io.observe(ts);
-const T0={x:50,y:45};const to={s:'square',c:0,x:50,y:45};const toB={s:'round',c:3};let cmp=false,cx2=50,slot=0;
+const T0={x:50,y:38};const to={s:'square',c:0,x:50,y:38};const toB={s:'round',c:3};let cmp=false,cx2=50,slot=0;
 const SN={round:'Round',square:'Square',cat:'Cat-eye',aviator:'Aviator',browline:'Browline',hex:'Hexagon'};
 $('tshape').innerHTML=Object.keys(SN).map(k=>`<button type="button" role="radio" data-s="${k}" aria-checked="${k===to.s}">${SN[k]}</button>`).join('');
 $('tcol').innerHTML=FC.map((c,j)=>`<button type="button" role="radio" aria-label="${c.n}" title="${c.n}" aria-checked="${j===to.c}" data-j="${j}" style="background:${c.css||c.v}"></button>`).join('');
@@ -1427,8 +1373,8 @@ function drawTry(){
  ttA.textContent=`${SN[to.s]}, ${FC[to.c].n}`;ttB.textContent=`${SN[toB.s]}, ${FC[toB.c].n}`;
 }
 function tryOn(s,c){const o=cur2();o.s=s;o.c=c;drawTry()}
-const setSun=v=>{sunOn=v;$('optB').setAttribute('aria-pressed',String(!v));$('sunB').setAttribute('aria-pressed',String(v));drawRail();fillRenders();drawTry()};
-$('optB').addEventListener('click',()=>setSun(false));$('sunB').addEventListener('click',()=>setSun(true));
+const setSun=v=>{sunOn=v;if($('optB')){$('optB').setAttribute('aria-pressed',String(!v));$('sunB').setAttribute('aria-pressed',String(v))}drawRail();fillRenders();drawTry()};
+if($('optB')){$('optB').addEventListener('click',()=>setSun(false));$('sunB').addEventListener('click',()=>setSun(true))}
 $('tshape').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur2().s=b.dataset.s;drawTry()}});
 $('tcol').addEventListener('click',e=>{const b=e.target.closest('button');if(b){cur2().c=+b.dataset.j;drawTry()}});
 $('tface2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const f=FACE[b.dataset.f];
@@ -1509,7 +1455,7 @@ if(fine){document.querySelectorAll('.btn').forEach(b=>{b.addEventListener('point
 /* how it's made */
 const makeSec=$('made'),mtrack=$('mtrack'),mdots=[...$('mdots').children],mcut=$('mcut'),mbit=$('mbit'),mwheel=$('mwheel'),mshine=$('mshine'),mwaste=$('mwaste'),mtip=$('mtip'),m0=$('m0'),msp=$('msp');
 io.observe(makeSec);
-let cutLen=0;try{cutLen=mcut.getTotalLength()}catch(e){cutLen=1400}
+let cutLen=0;try{cutLen=mcut.getTotalLength()}catch(e){cutLen=1400}if(mcut)
 mcut.style.strokeDasharray=cutLen+' '+cutLen;
 const mk={sp:0,last:-1};
 function makeFrame(pm){
@@ -1518,6 +1464,7 @@ function makeFrame(pm){
  if(!rm&&!LITE){if(mk.span==null)mk.span=Math.max(0,mtrack.scrollWidth-mtrack.parentNode.clientWidth);const span=mk.span;mtrack.style.transform=`translate3d(${(-q*span).toFixed(1)}px,0,0)`}
  const N=5,lp=i=>clamp(q*(N-1)-i+.6);
  mdots.forEach((d,i)=>d.classList.toggle('on',Math.round(q*(N-1))===i));
+ if(!m0)return;
  m0.setAttribute('transform',`translate(0 ${(-14*eout(lp(0))).toFixed(1)})`);
  const c=lp(1);mcut.style.strokeDashoffset=((1-c)*cutLen).toFixed(1);
  try{const pt=mcut.getPointAtLength(c*cutLen);mbit.setAttribute('transform',`translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`)}catch(e){}
@@ -1566,6 +1513,7 @@ function frameAll(t){
  if(vis.get(mqSec)&&!rm){mqx+=(.6+Math.abs(vel)*.5)*dt/16;const sk=clamp(vel*-.25,-10,10);if(!mqW[0])mqW=[mq1.scrollWidth/4||1,mq2.scrollWidth/4||1];const w1=mqW[0],w2=mqW[1];mq1.style.transform=`translate3d(${(-(mqx%w1)).toFixed(1)}px,0,0) skewX(${sk.toFixed(2)}deg)`;mq2.style.transform=`translate3d(${((mqx%w2)-w2).toFixed(1)}px,0,0) skewX(${sk.toFixed(2)}deg)`}
  if(studio.queue.length)pumpStudio();
  if(vis.get(makeSec))makeFrame(pM);
+ if(vis.get(collSec))viewerFrame(t);
  if(vis.get(labSec)&&!labTouched&&!rm)moveLens(420+Math.sin(t*.00045)*230,250+Math.sin(t*.0009)*90);
  if(!rm)irisK.forEach(([el,k])=>{const v=(.9+.1*eout(k)).toFixed(4);if(el._ir!==v){el._ir=v;el.style.setProperty('--is',v)}});
  if(y!==lastY){lastY=y;const P=clamp(y/Math.max(1,endY>0?endY-64:document.documentElement.scrollHeight-innerHeight));const v=-Math.round(2.75*(1-P)*4)/4;const s=fmt(v);
@@ -1600,8 +1548,8 @@ function frameAll(t){
 
 /* shape filter */
 const cfil=$('cfil');const CF=[['all','All'],...[...new Set(FR.map(f=>f.s))].map(k=>[k,FR.find(f=>f.s===k).m.split(',')[0]])];
-cfil.innerHTML=CF.map((c,i)=>`<button type="button" data-f="${c[0]}" aria-pressed="${i===0}">${c[1]}</button>`).join('');
-cfil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cfil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));const k=b.dataset.f;curF=k;rail.querySelectorAll('li').forEach(li=>{li.hidden=k!=='all'&&FR[+li.dataset.i].s!==k});rail.scrollLeft=0;rail.dispatchEvent(new Event('scroll'))});
+cfil.innerHTML=CF.slice(1).map(c=>`<button type="button" data-f="${c[0]}">${c[1]}</button>`).join('');
+cfil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=FR.findIndex(f=>f.s===b.dataset.f);if(i>=0)goFrame(i)});
 /* ordering */
 const ord=$('ord'),of=$('oform'),ofr=$('ofr'),ocol=$('ocol'),olen=$('olen'),orx=$('orx'),odel=$('odel'),osum=$('osum'),oerr=$('oerr'),obar=$('obar');
 const OL=[['Single vision','For distance or reading'],['Progressive','Near and far in one lens'],['Blue filter','For long screen days'],['Photochromic','Darkens in sunlight'],['Sun lenses','Tinted, with or without a prescription'],['Frame only','I will add lenses later']].map(o=>[o[0],o[1]+(LPRICE[o[0]]?' \u00b7 +'+inr(LPRICE[o[0]]):'')]);
