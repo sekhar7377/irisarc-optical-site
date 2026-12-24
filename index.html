@@ -411,7 +411,7 @@ html.lite .mdots{display:none}
 @media(min-width:821px){#ord{margin:auto;border-radius:28px;max-height:90vh}}
 #ord::backdrop{background:rgba(12,14,43,.6)}
 #oform,.odone{padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:20px}
-.ohd{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:-22px;background:var(--bg);padding:8px 0;z-index:1}
+.ohd{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:var(--bg);margin:-22px -20px 0;padding:16px 20px 12px;z-index:2;border-bottom:1px solid var(--line)}
 .ohd h2{font-size:24px}
 .ox{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
 #oform fieldset{border:0;padding:0;margin:0;display:grid;gap:10px;min-width:0}
@@ -433,7 +433,7 @@ html.lite .mdots{display:none}
 .oerr{color:var(--cor);font-weight:700;min-height:0}.oerr:empty{display:none}
 .owa{width:100%;min-height:54px;font-size:17px}
 .odone h2{font-size:26px}.odone p{color:var(--mute)}
-.obar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 97%,transparent);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--ez)}
+.obar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(12,14,43,.12);transform:translateY(110%);transition:transform .35s var(--ez)}
 .obar .btn{flex:1}
 .obar.on{transform:none}
 html.lite .obar{display:flex}
@@ -858,7 +858,7 @@ html.lite .foot2{padding-bottom:96px}
 <footer class="foot2">
  <div class="wrap fcols">
   <div><a class="brand" href="#top" aria-label="Irisarc, back to top"><svg viewBox="0 0 64 28" aria-hidden="true"><circle cx="14" cy="14" r="11" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="50" cy="14" r="11" fill="none" stroke="#ff5a36" stroke-width="4"/><path d="M25 12q7-6 14 0" fill="none" stroke="currentColor" stroke-width="4"/></svg>Irisarc</a><p>Frames, sunglasses, lenses and eye tests on Sample Street.</p></div>
-  <div><h3>Explore</h3><ul><li><a href="#frame">Frames</a></li><li><a href="#lenses">Lenses</a></li><li><a href="#frames">Collection</a></li><li><a href="#tryon">Try on</a></li><li><a href="#services">Services</a></li><li><a href="#faq">Questions</a></li></ul></div>
+  <div><h3>Explore</h3><ul><li><a href="#frames">Shop frames</a></li><li><a href="#tryon">Try on</a></li><li><a href="#lenses">Lenses</a></li><li><a href="#how">How to order</a></li><li><a href="#eyetest">Eye test</a></li><li><a href="#faq">Questions</a></li></ul></div>
   <div><h3>Visit</h3><ul><li>Shop 4, Sample Street, Your City</li><li>Mon to Sat, 10 am to 8 pm</li><li>Sun, 11 am to 6 pm</li><li><a href="#eyetest">Book an eye test</a></li></ul></div>
   <div><h3>Contact</h3><ul><li>+91 555 010 2030</li><li>hello@example.com</li><li>Instagram: @your-handle</li><li><a href="#" data-wa>Order on WhatsApp</a></li></ul></div>
  </div>
@@ -1414,7 +1414,7 @@ word.addEventListener('pointerleave',()=>{zoom.style.clipPath='circle(0px at 50%
 const GLY='EFPTOZLDC';
 const scr=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;scr.unobserve(e.target);if(rm)return;const el=e.target,txt=el.textContent,t0=performance.now(),D=750;el.setAttribute('aria-label',txt);
  const run=()=>{const k=clamp((performance.now()-t0)/D);const n=Math.floor(k*txt.length);let s=txt.slice(0,n);for(let i=n;i<txt.length;i++)s+=txt[i]===' '?' ':GLY[(Math.random()*GLY.length)|0];el.textContent=s;if(k<1)requestAnimationFrame(run);else el.textContent=txt};run()}),{rootMargin:'0px 0px -15% 0px'});
-document.querySelectorAll('[data-scr]').forEach(el=>scr.observe(el));
+if(!LITE)document.querySelectorAll('[data-scr]').forEach(el=>scr.observe(el));
 
 /* nav current */
 const navA=[...document.querySelectorAll('.links a')];
@@ -1541,7 +1541,8 @@ ofr.addEventListener('change',()=>{oc.i=+ofr.value;oc.c=FR[oc.i].c;drawOcol();os
 ocol.addEventListener('click',e=>{const b=e.target.closest('button');if(b){oc.c=+b.dataset.j;drawOcol();osumUpdate()}});
 of.addEventListener('change',e=>{if(e.target.name==='odel')$('oaddrw').hidden=oval('odel')!=='Deliver to me';osumUpdate()});
 document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('[data-order]');if(o){e.preventDefault();const v=o.dataset.order;if(v!==''&&v!=null){const f=FR[+v];openOrder(+v,f.c)}else openOrder(null,null)}
- const w=e.target.closest&&e.target.closest('[data-wa]');if(w){e.preventDefault();window.open(waURL(`Hello ${SHOP.name}, I have a question about glasses.`),'_blank','noopener')}});
+});
+document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waURL(`Hello ${SHOP.name}, I have a question about glasses.`);a.target='_blank';a.rel='noopener'});
 $('torder').addEventListener('click',()=>{let i=FR.findIndex(f=>f.s===to.s);if(i<0)i=0;openOrder(i,to.c)});
 function orderText(){const f=FR[oc.i],n=$('oname').value.trim(),ph=$('ophone').value.trim(),dl=oval('odel');
  const L=[`Hello ${SHOP.name}, I'd like to order glasses.`,'',`Frame: ${f.n} (${f.m})`,`Colour: ${FC[oc.c].n}`,`Lenses: ${oval('olens')}`,`Prescription: ${oval('orx')}`,`Price shown: ${priceTxt(f)}`,'',`Name: ${n}`,`Phone: ${ph}`,`Delivery: ${dl}`];
@@ -1552,7 +1553,7 @@ of.addEventListener('submit',e=>{e.preventDefault();oerr.textContent='';
  if(!nm.value.trim()){bad.push('your name');nm.setAttribute('aria-invalid','true')}
  if(dig.length<10||dig.length>13){bad.push('a phone number with 10 digits');ph.setAttribute('aria-invalid','true')}
  if(del&&ad.value.trim().length<6){bad.push('your delivery address');ad.setAttribute('aria-invalid','true')}
- if(bad.length){oerr.textContent='Please add '+bad.join(', ')+'.';const first=of.querySelector('[aria-invalid=true]');if(first)first.focus();return}
+ if(bad.length){oerr.textContent='Please add '+(bad.length>1?bad.slice(0,-1).join(', ')+' and '+bad[bad.length-1]:bad[0])+'.';const first=of.querySelector('[aria-invalid=true]');if(first)first.focus();return}
  const u=waURL(orderText());$('oagain').href=u;const w=window.open(u,'_blank','noopener');if(!w)location.href=u;
  of.hidden=true;$('odone').hidden=false;ord.scrollTop=0});
 let obarOn=false;
