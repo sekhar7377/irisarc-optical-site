@@ -29,7 +29,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{scroll-padding-top:72px;scroll-behavior:smooth}
+html{scroll-padding-top:72px;scroll-behavior:smooth;overscroll-behavior-y:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-stretch:120%;font-weight:800;line-height:1.05;margin:0;letter-spacing:-.012em}
@@ -261,6 +261,9 @@ html.mo .mdots{display:flex;gap:10px;justify-content:center;padding-bottom:28px}
 .sliders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
 .sliders label{display:grid;gap:4px;font-weight:600;font-size:15px}
 .sliders input{accent-color:var(--cor);height:44px;width:100%}
+.tmove{display:flex;align-items:center;gap:8px;margin-top:14px}.tmove span{font-weight:600;font-size:15px;margin-right:4px}
+.tmove button{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--bg2);color:var(--ink);font:700 18px/1 Archivo,sans-serif;cursor:pointer;touch-action:manipulation}
+.tmove button:active{background:var(--cor);color:#fff;border-color:var(--cor)}
 #tadv{min-height:1.6em;margin-top:10px;font-size:15px}
 @media(max-width:860px){.tgrid{grid-template-columns:minmax(0,1fr)}.tstage{max-width:520px;width:100%;margin-inline:auto}}
 
@@ -439,6 +442,10 @@ html.lite .mdots{display:none}
 .oerr{color:var(--cor);font-weight:700;min-height:0}.oerr:empty{display:none}
 .owa{width:100%;min-height:54px;font-size:17px}
 .odone h2{font-size:26px}.odone p{color:var(--mute)}
+.ofall{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line)}.ofall p{font-size:14px}.ofall a{color:var(--ink);font-weight:700}
+.ofall textarea{width:100%;font:14px/1.45 Archivo,sans-serif;padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);resize:none}
+.ofall .btn{justify-self:start}
+.bfall{grid-column:2}.bfall a,.lnk{color:var(--ink);font:inherit;font-weight:700;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
 .obar{position:fixed;left:0;right:0;bottom:0;z-index:45;display:none;gap:10px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -10px 30px rgba(12,14,43,.12);transform:translateY(110%);transition:transform .35s var(--ez)}
 .obar .btn{flex:1}
 .obar.on{transform:none}
@@ -497,7 +504,7 @@ html.lite .foot2{padding-bottom:96px}
  <div class="pin" id="hpin">
   <canvas id="chart" aria-hidden="true"></canvas>
   <canvas id="chart2" aria-hidden="true" hidden></canvas>
-  <p class="thint" aria-hidden="true"><i></i>Slide your finger over the letters</p>
+  <p class="thint" aria-hidden="true"><i></i>Scroll, or tap a line to bring it into focus</p>
   <div class="ruler" id="ruler" aria-hidden="true"></div>
   <div class="hcopy"><div>
    <p class="eyebrow">Opticians on Sample Street</p>
@@ -585,7 +592,7 @@ html.lite .foot2{padding-bottom:96px}
    <div class="tlay" id="tlB" hidden><div class="tframe" id="tframe2" data-cursor="Move" aria-hidden="true"></div></div>
    <div id="tdiv" hidden tabindex="0" role="slider" aria-label="Compare divider" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50"><b aria-hidden="true">‹›</b></div>
    <span class="ttag" id="ttA" hidden></span><span class="ttag" id="ttB" hidden></span>
-   <p class="tstag">Drag to move, pinch to resize</p>
+   <p class="tstag">Drag to move, or use the arrows below</p>
   </div>
   <div class="tctl">
    <h2 id="th" data-scr>Try a shape on your own face.</h2>
@@ -595,6 +602,7 @@ html.lite .foot2{padding-bottom:96px}
    <h3 class="tlab">Shape</h3><div class="chips" id="tshape" role="radiogroup" aria-label="Frame shape"></div>
    <h3 class="tlab">Colour</h3><div class="dots" id="tcol" role="radiogroup" aria-label="Frame colour"></div>
    <div class="sliders"><label>Size <input type="range" id="tsize" min="30" max="95" value="58"></label><label>Tilt <input type="range" id="ttilt" min="-15" max="15" value="0"></label></div>
+   <div class="tmove" id="tmove" role="group" aria-label="Move the frame"><span>Move</span><button type="button" data-m="0,-1" aria-label="Move up">↑</button><button type="button" data-m="0,1" aria-label="Move down">↓</button><button type="button" data-m="-1,0" aria-label="Move left">←</button><button type="button" data-m="1,0" aria-label="Move right">→</button></div>
    <div class="trow"><button type="button" class="btn" id="torder">Order this frame</button></div>
    <h3 class="tlab">Not sure? Start from your face shape</h3><div class="chips" id="tface2" role="radiogroup" aria-label="Face shape"></div><p id="tadv" class="note"></p>
   </div>
@@ -605,7 +613,7 @@ html.lite .foot2{padding-bottom:96px}
  <div class="wrap lgrid">
   <div class="lcopy" data-rise>
    <h2 id="lh" data-scr>A lens does more than sharpen.</h2>
-   <p class="lede">Pick a lens, then drag the circle across the view to see what it changes.</p>
+   <p class="lede">Pick a lens, then tap or slide across the view to move the circle and see what it changes.</p>
    <div class="tabs" role="tablist" id="ltabs" aria-label="Lens types"></div>
    <div class="ldesc" aria-live="polite" role="tabpanel" id="lpanel" aria-labelledby="lt-single"><h3 id="ldt"></h3><p id="ldp"></p></div>
    <label class="sun" id="sunw" hidden><span>Sunlight</span><input type="range" id="sun" min="0" max="100" value="75"></label>
@@ -874,7 +882,8 @@ html.lite .foot2{padding-bottom:96px}
  <div class="odone" id="odone" hidden>
   <h2>Your order is ready in WhatsApp.</h2>
   <p>Press send in WhatsApp to place it. We'll reply to confirm the price and when your glasses are ready.</p>
-  <div class="cta"><a class="btn" id="oagain" target="_blank" rel="noopener">Open WhatsApp again</a><button type="button" class="btn ghost" id="oclose">Done</button></div>
+  <div class="cta"><a class="btn" id="oagain" target="_blank" rel="noopener">Open WhatsApp</a><button type="button" class="btn ghost" id="oclose">Done</button></div>
+  <div class="ofall"><p>WhatsApp didn't open? Copy your order and send it to <a data-wa class="wnum"></a> on WhatsApp.</p><textarea id="otext" readonly rows="7" aria-label="Your order text"></textarea><button type="button" class="btn ghost" id="ocopy">Copy order text</button></div>
  </div>
 </dialog>
 <div class="obar" id="obar"><button type="button" class="btn" data-order>Order glasses</button><a class="btn ghost" href="#eyetest">Eye test</a></div>
@@ -909,6 +918,12 @@ const inr=n=>'\u20b9'+n.toLocaleString('en-IN');
 const priceTxt=f=>PRICE[f.n]?inr(PRICE[f.n]):'Price confirmed on WhatsApp';
 const totalOf=(f,l)=>PRICE[f.n]&&LPRICE[l]!=null?PRICE[f.n]+LPRICE[l]:null;
 const waURL=t=>'https://wa.me/'+SHOP.whatsapp+'?text='+encodeURIComponent(t);
+const waNum='+'+SHOP.whatsapp.slice(0,2)+' '+SHOP.whatsapp.slice(2,7)+' '+SHOP.whatsapp.slice(7);
+/* open WhatsApp; in-app browsers may block this, so every hand-off also shows a link and a copy button */
+function openWA(u){let w=null;try{w=window.open(u,'_blank')}catch(_){}if(w){try{w.opener=null}catch(_){}}else location.href=u}
+function copyText(t,btn,ta){const done=()=>{const o=btn.dataset.l||(btn.dataset.l=btn.textContent);btn.textContent='Copied';setTimeout(()=>btn.textContent=o,2200)};
+ const old=()=>{const x=ta||Object.assign(document.createElement('textarea'),{value:t});if(!ta){x.style.cssText='position:fixed;opacity:0';document.body.append(x)}x.focus();x.select();try{x.setSelectionRange(0,t.length)}catch(_){}let ok=false;try{ok=document.execCommand('copy')}catch(_){}if(!ta)x.remove();if(ok)done();else btn.textContent='Select the text and copy it'};
+ if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(t).then(done,old);else old()}
 
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 const lerp=(a,b,t)=>a+(b-a)*t;
@@ -1062,25 +1077,41 @@ function sizeHero(){
  else{hero.dpr=Math.min(devicePixelRatio||1,LITE?1.5:2);cv.width=Math.round(hero.W*hero.dpr);cv.height=Math.round(hero.H*hero.dpr);cache.width=cv.width;cache.height=cv.height;hero.lb=-1}
  hero.dirty=true;
 }
-/* phones: letters stay softly blurred, a round lens sharpens and enlarges what is under the finger.
-   One gentle sweep when the chart first shows, then it only redraws while a finger moves. */
+/* phones: letters stay softly blurred and a round lens sharpens and enlarges one line.
+   Scrolling moves the lens down the rows (so it works in in-app browsers where a vertical drag
+   moves the page), a tap jumps to a line, a sideways slide moves it along the line. */
 const SOFT=.08;
-function liteRest(){const L=lay();return[L.c,L.top+L.ch*.5]}
+function rowCenters(){const L=lay();let y=L.top;const out=[];ROWS.forEach((r,i)=>{const fs=L.ch*SZ[i];y+=fs*1.12;out.push(y-fs*.36);if(i===5)y+=fs*1.05});return out}
 function liteHero(t){
  if(hero.blur!==SOFT){hero.blur=SOFT;hero.lb=-1;hero.dirty=true}
  if(!hero.W||!root.classList.contains('ready'))return;
- if(!hero.t0){hero.t0=t;hero.on=true;const[a,b]=liteRest();if(rm){hero.x=hero.tx=a;hero.y=hero.ty=b;hero.lv=1;hero.dirty=true;return}const L=lay();hero.x=hero.tx=L.c-L.cw*.45;hero.y=hero.ty=L.top+L.ch*.2}
- const L=lay(),e=t-hero.t0,D=2600;
- if(!hero.touch&&!rm&&e<D+200){const p=Math.min(1,e/D),q=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;const[a,b]=liteRest();
-  hero.tx=L.c+Math.sin(q*Math.PI*1.5)*L.cw*.42*(1-q)+(a-L.c)*q;hero.ty=L.top+L.ch*(.2+.3*q);hero.x=hero.tx;hero.y=hero.ty;hero.lv=Math.min(1,e/350);hero.dirty=true;return}
- if(hero.lv<1){hero.lv=1;hero.dirty=true}
- const nx=hero.x+(hero.tx-hero.x)*.4,ny=hero.y+(hero.ty-hero.y)*.4;if(Math.abs(nx-hero.x)+Math.abs(ny-hero.y)>.15){hero.x=nx;hero.y=ny;hero.dirty=true}
+ const L=lay(),rc=rowCenters();
+ if(!hero.t0){hero.t0=t;hero.on=true;hero.x=hero.tx=L.c;hero.y=hero.ty=rc[0];hero.tapAt=null}
+ const e=t-hero.t0;
+ if(hero.lv<1){hero.lv=rm?1:Math.min(1,e/400);hero.dirty=true}
+ if(hero.tapAt!=null&&Math.abs(scrollY-hero.tapAt)>70)hero.tapAt=null;
+ if(hero.tapAt==null){const r=cv.getBoundingClientRect(),p=clamp((innerHeight*.55-r.top)/Math.max(1,r.height*.85));hero.ty=rc[0]+(rc[7]-rc[0])*p}
+ if(!hero.touch&&!rm&&e<2600){const q=e/2600;hero.tx=L.c+Math.sin(q*Math.PI*2)*L.cw*.3*(1-q)}else if(!hero.touch)hero.tx=L.c;
+ const k=rm?1:.3,nx=hero.x+(hero.tx-hero.x)*k,ny=hero.y+(hero.ty-hero.y)*k;
+ if(Math.abs(nx-hero.x)+Math.abs(ny-hero.y)>.15){hero.x=nx;hero.y=ny;hero.dirty=true}
 }
+const liteP={id:null,x:0,y:0,moved:false};
+function litePt(e){const r=cv.getBoundingClientRect();return{px:e.clientX-r.left,py:e.clientY-r.top,in:e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom}}
+function liteDown(e){const q=litePt(e);if(!q.in)return;liteP.id=e.pointerId;liteP.x=e.clientX;liteP.y=e.clientY;liteP.moved=false}
+function liteMove(e){const q=litePt(e),L=lay();
+ if(e.pointerType==='mouse'){if(!q.in)return;hero.touch=true;hero.tx=clamp(q.px,L.c-L.cw*.6,L.c+L.cw*.6);const rc=rowCenters();hero.ty=clamp(q.py,rc[0],rc[7]);hero.tapAt=scrollY;return}
+ if(e.pointerId!==liteP.id)return;const dx=e.clientX-liteP.x,dy=e.clientY-liteP.y;
+ if(Math.abs(dx)+Math.abs(dy)>8)liteP.moved=true;
+ if(Math.abs(dx)>Math.abs(dy)*1.2&&Math.abs(dx)>6){hero.touch=true;hero.tx=clamp(q.px,L.c-L.cw*.6,L.c+L.cw*.6)}}
+function liteUp(e){if(e.pointerType==='mouse'||e.pointerId!==liteP.id)return;liteP.id=null;if(liteP.moved)return;const q=litePt(e);if(!q.in)return;
+ const L=lay(),rc=rowCenters();let best=0;rc.forEach((y,i)=>{if(Math.abs(y-q.py)<Math.abs(rc[best]-q.py))best=i});
+ hero.touch=true;hero.tx=clamp(q.px,L.c-L.cw*.6,L.c+L.cw*.6);hero.ty=rc[best];hero.tapAt=scrollY;hero.dirty=true}
 const ruler=$('ruler');ruler.innerHTML=Array.from({length:13},(_,i)=>`<i style="top:${(i/12*100).toFixed(2)}%"></i>`).join('')+'<s id="rs"></s><b id="rb"></b>';
 const rs=$('rs'),rb=$('rb');
-const pointHero=(e,o)=>{if(LITE){const r=cv.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;if(px<0||py<0||px>r.width||py>r.height)return false;const L=lay();hero.tx=clamp(px,L.c-L.cw*.6,L.c+L.cw*.6);hero.ty=clamp(py-(e.pointerType==='mouse'?0:44),L.top+8,L.top+L.ch*.86);hero.touch=true;hero.dirty=true;return true}const r=(LITE?cv:hpin).getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top-o,L=lay();hero.over=Math.abs(px-L.c)<L.cw*.62&&py>L.top-30&&py<L.top+L.ch+30;if(hero.over){hero.tx=px;hero.ty=py}return hero.over};
-hpin.addEventListener('pointermove',e=>{if(LITE){if(pointHero(e))hero.last=performance.now();return}const was=performance.now()-hero.last>2600;if(pointHero(e,e.pointerType==='touch'?90:0)&&was&&hero.lv<.05){hero.x=hero.tx;hero.y=hero.ty}hero.last=performance.now();hero.on=true;hero.dirty=true});
-hpin.addEventListener('pointerdown',e=>{if(LITE){if(pointHero(e)){hero.last=performance.now();hero.x=hero.tx;hero.y=hero.ty}return}if(e.pointerType!=='mouse'&&pointHero(e,90)){hero.x=hero.tx;hero.y=hero.ty;hero.last=performance.now();hero.on=true;hero.dirty=true}});
+const pointHero=(e,o)=>{const r=(LITE?cv:hpin).getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top-o,L=lay();hero.over=Math.abs(px-L.c)<L.cw*.62&&py>L.top-30&&py<L.top+L.ch+30;if(hero.over){hero.tx=px;hero.ty=py}return hero.over};
+hpin.addEventListener('pointermove',e=>{if(LITE){liteMove(e);return}const was=performance.now()-hero.last>2600;if(pointHero(e,e.pointerType==='touch'?90:0)&&was&&hero.lv<.05){hero.x=hero.tx;hero.y=hero.ty}hero.last=performance.now();hero.on=true;hero.dirty=true});
+hpin.addEventListener('pointerdown',e=>{if(LITE){liteDown(e);return}if(e.pointerType!=='mouse'&&pointHero(e,90)){hero.x=hero.tx;hero.y=hero.ty;hero.last=performance.now();hero.on=true;hero.dirty=true}});
+hpin.addEventListener('pointerup',e=>{if(LITE)liteUp(e)});hpin.addEventListener('pointercancel',()=>{liteP.id=null});
 hpin.addEventListener('pointerleave',e=>{hero.over=false;if(e.pointerType==='mouse')hero.last=performance.now()-2000});
 io.observe(heroSec);
 
@@ -1419,6 +1450,7 @@ FRM.forEach(tf=>{
  const tend=e=>{tp.delete(e.pointerId);if(tp.size<2)pinch=null;if(!tp.size)tdrag=null;FRM[0].setAttribute('aria-valuetext',`${Math.round(to.x)}% across, ${Math.round(to.y)}% down`)};
  tf.addEventListener('pointerup',tend);tf.addEventListener('pointercancel',tend);
 });
+$('tmove').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const [dx,dy]=b.dataset.m.split(',').map(Number);const o=cur2();o.x=clamp(o.x+dx*2,5,95);o.y=clamp(o.y+dy*2,5,95);placeTry()});
 FRM[0].addEventListener('keydown',e=>{const k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(k){e.preventDefault();to.x=clamp(to.x+k[0],5,95);to.y=clamp(to.y+k[1],5,95);placeTry()}});
 let dvd=false;
 tdv.addEventListener('pointerdown',e=>{dvd=true;try{tdv.setPointerCapture(e.pointerId)}catch(_){}});
@@ -1447,8 +1479,9 @@ bk.addEventListener('submit',e=>{e.preventDefault();const err=$('berr'),ok=$('bo
  const dt=DL[+dy.id.slice(1)],nice=dt.toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'});
  ok.innerHTML='<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="#ff5a36"/><path d="M13 23l6 6 12-13" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const b=document.createElement('b');b.textContent=`${n}, ${$('bwhy').value.toLowerCase()} on ${nice} at ${sl.value}.`;
- const p=document.createElement('p');p.className='note';p.textContent='Your request is ready in WhatsApp. Press send there and we will reply to confirm the time.';const bu=waURL([`Hello ${SHOP.name}, I'd like to book an eye test.`,'',`For: ${$('bwhy').value}`,`Day: ${nice}`,`Time: ${sl.value}`,'',`Name: ${n}`,`Phone: ${ph}`].join('\n'));const wb=window.open(bu,'_blank','noopener');if(!wb)location.href=bu;
- ok.append(b,p);ok.classList.remove('in');ok.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ok.classList.add('in')));chime();bk.reset();drawSlots(false)});
+ const p=document.createElement('p');p.className='note';p.textContent='Your request is ready in WhatsApp. Press send there and we will reply to confirm the time.';const bt=[`Hello ${SHOP.name}, I'd like to book an eye test.`,'',`For: ${$('bwhy').value}`,`Day: ${nice}`,`Time: ${sl.value}`,'',`Name: ${n}`,`Phone: ${ph}`].join('\n'),bu=waURL(bt);openWA(bu);
+ const fb=document.createElement('p');fb.className='note bfall';fb.append("WhatsApp didn't open? ");const la=Object.assign(document.createElement('a'),{href:bu,target:'_blank',rel:'noopener',textContent:'Open it here'});const cb=Object.assign(document.createElement('button'),{type:'button',className:'lnk',textContent:'copy the request'});cb.addEventListener('click',()=>copyText(bt,cb));fb.append(la,', or ',cb,` and send it to ${waNum}.`);
+ ok.append(b,p,fb);ok.classList.remove('in');ok.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>ok.classList.add('in')));chime();bk.reset();drawSlots(false)});
 
 /* visit word lens */
 const word=$('word'),zoom=$('zoom');
@@ -1594,6 +1627,8 @@ of.addEventListener('change',e=>{if(e.target.name==='odel')$('oaddrw').hidden=ov
 document.addEventListener('click',e=>{const o=e.target.closest&&e.target.closest('[data-order]');if(o){e.preventDefault();const v=o.dataset.order;if(v!==''&&v!=null){const f=FR[+v];openOrder(+v,f.c)}else openOrder(null,null)}
 });
 document.querySelectorAll('[data-wa]').forEach(a=>{a.href=waURL(`Hello ${SHOP.name}, I have a question about glasses.`);a.target='_blank';a.rel='noopener'});
+document.querySelectorAll('.wnum').forEach(a=>a.textContent=waNum);
+$('ocopy').addEventListener('click',()=>copyText($('otext').value,$('ocopy'),$('otext')));
 $('torder').addEventListener('click',()=>{let i=FR.findIndex(f=>f.s===to.s);if(i<0)i=0;openOrder(i,to.c)});
 function orderText(){const f=FR[oc.i],n=$('oname').value.trim(),ph=$('ophone').value.trim(),dl=oval('odel');
  const L=[`Hello ${SHOP.name}, I'd like to order glasses.`,'',`Frame: ${f.n} (${f.m})`,`Colour: ${FC[oc.c].n}`,`Lenses: ${oval('olens')}`,`Prescription: ${oval('orx')}`,`Frame price: ${priceTxt(f)}`,`Lens price: ${LPRICE[oval('olens')]?inr(LPRICE[oval('olens')]):'none'}`,`Estimated total: ${totalOf(f,oval('olens'))?inr(totalOf(f,oval('olens'))):'to be confirmed'}`,'',`Name: ${n}`,`Phone: ${ph}`,`Delivery: ${dl}`];
@@ -1605,7 +1640,7 @@ of.addEventListener('submit',e=>{e.preventDefault();oerr.textContent='';
  if(dig.length<10||dig.length>13){bad.push('a phone number with 10 digits');ph.setAttribute('aria-invalid','true')}
  if(del&&ad.value.trim().length<6){bad.push('your delivery address');ad.setAttribute('aria-invalid','true')}
  if(bad.length){oerr.textContent='Please add '+(bad.length>1?bad.slice(0,-1).join(', ')+' and '+bad[bad.length-1]:bad[0])+'.';const first=of.querySelector('[aria-invalid=true]');if(first)first.focus();return}
- const u=waURL(orderText());$('oagain').href=u;const w=window.open(u,'_blank','noopener');if(!w)location.href=u;
+ const t=orderText(),u=waURL(t);$('oagain').href=u;$('otext').value=t;openWA(u);
  of.hidden=true;$('odone').hidden=false;ord.scrollTop=0});
 let obarOn=false;
 readCols();
