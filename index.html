@@ -244,7 +244,8 @@ html.mo .mdots{display:flex;gap:10px;justify-content:center;padding-bottom:28px}
 .tlay{position:absolute;inset:0;pointer-events:none}
 .tframe{touch-action:none;position:absolute;left:50%;top:45%;width:58%;transform:translate(-50%,-50%);cursor:grab;display:grid;pointer-events:auto}
 .tframe>svg,.tframe>img{grid-area:1/1;width:100%;height:auto;display:block;transition:opacity .4s}
-.tframe>img{opacity:0}.tframe>img.on{opacity:1}.tframe.has>svg{opacity:0}
+.tframe>img{opacity:0}.tframe>img.on,.tframe>img.onp{opacity:1}
+.tlay.mul{mix-blend-mode:multiply}.tframe.has>svg{opacity:0}
 #tdiv{position:absolute;top:0;bottom:0;left:50%;width:44px;margin-left:-22px;cursor:ew-resize;touch-action:none;display:grid;place-items:center;z-index:3}
 #tdiv::before{content:"";position:absolute;top:0;bottom:0;left:21px;width:2px;background:#fff}
 #tdiv b{position:relative;width:44px;height:44px;border-radius:50%;background:#fff;color:#0c0e2b;display:grid;place-items:center;font-size:15px;box-shadow:0 6px 18px #0004}
@@ -473,7 +474,7 @@ html{scroll-snap-type:y proximity}
 .vstrip.idle button img{opacity:0}
 .vstrip.off{opacity:0;pointer-events:none}
 .vw{list-style:none;margin:0;padding:0}
-.vp{min-height:76svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:center;padding:4svh 0}
+.vp{min-height:64svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:center;padding:4svh 0}
 .vp[hidden]{display:none}
 .vph{margin:0;background:#f1ede6;aspect-ratio:2/1;overflow:hidden;will-change:opacity}
 .vph img{width:100%;height:100%;object-fit:cover;display:block}
@@ -593,7 +594,7 @@ html.lite .foot2{padding-bottom:96px}
    <div class="seg" id="tslot" role="group" aria-label="Frame to change" hidden style="margin-top:14px;width:max-content"><button type="button" data-v="0" aria-pressed="false">Left frame</button><button type="button" data-v="1" aria-pressed="true">Right frame</button></div>
    <h3 class="tlab">Shape</h3><div class="chips" id="tshape" role="radiogroup" aria-label="Frame shape"></div>
    <h3 class="tlab">Colour</h3><div class="dots" id="tcol" role="radiogroup" aria-label="Frame colour"></div>
-   <div class="sliders"><label>Size <input type="range" id="tsize" min="30" max="95" value="54"></label><label>Tilt <input type="range" id="ttilt" min="-15" max="15" value="0"></label></div>
+   <div class="sliders"><label>Size <input type="range" id="tsize" min="30" max="95" value="62"></label><label>Tilt <input type="range" id="ttilt" min="-15" max="15" value="0"></label></div>
    <div class="tmove" id="tmove" role="group" aria-label="Move the frame"><span>Move</span><button type="button" data-m="0,-1" aria-label="Move up">↑</button><button type="button" data-m="0,1" aria-label="Move down">↓</button><button type="button" data-m="-1,0" aria-label="Move left">←</button><button type="button" data-m="1,0" aria-label="Move right">→</button></div>
    <div class="trow"><button type="button" class="btn" id="torder">Order this frame</button></div>
    <h3 class="tlab">Not sure? Start from your face shape</h3><div class="chips" id="tface2" role="radiogroup" aria-label="Face shape"></div><p id="tadv" class="note"></p>
@@ -1345,27 +1346,27 @@ function goFrame(i){const p=vw.panels[i];if(!p)return;const r=p.getBoundingClien
 rail.addEventListener('click',e=>{const d=e.target.closest('[data-oc]');if(d){const i=+d.closest('li').dataset.i;openOrder(i,+d.dataset.oc);return}
  const t=e.target.closest('[data-try]');if(t){const f=FR[+t.dataset.try];tryOn(f.s,f.d0);$('tryon').scrollIntoView({behavior:rm?'auto':'smooth'})}});
 vstrip.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goFrame(+b.dataset.go)});
-function viewerFrame(t){if(!vw.panels.length)return;const y=scrollY;if(y===vw.last)return;vw.last=y;const H=innerHeight,mid=H/2;let best=0,bd=1e9;
+function viewerFrame(t){if(!vw.panels.length)return;const y=scrollY,moved=y!==vw.last;if(!moved&&t-(vw.lt||0)<500)return;vw.last=y;vw.lt=t;const H=innerHeight,mid=H/2;let best=0,bd=1e9;
  vw.panels.forEach((p,i)=>{const r=p.getBoundingClientRect(),c=r.top+r.height/2,dd=Math.abs(c-mid);if(dd<bd){bd=dd;best=i}const o=rm?1:Math.max(.35,1-dd/H*1.1);if(Math.abs((vw.op[i]||0)-o)>.02){vw.op[i]=o;const s=o.toFixed(2);p.firstChild.style.opacity=s;p.lastChild.style.opacity=s}});
  if(best!==vw.cur){vw.cur=best;vstrip.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===best)))}
- const r0=rail.getBoundingClientRect();vstrip.classList.toggle('off',r0.top>H*.45||r0.bottom<H*.55);
- vstrip.classList.remove('idle');clearTimeout(vw.idleT);vw.idleT=setTimeout(()=>vstrip.classList.add('idle'),1400)}
+ const r0=rail.getBoundingClientRect(),off=r0.top>H*.45||r0.bottom<H*.55;if(off!==vw.off){vw.off=off;vstrip.classList.toggle('off',off)}
+ if(moved){if(vw.idle){vw.idle=false;vstrip.classList.remove('idle')}clearTimeout(vw.idleT);vw.idleT=setTimeout(()=>{vw.idle=true;vstrip.classList.add('idle')},1400)}}
 
 /* try-on */
 const ts=$('tstage'),tph=$('tphoto'),tfa=$('tface'),tsz=$('tsize'),ttl=$('ttilt'),tlA=$('tlA'),tlB=$('tlB'),tdv=$('tdiv'),ttA=$('ttA'),ttB=$('ttB'),tslot=$('tslot');
 const FRM=[$('tframe'),$('tframe2')];io.observe(ts);
-const T0={x:50,y:38};const to={s:'square',c:0,x:50,y:38};const toB={s:'round',c:3};let cmp=false,cx2=50,slot=0;
+const T0={x:50,y:34};const to={s:'square',c:1,x:50,y:34};const toB={s:'round',c:0};let cmp=false,cx2=50,slot=0;
 const SN={round:'Round',square:'Square',cat:'Cat-eye',aviator:'Aviator',browline:'Browline',hex:'Hexagon'};
 $('tshape').innerHTML=Object.keys(SN).map(k=>`<button type="button" role="radio" data-s="${k}" aria-checked="${k===to.s}">${SN[k]}</button>`).join('');
 $('tcol').innerHTML=FC.map((c,j)=>`<button type="button" role="radio" aria-label="${c.n}" title="${c.n}" aria-checked="${j===to.c}" data-j="${j}" style="background:${c.css||c.v}"></button>`).join('');
 const FACE={Round:{r:['square','hex','browline'],t:'Angular frames like Square, Hexagon or Browline add structure to soft curves.'},Oval:{r:['aviator','round','cat'],t:'Most shapes suit an oval face. Aviator, Round and Cat-eye are easy wins.'},Square:{r:['round','aviator','cat'],t:'Curved frames like Round, Aviator or Cat-eye soften a strong jawline.'},Heart:{r:['aviator','round','browline'],t:'Frames wider at the bottom, like Aviator or Round, balance a wider forehead.'}};
 $('tface2').innerHTML=Object.keys(FACE).map(k=>`<button type="button" role="radio" aria-checked="false" data-f="${k}">${k}</button>`).join('');
 const cur2=()=>slot===1?toB:to;
-const frameHTML=(s,c)=>fsvg(s,FC[c])+`<img class="r" alt="" data-k="${s}|${c}|${sunOn?1:0}|f">`;
+const frameHTML=(s,c)=>{const k=PHOTO[s+'|'+c];return k?`<img class="onp" src="img/${k}-on.webp" width="900" height="467" alt="" decoding="async">`:fsvg(s,FC[c])+`<img class="r" alt="" data-k="${s}|${c}|${sunOn?1:0}|f">`};
 function placeTry(){FRM.forEach(f=>{f.style.left=to.x+'%';f.style.top=to.y+'%';f.style.width=tsz.value+'%';f.style.transform=`translate(-50%,-50%) rotate(${ttl.value}deg)`})}
 function clipTry(){if(cmp){tlA.style.clipPath=`inset(0 ${(100-cx2).toFixed(1)}% 0 0)`;tlB.style.clipPath=`inset(0 0 0 ${cx2.toFixed(1)}%)`;tdv.style.left=cx2.toFixed(1)+'%';tdv.setAttribute('aria-valuenow',String(Math.round(cx2)))}else{tlA.style.clipPath='';tlB.style.clipPath=''}}
 function drawTry(){
- [[FRM[0],to],[FRM[1],toB]].forEach(([f,o])=>{f.classList.remove('has');f.innerHTML=frameHTML(o.s,o.c)});
+ [[FRM[0],to],[FRM[1],toB]].forEach(([f,o])=>{f.classList.remove('has');f.innerHTML=frameHTML(o.s,o.c);f.parentNode.classList.toggle('mul',!!PHOTO[o.s+'|'+o.c])});
  placeTry();clipTry();fillRenders(ts);
  const c=cur2();
  document.querySelectorAll('#tshape button').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.s===c.s)));
