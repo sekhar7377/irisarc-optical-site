@@ -412,7 +412,6 @@ html.lite .mdots{display:none}
 .obar.on{transform:none}
 html.lite .obar{display:flex}
 /* frame viewer: full-width photos driven by the normal page scroll */
-html{scroll-snap-type:y proximity}
 .vwsec{background:#07081a;color:#f5f4f0;padding:clamp(64px,9vw,120px) 0 clamp(40px,6vw,80px)}
 .vwsec .lede{color:#b6badf}.vwsec .note{color:#8f93bd}
 .vwsec .wrap{padding-inline:max(5vw,16px,env(safe-area-inset-left,0px))}
@@ -421,22 +420,13 @@ html{scroll-snap-type:y proximity}
 .vwsec .cfil{margin:26px 0 0}
 .vwsec .cfil button{background:#15183d;color:#f5f4f0;box-shadow:inset 0 0 0 1.5px #2a2e63}
 .vwsec .cfil button:active,.vwsec .cfil button:hover{background:#f5f4f0;color:#07081a}
-.vwrap2{position:relative;margin-top:28px}
-.vstick{position:sticky;top:50svh;height:0;z-index:3}
-.vstrip{position:absolute;right:max(10px,calc(50vw - 600px));top:0;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:16px;background:#ffffff14;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:padding .35s var(--ez),gap .35s var(--ez),opacity .4s}
-.vstrip button{display:block;width:56px;height:32px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#f1ede6;opacity:.42;cursor:pointer;transition:width .35s var(--ez),height .35s var(--ez),opacity .3s,border-radius .35s}
-.vstrip button img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
-.vstrip button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px #f5f4f0}
-.vstrip.idle{padding:10px 7px;gap:6px}
-.vstrip.idle button{width:16px;height:3px;border-radius:2px;background:#f5f4f0;box-shadow:none}
-.vstrip.idle button img{opacity:0}
-.vstrip.off{opacity:0;pointer-events:none}
-.vw{list-style:none;margin:0;padding:0}
-.vp{min-height:64svh;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:center;padding:4svh 0}
-.vp[hidden]{display:none}
-.vph{margin:0;background:#f1ede6;aspect-ratio:2/1;overflow:hidden;will-change:opacity}
-.vph img{width:100%;height:100%;object-fit:cover;display:block}
-.vinfo{width:min(1100px,100% - 2*max(5vw,16px));margin:20px auto 0;display:flex;justify-content:space-between;align-items:flex-end;gap:16px 24px;flex-wrap:wrap;will-change:opacity}
+.vrun{position:relative;height:calc(100vh + 5 * 46vh);height:calc(100svh + 5 * 46svh);margin-top:12px}
+.vstage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#000;touch-action:pan-y}
+.vw{list-style:none;margin:0;padding:0;position:absolute;inset:0}
+.vp{position:absolute;left:0;right:0;top:var(--pt,40%);height:var(--ph,50vw);margin-top:calc(var(--ph,50vw) / -2);background:#111;visibility:hidden;will-change:transform,opacity;contain:strict}
+.vp img{width:100%;height:100%;object-fit:cover;display:block}
+.vinfo{position:absolute;left:0;right:0;bottom:var(--ib,28px);width:min(1100px,100% - 2*max(5vw,16px));margin:0 auto;display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap;transition:opacity .16s ease,transform .16s ease}
+.vinfo.sw{opacity:0;transform:translateY(6px)}
 .vinfo h3{font-size:clamp(28px,4vw,44px);line-height:1}
 .vinfo .vm{color:#b6badf;font-size:15px;margin-top:6px}
 .vinfo .vc{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:13px;color:#8f93bd}
@@ -445,10 +435,16 @@ html{scroll-snap-type:y proximity}
 .vinfo .price{font-weight:800;font-size:22px;display:grid;line-height:1.15}.vinfo .price small{font-size:12px;font-weight:500;color:#8f93bd}
 .vinfo .bb{display:flex;gap:8px}
 .vwsec .btn.ghost{color:#f5f4f0;box-shadow:inset 0 0 0 1.5px #f5f4f0}
+.vstrip{position:absolute;right:max(10px,2vw);top:var(--pt,40%);transform:translateY(-50%);z-index:3;display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:16px;background:#0b0c1ccc;box-shadow:0 0 0 1px #ffffff1f;transition:padding .35s var(--ez),gap .35s var(--ez)}
+.vstrip button{display:block;width:56px;height:32px;padding:0;border:0;border-radius:8px;overflow:hidden;background:#f1ede6;opacity:.45;cursor:pointer;transition:width .35s var(--ez),height .35s var(--ez),opacity .3s,border-radius .35s,background .3s}
+.vstrip button img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .25s}
+.vstrip button[aria-current=true]{opacity:1;box-shadow:0 0 0 2px #f5f4f0}
+.vstrip.idle:not(:hover):not(:focus-within){padding:10px 7px;gap:6px}
+.vstrip.idle:not(:hover):not(:focus-within) button{width:16px;height:3px;border-radius:2px;background:#f5f4f0;box-shadow:none}
+.vstrip.idle:not(:hover):not(:focus-within) button img{opacity:0}
 .vfoot{margin-top:24px}.vwsec .sizeg{background:#15183d;color:#f5f4f0}.vwsec .sizeg li,.vwsec .sizeg p{color:#b6badf}
-@media(min-width:821px){.vph{width:min(1100px,100% - 2*max(5vw,16px));margin:0 auto;border-radius:24px}.vstrip button{width:72px;height:40px}}
-@media(max-width:820px){.vinfo .buy{width:100%;justify-content:space-between}.vstrip{right:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-snap-type:none}}
+@media(min-width:821px){.vstage{--pt:42%;--ph:min(50vw,60vh);--ib:36px}.vstrip button{width:72px;height:40px}}
+@media(max-width:820px){.vstage{--pt:38%;--ph:50vw;--ib:calc(96px + env(safe-area-inset-bottom))}.vinfo .buy{width:100%;justify-content:space-between}.vstrip{right:8px}}
 
 html.lite .foot2{padding-bottom:96px}
 
@@ -519,12 +515,15 @@ html.lite .foot2{padding-bottom:96px}
 <section class="coll vwsec" id="frames" aria-labelledby="ch">
  <div class="wrap vhead">
   <h2 id="ch">Six frames to choose from.</h2>
-  <p class="lede">Scroll through them, or tap a shape to jump to it. Every frame comes with lenses cut to your prescription.</p>
+  <p class="lede">Swipe or scroll to move through them one at a time, or tap a shape to jump to it. Every frame comes with lenses cut to your prescription.</p>
   <div class="cfil" id="cfil" role="group" aria-label="Jump to a shape"></div>
  </div>
- <div class="vwrap2">
-  <div class="vstick"><nav class="vstrip" id="vstrip" aria-label="Frames"></nav></div>
-  <ol class="vw" id="rail" aria-label="Frame collection"></ol>
+ <div class="vrun" id="vrun">
+  <div class="vstage" id="vstage">
+   <ol class="vw" id="rail" aria-label="Frame collection"></ol>
+   <nav class="vstrip idle" id="vstrip" aria-label="Frames"></nav>
+   <div class="vinfo" id="vinfo" aria-live="polite"></div>
+  </div>
  </div>
  <div class="wrap vfoot">
   <details class="sizeg"><summary>Which size fits me?</summary><p>Look inside the arm of glasses you already own for three numbers, like 50-18-140. The first is the lens width in mm.</p><ul><li><b>Narrow fit:</b> about 46 to 49 mm, for smaller faces.</li><li><b>Medium fit:</b> about 50 to 53 mm, the most common size.</li><li><b>Wide fit:</b> 54 mm and up, for broader faces.</li></ul><p>Not sure? Choose "Not sure" in the order form and we'll help you pick.</p></details>
@@ -1058,8 +1057,12 @@ const FR=[{n:'Orbit',s:'round',m:'Round, 48 mm',fit:'Narrow fit',c:0},{n:'Ledger
 const rail=$('rail'),vstrip=$('vstrip');const vw={panels:[],cur:-1,last:-1,idleT:0,op:[]};FR.forEach(f=>f.d0=f.c);
 let curF='all';
 const VK=['orbit','ledger','kite','pilot','arc','facet'];
-const drawRail=()=>{rail.innerHTML=FR.map((f,i)=>{const k=VK[i],D=FR[i].d0;return `<li class="vp" data-i="${i}"><figure class="vph"><img src="img/${k}-640.webp" srcset="img/${k}-640.webp 640w, img/${k}-1200.webp 1200w" sizes="(min-width: 821px) 1100px, 100vw" width="1200" height="603" loading="lazy" decoding="async" alt="${f.n}, ${/^[aeiou]/i.test(f.m)?'an':'a'} ${f.m.split(',')[0].toLowerCase()} frame in ${FC[D].n.toLowerCase()}, front view"></figure><div class="vinfo"><div><h3>${f.n}</h3><p class="vm">${f.m} \u00b7 ${f.fit} \u00b7 ${FC[D].n}</p><div class="vc" role="group" aria-label="Order ${f.n} in another colour"><span>Other colours:</span>${FC.map((c,j)=>j===D?'':`<button type="button" data-oc="${j}" aria-label="Order in ${c.n}" title="${c.n}" style="background:${c.css||c.v}"></button>`).join('')}</div></div><div class="buy"><span class="price">${priceTxt(f)}<small>frame, lenses from ${inr(LPRICE['Single vision'])}</small></span><div class="bb"><button class="btn sm" type="button" data-order="${i}">Order</button><button class="btn sm ghost" type="button" data-try="${i}">Try on</button></div></div></div></li>`}).join('');
- vstrip.innerHTML=FR.map((f,i)=>`<button type="button" data-go="${i}" aria-label="${f.n}, ${f.m.split(',')[0]}"><img src="img/${VK[i]}-t.webp" width="160" height="90" alt="" loading="lazy" decoding="async"></button>`).join('');vw.panels=[...rail.children];vw.cur=-1;vw.last=-1};
+const altF=(f,D)=>`${f.n}, ${/^[aeiou]/i.test(f.m)?'an':'a'} ${f.m.split(',')[0].toLowerCase()} frame in ${FC[D].n.toLowerCase()}, front view`;
+const infoHTML=i=>{const f=FR[i],D=f.d0;return `<div><h3>${f.n}</h3><p class="vm">${f.m} \u00b7 ${f.fit} \u00b7 ${FC[D].n}</p><div class="vc" role="group" aria-label="Order ${f.n} in another colour"><span>Other colours:</span>${FC.map((c,j)=>j===D?'':`<button type="button" data-oc="${j}" aria-label="Order in ${c.n}" title="${c.n}" style="background:${c.css||c.v}"></button>`).join('')}</div></div><div class="buy"><span class="price">${priceTxt(f)}<small>frame, lenses from ${inr(LPRICE['Single vision'])}</small></span><div class="bb"><button class="btn sm" type="button" data-order="${i}">Order</button><button class="btn sm ghost" type="button" data-try="${i}">Try on</button></div></div>`};
+const vinfo=$('vinfo'),vrun=$('vrun'),vstage=$('vstage');
+const drawRail=()=>{rail.innerHTML=FR.map((f,i)=>{const k=VK[i];return `<li class="vp" data-i="${i}"><img data-src="img/${k}-640.webp" data-srcset="img/${k}-640.webp 640w, img/${k}-1200.webp 1200w" sizes="100vw" width="1200" height="603" decoding="async" alt="${altF(f,f.d0)}"></li>`}).join('');
+ vstrip.innerHTML=FR.map((f,i)=>`<button type="button" data-go="${i}" aria-label="${f.n}, ${f.m.split(',')[0]}"><img src="img/${VK[i]}-t.webp" width="160" height="90" alt="" loading="lazy" decoding="async"></button>`).join('');vw.panels=[...rail.children];vw.cur=-1;vw.pos=0;vw.vis=[];vw.loaded=false;
+ if(vw.ci!=null){vinfo.innerHTML=infoHTML(vw.ci)}};
 drawRail();
 
 /* studio renders: each collection frame is built and lit in 3D, then shown as a photo */
@@ -1203,15 +1206,59 @@ function renderFrame(k){
  return u;
 }
 let railDown=null,railMoved=false;
-function goFrame(i){const p=vw.panels[i];if(!p)return;const r=p.getBoundingClientRect();scrollTo({top:scrollY+r.top+r.height/2-innerHeight/2,behavior:rm?'auto':'smooth'})}
-rail.addEventListener('click',e=>{const d=e.target.closest('[data-oc]');if(d){const i=+d.closest('li').dataset.i;openOrder(i,+d.dataset.oc);return}
- const t=e.target.closest('[data-try]');if(t){const f=FR[+t.dataset.try];tryOn(f.s,f.d0);$('tryon').scrollIntoView({behavior:rm?'auto':'smooth'})}});
-vstrip.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)goFrame(+b.dataset.go)});
-function viewerFrame(t){if(!vw.panels.length)return;const y=scrollY,moved=y!==vw.last;if(!moved&&t-(vw.lt||0)<500)return;vw.last=y;vw.lt=t;const H=innerHeight,mid=H/2;let best=0,bd=1e9;
- vw.panels.forEach((p,i)=>{const r=p.getBoundingClientRect(),c=r.top+r.height/2,dd=Math.abs(c-mid);if(dd<bd){bd=dd;best=i}const o=rm?1:Math.max(.35,1-dd/H*1.1);if(Math.abs((vw.op[i]||0)-o)>.02){vw.op[i]=o;const s=o.toFixed(2);p.firstChild.style.opacity=s;p.lastChild.style.opacity=s}});
- if(best!==vw.cur){vw.cur=best;vstrip.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===best)))}
- const r0=rail.getBoundingClientRect(),off=r0.top>H*.45||r0.bottom<H*.55;if(off!==vw.off){vw.off=off;vstrip.classList.toggle('off',off)}
- if(moved){if(vw.idle){vw.idle=false;vstrip.classList.remove('idle')}clearTimeout(vw.idleT);vw.idleT=setTimeout(()=>{vw.idle=true;vstrip.classList.add('idle')},1400)}}
+/* frame stage: page scroll picks the frame; our own easing moves the photos, so wheel, trackpad, touch and keys all glide the same */
+const VDUR=680,vEase=p=>p>=1?1:1-Math.pow(2,-10*p);
+const vg={top:0,step:1,len:0,mt:0};
+function vGeo(){const r=vrun.getBoundingClientRect();vg.top=r.top+scrollY;vg.len=Math.max(1,vrun.offsetHeight-vstage.offsetHeight);vg.step=vg.len/(FR.length-1);vg.mt=performance.now()}
+addEventListener('resize',()=>{vg.mt=0},{passive:true});
+const vPinned=()=>{const y=scrollY;return y>=vg.top-2&&y<=vg.top+vg.len+2};
+function vLoad(){if(vw.loaded)return;vw.loaded=true;vw.panels.forEach(li=>{const im=li.firstChild;im.srcset=im.dataset.srcset;im.src=im.dataset.src;if(im.decode)im.decode().catch(()=>{})})}
+function vSetCur(k,t){if(k===vw.cur)return;const first=vw.cur<0;vw.cur=k;
+ if(first||rm){vw.pos=k;vw.anim=null}else vw.anim={from:vw.pos,to:k,t0:t||performance.now()};
+ vstrip.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-current',String(i===k)));
+ if(!first){vstrip.classList.remove('idle');clearTimeout(vw.idleT)}
+ vw.ci=k;clearTimeout(vw.swT);
+ if(first||rm){vinfo.innerHTML=infoHTML(k)}else{vinfo.classList.add('sw');vw.swT=setTimeout(()=>{vinfo.innerHTML=infoHTML(vw.ci);vinfo.classList.remove('sw')},170)}
+ vw.dirty=true}
+function vGoto(k,smoothPage){k=clamp(k,0,FR.length-1);if(!vg.mt)vGeo();const y=vg.top+k*vg.step;
+ if(vPinned()&&!smoothPage){vSetCur(k);scrollTo({top:y,behavior:'instant'})}else scrollTo({top:y,behavior:rm?'auto':'smooth'})}
+function goFrame(i){vGoto(i,!vPinned())}
+vstage.addEventListener('click',e=>{const d=e.target.closest('[data-oc]');if(d){openOrder(vw.ci,+d.dataset.oc);return}
+ const t=e.target.closest('[data-try]');if(t){const f=FR[+t.dataset.try];tryOn(f.s,f.d0);$('tryon').scrollIntoView({behavior:rm?'auto':'smooth'});return}
+ const g=e.target.closest('[data-go]');if(g)vGoto(+g.dataset.go)});
+/* wheel and trackpad: one gesture, one frame; at the first or last frame the page scrolls on as normal */
+const wv={armed:true,last:0,lastA:0,stepT:0};
+addEventListener('wheel',e=>{if(e.ctrlKey||!vw.panels.length)return;if(!vg.mt)vGeo();if(!vPinned())return;
+ const now=performance.now(),a=Math.abs(e.deltaY)*(e.deltaMode?33:1),dir=Math.sign(e.deltaY);if(!dir||Math.abs(e.deltaX)>a)return;
+ if(now-wv.last>170)wv.armed=true;else if(a>wv.lastA*2.2&&a>24&&now-wv.stepT>240)wv.armed=true;
+ wv.last=now;wv.lastA=a;
+ if(!wv.armed){e.preventDefault();return}
+ const k=vw.cur+dir;if(k<0||k>=FR.length)return;
+ e.preventDefault();wv.armed=false;wv.stepT=now;vGoto(k)},{passive:false});
+/* touch: the photos follow the finger, and a short swipe moves one frame */
+const vt={on:false};
+vstage.addEventListener('touchstart',e=>{if(e.touches.length!==1){vt.on=false;return}if(!vg.mt)vGeo();const p=e.touches[0];vt.on=true;vt.mode=0;vt.x=p.clientX;vt.y=p.clientY;vt.t=performance.now();vt.p0=vw.pos;vt.dy=0},{passive:true});
+vstage.addEventListener('touchmove',e=>{if(!vt.on)return;const p=e.touches[0],dx=p.clientX-vt.x,dy=p.clientY-vt.y;
+ if(!vt.mode){if(Math.abs(dx)<6&&Math.abs(dy)<6)return;
+  const dir=dy<0?1:-1,k=vw.cur+dir;
+  if(Math.abs(dx)>Math.abs(dy)||!vPinned()||k<0||k>=FR.length||e.target.closest('.vstrip')){vt.mode=2;return}
+  vt.mode=1;vt.dir=dir;vw.drag=true;vw.anim=null;vstrip.classList.remove('idle');clearTimeout(vw.idleT)}
+ if(vt.mode!==1)return;e.preventDefault();vt.dy=dy;const D=vstage.clientHeight*.72;
+ vw.pos=clamp(vt.p0-dy/D,vw.cur-1,vw.cur+1);vw.dirty=true},{passive:false});
+const vtEnd=()=>{if(!vt.on)return;vt.on=false;if(vt.mode!==1)return;vw.drag=false;
+ const dt=performance.now()-vt.t,v=Math.abs(vt.dy)/Math.max(dt,1),go=Math.abs(vt.dy)>44||v>.35;
+ const k=go?clamp(vw.cur+(vt.dy<0?1:-1),0,FR.length-1):vw.cur;
+ if(k!==vw.cur)vGoto(k);else{vw.anim={from:vw.pos,to:k,t0:performance.now()};vw.settle=0}};
+vstage.addEventListener('touchend',vtEnd);vstage.addEventListener('touchcancel',vtEnd);
+function viewerFrame(t){if(!vw.panels.length)return;vLoad();
+ if(!vg.mt||t-vg.mt>1500)vGeo();
+ if(!vw.drag){const k=clamp(Math.round((scrollY-vg.top)/vg.step),0,FR.length-1);if(k!==vw.cur)vSetCur(k,t)}
+ if(vw.anim){const a=vw.anim,p=Math.min(1,(t-a.t0)/VDUR);vw.pos=a.from+(a.to-a.from)*vEase(p);vw.dirty=true;
+  if(p>=1){vw.anim=null;vw.pos=a.to;clearTimeout(vw.idleT);vw.idleT=setTimeout(()=>{if(!vw.anim&&!vw.drag)vstrip.classList.add('idle')},650)}}
+ if(!vw.dirty)return;vw.dirty=false;
+ const D=vstage.clientHeight*.72;
+ vw.panels.forEach((li,i)=>{const d=i-vw.pos,on=Math.abs(d)<1.25;if(vw.vis[i]!==on){vw.vis[i]=on;li.style.visibility=on?'visible':'hidden'}
+  if(on){li.style.transform=`translate3d(0,${(d*D).toFixed(1)}px,0)`;li.style.opacity=(1-.36*Math.min(1,Math.abs(d)*1.8)).toFixed(3)}})}
 
 /* try-on */
 const ts=$('tstage'),tph=$('tphoto'),tfa=$('tface'),tsz=$('tsize'),ttl=$('ttilt'),tlA=$('tlA'),tlB=$('tlB'),tdv=$('tdiv'),ttA=$('ttA'),ttB=$('ttB'),tslot=$('tslot');
