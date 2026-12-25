@@ -392,11 +392,11 @@ html.lite .mdots{display:none}
 #ord[open]{display:flex;flex-direction:column}
 #ord>#oform,#ord>.odone{overflow-y:auto;min-height:0;flex:1 1 auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 #ord>#oform::-webkit-scrollbar,#ord>.odone::-webkit-scrollbar{width:8px}#ord>#oform::-webkit-scrollbar-track,#ord>.odone::-webkit-scrollbar-track{background:transparent;margin:30px 0}#ord>#oform::-webkit-scrollbar-thumb,#ord>.odone::-webkit-scrollbar-thumb{background:var(--line);border-radius:8px}
-.opic{margin:0 0 4px;border-radius:18px;overflow:hidden;background:#f1ede6;height:clamp(140px,38vw,200px)}.opic img{width:100%;height:100%;object-fit:cover;display:block}
+.opic{margin:0 0 4px;border-radius:18px;overflow:hidden;background:#f2eee4;aspect-ratio:2.5/1}.opic img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 @media(min-width:821px){#ord{margin:auto;border-radius:28px;max-height:calc(100vh - 160px)}}
 #ord::backdrop{background:rgba(12,14,43,.6)}
 #oform,.odone{padding:22px 20px calc(24px + env(safe-area-inset-bottom));display:grid;gap:20px}
-.ohd{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:var(--bg);margin:-22px -20px 0;padding:16px 20px 12px;z-index:2;border-bottom:1px solid var(--line)}
+.ohd{display:flex;justify-content:space-between;align-items:center;gap:12px;position:sticky;top:0;background:var(--bg);margin:-22px -20px 18px;padding:16px 20px 12px;z-index:2;border-bottom:1px solid var(--line)}
 .ohd h2{font-size:24px}
 .ox{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);font-size:26px;line-height:1;cursor:pointer}
 #oform fieldset{border:0;padding:0;margin:0;display:grid;gap:10px;min-width:0}
@@ -703,7 +703,7 @@ html.lite .foot2{padding-bottom:96px}
  <form id="oform" novalidate>
   <div class="ohd"><h2 id="oh">Order your glasses</h2><button type="button" class="ox" id="ox" aria-label="Close">&times;</button></div>
   <fieldset><legend>Frame</legend>
-   <div class="opic"><img id="opic" src="img/orbit-640.webp" width="1200" height="603" alt=""></div>
+   <div class="opic"><img id="opic" src="img/orbit-w1600.webp" width="1600" height="627" alt=""></div>
    <select id="ofr" aria-label="Frame"></select>
    <div class="dots ocol" id="ocol" role="radiogroup" aria-label="Frame colour"></div>
    <p class="osel" id="osel"></p>
@@ -1006,7 +1006,7 @@ const fsvg=(s,c)=>{const thin=s==='browline',w=thin?3.5:10,fill=sunOn?'url(#sunl
 const FR=[{n:'Orbit',s:'round',m:'Round, 48 mm',fit:'Narrow fit',c:0},{n:'Ledger',s:'square',m:'Square, 52 mm',fit:'Medium fit',c:1},{n:'Kite',s:'cat',m:'Cat-eye, 51 mm',fit:'Medium fit',c:3},{n:'Pilot',s:'aviator',m:'Aviator, 56 mm',fit:'Wide fit',c:5},{n:'Arc',s:'browline',m:'Browline, 50 mm',fit:'Medium fit',c:1},{n:'Facet',s:'hex',m:'Hexagon, 49 mm',fit:'Narrow fit',c:4}];
 const rail=$('rail'),vstrip=$('vstrip');const vw={panels:[],cur:-1,last:-1,idleT:0,op:[]};
 /* colours each pair is photographed in; the first is the original photo, the others are that photo recoloured */
-const COLS={Orbit:[0,1,4,3],Ledger:[1,3,4],Kite:[3,1,4],Pilot:[5],Arc:[1,3,4],Facet:[4,1,3]};
+const COLS={Orbit:[0],Ledger:[1,3,4],Kite:[3],Pilot:[5],Arc:[1,3,4],Facet:[4,1,3]};
 const CK={1:'ink',3:'coral',4:'cobalt'};
 FR.forEach(f=>{f.cols=COLS[f.n];f.d0=f.c});
 let curF='all';
@@ -1015,7 +1015,7 @@ const imgK=(i,c)=>c===FR[i].c||!CK[c]?VK[i]:VK[i]+'-'+CK[c];
 const okCol=(i,c)=>FR[i].cols.includes(c)?c:FR[i].c;
 const vPic=(i,c,lazy)=>{const k=imgK(i,c),a=lazy?'data-':'';return `<picture><source media="(min-width: 821px)" ${a}srcset="img/${k}-w1600.webp 1600w, img/${k}-w2400.webp 2400w" sizes="100vw"><source media="(max-width: 820px)" ${a}srcset="img/${k}-p600.webp 600w, img/${k}-p900.webp 900w" sizes="100vw"><img ${a}src="img/${k}-640.webp" ${a}srcset="img/${k}-640.webp 640w, img/${k}-1200.webp 1200w" sizes="100vw" width="1200" height="603" decoding="async" alt="${altF(FR[i],c)}"></picture>`};
 const altF=(f,D)=>`${f.n}, ${/^[aeiou]/i.test(f.m)?'an':'a'} ${f.m.split(',')[0].toLowerCase()} frame in ${FC[D].n.toLowerCase()}, front view`;
-const infoHTML=i=>{const f=FR[i],D=f.d0;return `<div><h3>${f.n}</h3><p class="vm">${f.m} \u00b7 ${f.fit}</p><div class="vc" role="radiogroup" aria-label="${f.n} colours"><span>Colour: <b>${FC[D].n}</b></span>${f.cols.map(j=>`<button type="button" role="radio" data-oc="${j}" aria-checked="${j===D}" aria-label="${FC[j].n}" title="${FC[j].n}" style="background:${FC[j].css||FC[j].v}"></button>`).join('')}</div></div><div class="buy"><span class="price">${priceTxt(f)}<small>frame, lenses from ${inr(LPRICE['Single vision'])}</small></span><div class="bb"><button class="btn sm" type="button" data-order="${i}">Order</button><button class="btn sm ghost" type="button" data-try="${i}">Try on</button></div></div>`};
+const infoHTML=i=>{const f=FR[i],D=f.d0;return `<div><h3>${f.n}</h3><p class="vm">${f.m} \u00b7 ${f.fit}</p><div class="vc" role="radiogroup" aria-label="${f.n} colours"><span>Colour: <b>${FC[D].n}</b></span>${f.cols.map(j=>`<button type="button" role="radio" data-oc="${j}" data-oi="${i}" aria-checked="${j===D}" aria-label="${FC[j].n}" title="${FC[j].n}" style="background:${FC[j].css||FC[j].v}"></button>`).join('')}</div></div><div class="buy"><span class="price">${priceTxt(f)}<small>frame, lenses from ${inr(LPRICE['Single vision'])}</small></span><div class="bb"><button class="btn sm" type="button" data-order="${i}">Order</button><button class="btn sm ghost" type="button" data-try="${i}">Try on</button></div></div>`};
 const vinfo=$('vinfo'),vrun=$('vrun'),vstage=$('vstage');
 const drawRail=()=>{rail.innerHTML=FR.map((f,i)=>`<li class="vp" data-i="${i}">${vPic(i,f.d0,!vw.loaded)}</li>`).join('');
  vstrip.innerHTML=FR.map((f,i)=>`<button type="button" data-go="${i}" aria-label="${f.n}, ${f.m.split(',')[0]}"><img src="img/${imgK(i,f.d0)}-t.webp" width="160" height="90" alt="" loading="lazy" decoding="async"></button>`).join('');vw.panels=[...rail.children];vw.cur=-1;vw.pos=0;vw.vis=[];
@@ -1190,7 +1190,8 @@ function setColour(i,c,fromTry){const f=FR[i];c=okCol(i,c);if(c===f.d0)return;f.
  if(vw.ci===i){const had=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#vinfo [data-oc]');vinfo.innerHTML=infoHTML(i);vSizeInfo();if(had){const b=vinfo.querySelector(`[data-oc="${c}"]`);if(b)b.focus()}}
  if(!fromTry&&cur2().s===f.s){cur2().c=c;drawTry()}}
 vinfo.addEventListener('keydown',e=>{const b=e.target.closest('[data-oc]');if(!b||!/^Arrow(Left|Right|Up|Down)$/.test(e.key))return;e.preventDefault();const f=FR[vw.ci],k=f.cols.indexOf(+b.dataset.oc),n=f.cols[(k+(/Right|Down/.test(e.key)?1:f.cols.length-1))%f.cols.length];setColour(vw.ci,n);const nb=vinfo.querySelector(`[data-oc="${n}"]`);if(nb)nb.focus()});
-vstage.addEventListener('click',e=>{const d=e.target.closest('[data-oc]');if(d){setColour(vw.ci,+d.dataset.oc);return}
+let vPress=null;vstage.addEventListener('pointerdown',e=>{const d=e.target.closest('[data-oc]');vPress=d?{i:+d.dataset.oi,c:+d.dataset.oc,t:performance.now()}:null},true);
+vstage.addEventListener('click',e=>{const d=e.target.closest('[data-oc]');if(d){const pr=vPress&&performance.now()-vPress.t<1500?vPress:{i:+d.dataset.oi,c:+d.dataset.oc};vPress=null;setColour(pr.i,pr.c);return}
  const t=e.target.closest('[data-try]');if(t){const f=FR[+t.dataset.try];tryOn(f.s,f.d0);$('tryon').scrollIntoView({behavior:rm?'auto':'smooth'});return}
  const g=e.target.closest('[data-go]');if(g)vGoto(+g.dataset.go)});
 /* wheel and trackpad: one gesture, one frame; at the first or last frame the page scrolls on as normal */
@@ -1440,13 +1441,13 @@ const chipsHTML=(name,arr)=>arr.map((o,i)=>`<label><input type="radio" name="${n
 ofr.innerHTML=FR.map((f,i)=>`<option value="${i}">${f.n}, ${f.m}</option>`).join('');
 olen.innerHTML=chipsHTML('olens',OL);orx.innerHTML=chipsHTML('orx',ORX);odel.innerHTML=chipsHTML('odel',ODL);
 const oc={i:0,c:0};
-const drawOcol=()=>{oc.c=okCol(oc.i,oc.c);ocol.innerHTML=FR[oc.i].cols.map(j=>`<button type="button" role="radio" aria-label="${FC[j].n}" title="${FC[j].n}" aria-checked="${j===oc.c}" data-j="${j}" style="background:${FC[j].css||FC[j].v}"></button>`).join('');const pi=$('opic'),k=imgK(oc.i,oc.c);if(pi.dataset.k!==k){pi.dataset.k=k;pi.src=`img/${k}-640.webp`;pi.srcset=`img/${k}-640.webp 640w, img/${k}-1200.webp 1200w`;pi.sizes='(min-width: 600px) 520px, 100vw';pi.alt=altF(FR[oc.i],oc.c)}};
+const drawOcol=()=>{oc.c=okCol(oc.i,oc.c);ocol.innerHTML=FR[oc.i].cols.map(j=>`<button type="button" role="radio" aria-label="${FC[j].n}" title="${FC[j].n}" aria-checked="${j===oc.c}" data-j="${j}" style="background:${FC[j].css||FC[j].v}"></button>`).join('');const pi=$('opic'),k=imgK(oc.i,oc.c);if(pi.dataset.k!==k){pi.dataset.k=k;pi.src=`img/${k}-w1600.webp`;pi.srcset=`img/${k}-w1600.webp 1600w, img/${k}-w2400.webp 2400w`;pi.sizes='(min-width: 600px) 520px, 100vw';pi.alt=altF(FR[oc.i],oc.c)}};
 const oval=n=>{const x=of.querySelector(`input[name=${n}]:checked`);return x?x.value:''};
 function osumUpdate(){const f=FR[oc.i];$('osel').textContent=`${FC[oc.c].n} \u00b7 ${priceTxt(f)}`;
  const l=oval('olens'),tot=totalOf(f,l);const rows=[['Frame',`${f.n} (${f.m}), ${FC[oc.c].n} \u00b7 ${priceTxt(f)}`],['Lenses',`${l}${LPRICE[l]?' \u00b7 +'+inr(LPRICE[l]):''}`],['Prescription',oval('orx')],['Estimated total',tot?inr(tot):'Confirmed on WhatsApp']];
  osum.replaceChildren(...rows.flatMap(([k,v])=>{const b=document.createElement('b');b.textContent=k;const sp=document.createElement('span');sp.textContent=v;return[b,sp]}))}
 function openOrder(i,c){oc.i=i==null?(vw.ci!=null?vw.ci:oc.i):i;oc.c=c==null?FR[oc.i].d0:c;ofr.value=String(oc.i);drawOcol();osumUpdate();of.hidden=false;$('odone').hidden=true;oerr.textContent='';
- if(typeof ord.showModal==='function'){if(!ord.open)ord.showModal()}else ord.setAttribute('open','');ord.scrollTop=0;of.scrollTop=0}
+ if(typeof ord.showModal==='function'){if(!ord.open)ord.showModal()}else ord.setAttribute('open','');ord.scrollTop=0;of.scrollTop=0;requestAnimationFrame(()=>{of.scrollTop=0;ord.scrollTop=0})}
 const closeOrder=()=>{if(ord.open&&ord.close)ord.close();else ord.removeAttribute('open')};
 $('ox').addEventListener('click',closeOrder);$('oclose').addEventListener('click',closeOrder);
 ord.addEventListener('click',e=>{if(e.target===ord)closeOrder()});
