@@ -68,6 +68,8 @@ html.mo:not(.ready) #nav{transform:translateY(-100%)}
 .mnu{display:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg2);color:var(--ink);place-content:center;gap:4px;cursor:pointer;flex:none;padding:0}
 @media(max-width:1180px){.links{display:none}.rx{margin-left:auto}.mnu{display:grid}}
 html.lite .mnu{margin-left:auto}
+@media(max-width:819px){.rx{display:none}.mnu{margin-left:auto}}
+#nav .btn{white-space:nowrap}
 .mnu span{display:block;width:18px;height:2px;border-radius:2px;background:currentColor;transition:transform .25s var(--ez),opacity .2s}
 .mnu[aria-expanded=true] span:nth-child(1){transform:translateY(6px) rotate(45deg)}.mnu[aria-expanded=true] span:nth-child(2){opacity:0}.mnu[aria-expanded=true] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .mpanel{position:absolute;top:calc(100% + 8px);right:max(3vw,12px);min-width:220px;display:flex;flex-direction:column;padding:8px;border-radius:20px;background:var(--bg);box-shadow:0 18px 50px rgba(0,0,0,.18),0 0 0 1px var(--line)}
